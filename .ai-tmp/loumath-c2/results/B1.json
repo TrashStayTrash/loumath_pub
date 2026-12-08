@@ -1,0 +1,18 @@
+{"status":"done","outputs":[
+{"path":"src-tauri/src/students/mod.rs","layer":"students","note":"module list"},
+{"path":"src-tauri/src/students/student_dto.rs","layer":"students","note":"StudentDto"},
+{"path":"src-tauri/src/students/student_rules.rs","layer":"students","note":"constants FIRST_NAME_MAX_LENGTH=30, STUDY_YEAR_MIN=1, STUDY_YEAR_MAX=6 and validation"},
+{"path":"src-tauri/src/students/student_queries.rs","layer":"students","note":"find_student, ensure_student_exists (reuse in B2)"},
+{"path":"src-tauri/src/students/list_students.rs","layer":"students","note":"command"},
+{"path":"src-tauri/src/students/create_student.rs","layer":"students","note":"command"},
+{"path":"src-tauri/src/students/update_student.rs","layer":"students","note":"command"},
+{"path":"src-tauri/src/students/delete_student.rs","layer":"students","note":"command; one transaction, 5 real DELETEs (STUDENT_DATA_DELETES lines 8-14, loop in with_transaction)"},
+{"path":"src-tauri/src/lib.rs","layer":"app","note":"mod students + 4 commands registered outside forge block"}],
+"removed":[],
+"checks":[{"command":"cargo check","status":"passed","note":"only pre-existing warnings in generated files"},{"command":"cargo clippy","status":"passed","note":"no warning in students/; warnings only in generated models"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script absent or not run"}],
+"api":{"commands":[
+{"command":"list_students","args":{},"response":[{"id":1,"prenom":"Léa","annee_etude":1}]},
+{"command":"create_student","args":{"firstName":"Léa","studyYear":1},"response":{"id":1,"prenom":"Léa","annee_etude":1}},
+{"command":"update_student","args":{"studentId":1,"firstName":"Léa","studyYear":2},"response":{"id":1,"prenom":"Léa","annee_etude":2}},
+{"command":"delete_student","args":{"studentId":1},"response":null}],
+"errors":"Rejected promise with a French string: 'Le prénom est vide', 'Le prénom dépasse 30 caractères', 'L'année d'étude doit être entre 1 et 6', or 'enfant <id> introuvable' for unknown id. Args are camelCase (Tauri default). Names are trimmed server-side."}}

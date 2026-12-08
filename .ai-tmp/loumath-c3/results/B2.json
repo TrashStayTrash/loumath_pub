@@ -1,0 +1,20 @@
+{"status":"done",
+"outputs":[
+{"path":"src-tauri/src/settings/save_student_settings_dto.rs","layer":"settings","note":"input DTOs, deny_unknown_fields"},
+{"path":"src-tauri/src/settings/student_settings_writer.rs","layer":"settings","note":"validation + upsert of every key"},
+{"path":"src-tauri/src/settings/save_student_settings.rs","layer":"settings","note":"command, one with_transaction"},
+{"path":"src-tauri/src/settings/reset_student_settings.rs","layer":"settings","note":"command, real DELETE in a transaction"},
+{"path":"src-tauri/src/settings/student_settings_dto.rs","layer":"settings","note":"HelpSettingsDto now deny_unknown_fields"},
+{"path":"src-tauri/src/settings/mod.rs","layer":"settings","note":"modules"},
+{"path":"src-tauri/src/lib.rs","layer":"lib","note":"2 commands registered outside forge block"}],
+"removed":[],
+"checks":[
+{"command":"cargo check (src-tauri)","status":"passed","note":"Finished; remaining warnings are in generated/older files, none in settings/ (B1 dead-code warnings gone: validators, encode_bool, encode_list, bounds now used)"},
+{"command":"cargo clippy (src-tauri)","status":"passed","note":"0 warnings in src/settings"},
+{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}],
+"api":{
+"save":{"command":"save_student_settings","args":{"studentId":"number","settings":{"number_levels":[10,20,50,100,1000],"cards_mode":"toutes_jusqu_a_10","letters_used":"alphabet_complet","letters_case":"majuscules","words_per_level":[3,4,5,6,8],"games":[{"code":"nombres.compter","enabled":true}],"help":{"read_aloud":true,"tap_to_place":true,"count_dots":true,"hint_after_errors":false,"stopwatch":false},"english_themes":["animaux"],"word_list_years":[1,2,3]}},"response":"same StudentSettingsDto as get_student_settings (stored values re-read in the same transaction)"},
+"reset":{"command":"reset_student_settings","args":{"studentId":"number"},"response":"StudentSettingsDto with all defaults (word lists = 1..annee_etude)"},
+"errors":"Rejected promise with a string. Unknown student: '<table> <id> introuvable'. Validation: French message, e.g. 'la valeur de N doit être entre 1 et 1000', 'jeu inconnu : x', 'cartes à ranger : choix inconnu « x »', 'valeurs de N : 5 valeurs attendues'. Unknown key (top level, help, or game item) rejected by deserialization (string error). Any failure rolls back everything.",
+"rules":{"n_value":"1..1000","words_per_level":"2..10 (ASSUMED, to confirm)","arrays":"number_levels and words_per_level exactly 5 items","games":"only codes existing in jeu; games not listed keep their stored value/default (send all 26 to be complete)","themes":"10 known names","word_list_years":"1..6","empty themes/word lists":"allowed"},
+"storage":"upsert via ON CONFLICT (enfant_id, cle) WHERE deleted_at IS NULL; reset = DELETE FROM parametre WHERE enfant_id"}}

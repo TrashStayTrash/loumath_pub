@@ -1,0 +1,14 @@
+{"status":"done","outputs":[
+{"path":"src/components/SettingsCard.vue","layer":"ui","note":"shared white rounded card with colored title"},
+{"path":"src/components/SettingsHeader.vue","layer":"ui","note":"logo tile, two-colour name, Credits (not wired), Retour aux jeux to /"},
+{"path":"src/components/SettingsTitleBlock.vue","layer":"ui","note":"eyebrow, title, intro, buttons #settings-defaults and #settings-save"},
+{"path":"src/components/SettingsStudentRow.vue","layer":"ui","note":"props studentNames, selectedName, yearLabel; ids settings-student, settings-year"},
+{"path":"src/components/SettingsNumbersCard.vue","layer":"ui","note":"ids settings-n-level-1..5, settings-cards-mode; static placeholders"},
+{"path":"src/components/SettingsLettersCard.vue","layer":"ui","note":"prop wordListCount, event openWordLists; ids settings-letters-used, settings-letters-case, settings-words-level-1..5, settings-word-lists"},
+{"path":"src/components/SettingsGamesCard.vue","layer":"ui","note":"26 checkboxes id settings-game-<code>, placeholder labels from fr keys settingsPage.game.<code>; L2 should replace with jeu.nom and delete those keys"},
+{"path":"src/components/SettingsComfortCard.vue","layer":"ui","note":"5 switches id settings-comfort-read|touch|dots|hint|timer"},
+{"path":"src/components/SettingsEnglishCard.vue","layer":"ui","note":"10 theme checkboxes id settings-theme-<code>, count line"},
+{"path":"src/components/SettingsWordListsDialog.vue","layer":"ui","note":"v-model dialog, 6 year lists, scrollable body"},
+{"path":"src/locales/fr.ts","layer":"ui","note":"added keys under prefix settingsPage."}],
+"removed":[],
+"checks":[{"command":"npm run build","status":"passed","note":"built; saw output (vue-tsc included in build script assumed; only chunk-size warning)"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script not checked/absent"}]}

@@ -1,0 +1,99 @@
+{
+ "client": "Élèves du primaire du Québec, de la 1re à la 6e année (6 à 12 ans). Niveau technologique minimal à intermédiaire. Utilisé à la maison (parent qui configure) et en classe (enseignant devant la classe, plusieurs élèves sur le même poste).",
+ "need": "Une application en français qui rend l'apprentissage agréable (nombres, lettres, mots, anglais). La facilité d'interaction est l'objectif premier. La difficulté est progressive mais jamais trop facile: l'élève réfléchit seul et teste ses connaissances librement. Échouer doit être amusant et récompensé, car c'est ainsi que l'élève apprend.",
+ "current_state": "Projet Tauri/Vue « loumath » v0.0.3 (Windows d'abord). Maquette complète (33 écrans dans src/mocks) et plan de difficulté dans app-informations.md: 5 niveaux par jeu, 10 exercices par niveau, 7 réussis pour passer, bilan avec explications, base SQLite locale (enfant, progression, couronne, reponse, parametre). Aucun jeu n'est encore implémenté dans l'application; seul le squelette et la mise à jour automatique existent.",
+ "items": [
+  {
+   "kind": "create",
+   "text": "Écran de démarrage et choix des jeux par matière (nombres, lettres, mots, anglais), très simple pour un enfant de 6 ans: grosses cibles, peu de texte, glisser-déposer et clic",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Profils d'élèves: plusieurs profils par poste (usage en classe devant la classe), choix du profil au démarrage, progression séparée par élève",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Page Paramètres parent/enseignant: année d'étude, valeur de N, chronomètre (niveaux 4-5), thèmes d'anglais, listes de mots, recommencer à zéro, crédits et licences",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Moteur commun de jeu: 5 niveaux, 10 exercices tirés au hasard (jamais le même deux fois de suite), 7 sur 10 pour passer, moment de correction selon le niveau, bilan avec explications",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Jeux de nombres: compter, mets en ordre, plus petit ou plus grand, compare, avant et après, monnaie, dizaines et unités, droite numérique, suites, pair/impair, l'heure, mémoire des calculs",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Additions, soustractions et problèmes écrits (addition et soustraction) avec lecture à voix haute",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Jeux de lettres et de mots: lettres avant/après, lettre manquante, ordre alphabétique, lettres manquantes, son mystère, syllabes, phrase mélangée, un/une, mini-dictée (liste orthographique du Ministère selon l'année)",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Jeux d'anglais: mots et images, images et mots (glisser), mémoire mot-image, avec thèmes choisis",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Récompense de l'échec: réaction amusante à chaque erreur, récompense quand l'élève réessaie, et les exercices ratés reviennent sous forme de mini-jeu",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Couronnes: une par fin de jeu, jeu terminé rejouable à partir du niveau 1 sans perdre les couronnes",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Base SQLite locale (enfant, jeu, progression, couronne, reponse, parametre), structurée pour permettre plus tard une synchronisation facultative au Canada (Québec de préférence)",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Conformité à la Loi 25: données minimales, stockées localement par défaut, aucune donnée hors Canada, consentement parental, pas de compte obligatoire",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Conformité à la législation scolaire du Québec et contenu entièrement en français (anglais seulement dans les jeux d'anglais)",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Images (OpenMoji) et sons (voix de l'appareil, Kenney, Piper plus tard) avec page « Crédits et licences » et CREDITS.md",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "Interface adaptable aux tablettes et téléphones (Android/iOS plus tard): tailles tactiles, pas d'interaction réservée à la souris",
+   "status": "todo"
+  },
+  {
+   "kind": "create",
+   "text": "(idea) Toute idée d'amélioration (performance ou pédagogie) est énoncée et confirmée avec l'équipe de développement avant d'être réalisée",
+   "status": "todo"
+  }
+ ],
+ "out_of_scope": [
+  "Versions Android et iOS (à prévoir dans la conception, pas à livrer maintenant)",
+  "Synchronisation infonuagique (garder la possibilité ouverte, ne pas la construire)",
+  "Comptes en ligne et publicité"
+ ],
+ "decisions": [
+  "Stockage local seulement au départ; l'architecture doit permettre une synchronisation facultative hébergée au Canada plus tard",
+  "Plusieurs profils d'élèves par poste (usage en classe)",
+  "Récompense de l'échec: récompense pour réessayer et mini-jeu des erreurs",
+  "Passage au niveau suivant automatique dès 7 réussis sur 10",
+  "Chronomètre désactivé par défaut"
+ ]
+}

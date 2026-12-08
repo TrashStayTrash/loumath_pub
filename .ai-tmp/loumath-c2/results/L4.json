@@ -1,0 +1,10 @@
+{"status":"done","outputs":[
+{"path":"src/helpers/parentCheck.ts","layer":"helpers","note":"pure question (factors 6-9 named constants) and answer check"},
+{"path":"src/views/SettingsView.vue","layer":"views","note":"Élèves section wired: parent check unlocked until view unmount, edit with client validation, delete with confirmation, active student cleared by store.remove"},
+{"path":"src/components/EditStudentDialog.vue","layer":"components","note":"reuses YearButtons; errorMessage prop"},
+{"path":"src/components/ParentCheckDialog.vue","layer":"components","note":"errorMessage prop"},
+{"path":"src/components/DeleteStudentDialog.vue","layer":"components","note":"errorMessage prop"},
+{"path":"src/helpers/readText.ts","layer":"helpers","note":"readYearLabel"},
+{"path":"src/locales/fr.ts","layer":"locales","note":"added parentCheck.wrongAnswer, studentSettings.actionError; removed editStudent.year.1..6"}],
+"removed":[{"path":"src/locales/fr.ts","what":"editStudent.year.1..6 (duplicate of year.short.*)"},{"path":"src/components/EditStudentDialog.vue","what":"yearChoices and v-btn-toggle"},{"path":"src/views/SettingsView.vue","what":"static placeholders"}],
+"checks":[{"command":"npm run build","status":"passed","note":"built"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"scripts/ does not exist"}]}

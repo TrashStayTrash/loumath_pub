@@ -1,0 +1,10 @@
+{"objective":"C20: all interface texts out of the code into src/locales/fr.ts. C19: connect the updater per brief.md Part 2 (checkbox + Chercher une mise a jour button, no check at open or startup). brief-change-1.md is cancelled by brief-change-2.md.","tasks":[
+{"id":"T1","owner":"ui-agent","phase":"logic","goal":"C20 texts out of code (done).","depends_on":[]},
+{"id":"B1","owner":"bck-agent","goal":"C19 backend registration and contract (done).","depends_on":["T1"]},
+{"id":"U2","owner":"ui-agent","phase":"style","goal":"Settings page style with consent card (done).","depends_on":["T1"]},
+{"id":"U3","owner":"ui-agent","phase":"logic","goal":"Wiring with Chercher button per brief.md (done, matches brief.md).","depends_on":["B1","U2"]},
+{"id":"U4","owner":"ui-agent","phase":"style","goal":"Change-1 dialog and page states (done, now CANCELLED, to be reverted by U6).","depends_on":["U3"]},
+{"id":"U5","owner":"ui-agent","phase":"logic","goal":"Change-1 logic (CANCELLED, stopped).","depends_on":["U4"]},
+{"id":"U6","owner":"ui-agent","phase":"style","goal":"Restore the brief.md Part 2 card in src/components/ and src/views/SettingsView.vue (consent checkbox with ORIGINAL wording, always-visible Chercher une mise a jour button disabled until ticked, states: up to date, available with Mettre a jour and Plus tard, downloading with progress bar and Annuler, installing, error with Reessayer and Plus tard); remove change-1 artifacts (UpdatePageStatus, UpdateDialog, texts update.checking, update.checkFailed, update.availableButton, new consent wording) and restore texts of brief.md in fr.ts.","depends_on":["U5"]},
+{"id":"U7","owner":"ui-agent","phase":"logic","goal":"Wire the restored card in src/stores/updateStore.ts and SettingsView.vue per brief.md and B1 contract: no check at page open or startup, consent never stored and reset by Plus tard, remove unused code (UpdateCardState if unused, placeholders, etc).","depends_on":["U6"]}
+]}

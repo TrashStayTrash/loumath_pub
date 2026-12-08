@@ -1,0 +1,9 @@
+{"status":"done","outputs":[
+{"path":"src/components/StudentSettingsList.vue","layer":"components","note":"rows with Modifier/Supprimer, empty state; events edit/delete"},
+{"path":"src/components/ParentCheckDialog.vue","layer":"components","note":"multiplication question dialog; ids parent-check-answer, parent-check-error-slot"},
+{"path":"src/components/EditStudentDialog.vue","layer":"components","note":"first name + year buttons 1-6; id edit-student-error-slot hook"},
+{"path":"src/components/DeleteStudentDialog.vue","layer":"components","note":"warning, default button Garder"},
+{"path":"src/views/SettingsView.vue","layer":"views","note":"Élèves section with static placeholders, dialogs closed"},
+{"path":"src/locales/fr.ts","layer":"locales","note":"keys studentSettings.*, parentCheck.*, editStudent.* (incl. year.1-6), deleteStudent.* added"}],
+"removed":[],
+"checks":[{"command":"npm run build","status":"passed","note":"built"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"scripts/ does not exist"}]}

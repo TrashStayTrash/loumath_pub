@@ -1,0 +1,1 @@
+{"status":"cancelled","outputs":[],"removed":[],"checks":[{"command":"npm run build","status":"not run","note":"task cancelled before any edit"}],"notes":["Cancelled on request (brief-change-1 withdrawn). No file touched; only read."]}

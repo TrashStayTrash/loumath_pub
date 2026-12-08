@@ -1,0 +1,15 @@
+export const frUpdate = {
+  "update.title": "Mises à jour",
+  "update.consent": "Je suis un parent ou un enseignant. Je comprends que, pour chercher et télécharger la mise à jour, l’adresse IP de cet appareil sera transmise à GitHub, dont les serveurs peuvent se trouver hors du Canada. Aucune donnée sur les élèves n’est envoyée. Je peux dire « Plus tard » sans rien perdre.",
+  "update.check": "Chercher une mise à jour",
+  "update.upToDate": "LouMath est à jour.",
+  "update.available": "Une nouvelle version de LouMath est prête (version {version}).",
+  "update.install": "Mettre à jour",
+  "update.later": "Plus tard",
+  "update.downloading": "Téléchargement en cours…",
+  "update.progress": "{percent} %",
+  "update.cancel": "Annuler",
+  "update.installing": "Installation en cours. LouMath va redémarrer.",
+  "update.error": "Oups, la mise à jour n’a pas fonctionné. L’application garde sa version actuelle.",
+  "update.retry": "Réessayer",
+} as const;

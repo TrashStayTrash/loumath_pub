@@ -1,0 +1,9 @@
+{"status":"done","outputs":[
+{"path":"src/types/settings.ts","layer":"types","note":"mirrors DTOs"},
+{"path":"src/api/settings.ts","layer":"api client","note":"getStudentSettings, saveStudentSettings (reset wrapper not added: unused, form-only defaults)"},
+{"path":"src/helpers/settingsValidation.ts","layer":"helper","note":"same bounds as server; words per level 2..10 assumed"},
+{"path":"src/helpers/settingsDefaults.ts","layer":"helper","note":"client copy of Rust defaults for Valeurs par defaut (no backend command returns defaults without deleting rows)"},
+{"path":"src/stores/settingsStore.ts","layer":"store","note":"6 state fields; load, save, fillFormWithDefaults(studyYear), isDirty, problems, canSave"},
+{"path":"src/locales/fr.ts","layer":"locales","note":"2 settingsRules.* keys"}],
+"removed":[],
+"checks":[{"command":"npm run build","status":"passed","note":"vue-tsc and vite build ok"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

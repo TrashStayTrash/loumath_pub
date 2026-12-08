@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "loumath",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "identifier": "com.naqui.loumath",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -35,7 +35,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE5RDVEOTMxNjlFMTA4RTQKUldUa0NPRnBNZG5WR1RpM2FleEViR2lNN1orQXlCOWpweWNXZ2p0d0EvVXR0WHIwYlFUak45b1cK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRBMUY3NjhFNzE0RDA2NUYKUldSZkJrMXhqbllmU3ZRQmJNeXpqWjZGZXI0SmJVY1B4V2cvNHlMaXI1cE5ndUp4cmdmNGNtU0wK",
       "endpoints": [
         "https://github.com/TrashStayTrash/loumath_pub/releases/latest/download/latest.json"
       ],

@@ -4,8 +4,7 @@ import type { ArithmeticOperator } from "../helpers/arithmeticHelper";
 import { readText } from "../helpers/readText";
 import type { TextKey } from "../locales/fr";
 
-const SIGN_BY_OPERATOR: Record<ArithmeticOperator, string> = { add: "+", subtract: "−" };
-const OPERATORS: ArithmeticOperator[] = ["add", "subtract"];
+const SIGN_BY_OPERATOR: Record<ArithmeticOperator, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
 
 const props = defineProps<{
   idPrefix: string;
@@ -13,6 +12,8 @@ const props = defineProps<{
   secondTerm: number;
   /** Sign in the slot, or null while empty. */
   sign: ArithmeticOperator | null;
+  /** Signs offered as tokens, in order. */
+  operators: ArithmeticOperator[];
   /** The sign is given: no tokens, no dropping. */
   locked: boolean;
   /** Text of the answer box: the chosen number or "?". */
@@ -73,7 +74,7 @@ watch(() => [props.firstTerm, props.secondTerm], () => {
     </div>
     <div v-if="!locked" :id="`${idPrefix}-tokens`" class="sign-tokens" role="group" :aria-label="readText('story.signTokensLabel')">
       <button
-        v-for="operator in OPERATORS"
+        v-for="operator in operators"
         :id="`${idPrefix}-token-${operator}`"
         :key="operator"
         type="button"
@@ -100,7 +101,7 @@ watch(() => [props.firstTerm, props.secondTerm], () => {
 .sign-box-slot { cursor: pointer; touch-action: manipulation; }
 .sign-box-ready { background: rgba(var(--v-theme-primary), 0.15); }
 .sign-fixed { font-size: 3.5rem; font-weight: 900; }
-.sign-tokens { display: flex; gap: 24px; }
+.sign-tokens { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .sign-token { min-width: 112px; min-height: 112px; font-size: 3.5rem; font-weight: 900; border-radius: 28px; cursor: grab; touch-action: manipulation; user-select: none; background: rgba(var(--v-theme-nombres), 0.15); color: rgb(var(--v-theme-nombres)); border: 4px solid rgba(var(--v-theme-nombres), 0.3); }
 .sign-token-selected { border-color: rgb(var(--v-theme-primary)); background: rgba(var(--v-theme-primary), 0.2); transform: translateY(-8px); }
 @media (max-width: 600px) {

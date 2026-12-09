@@ -14,6 +14,7 @@ const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
 
 const statement = computed(() => props.exercise.statement);
 const operation = computed(() => statement.value.operation as ArithmeticOperator);
+const signOptions = computed(() => (statement.value.signOptions ?? ["add", "subtract"]) as ArithmeticOperator[]);
 const signLocked = computed(() => statement.value.signShown === true);
 const choices = computed(() => (statement.value.choices ?? []) as number[]);
 const showVerify = computed(() => CORRECTION_MODES_WITH_BUTTON.includes(props.correctionMode));
@@ -78,6 +79,7 @@ watch(() => props.exercise, resetExercise);
       :first-term="Number(statement.firstTerm)"
       :second-term="Number(statement.secondTerm)"
       :sign="shownSign"
+      :operators="signOptions"
       :locked="signLocked"
       :result-text="resultText"
       @place="placeSign"

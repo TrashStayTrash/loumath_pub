@@ -3,6 +3,7 @@ import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import StudentChip from "../components/StudentChip.vue";
 import SubjectCard from "../components/SubjectCard.vue";
+import TotalsPanel from "../components/TotalsPanel.vue";
 import { isSubjectCode, readSubjectText, readText } from "../helpers/readText";
 import { useStudentStore } from "../stores/studentStore";
 import { useSubjectSummaryStore } from "../stores/subjectSummaryStore";
@@ -33,10 +34,13 @@ onMounted(() => store.load());
       <StudentChip :first-name="studentStore.activeStudent?.prenom ?? ''" @change="router.push('/eleves')" />
       <v-btn id="home-settings" icon="mdi-cog-outline" color="primary" variant="tonal" size="large" :aria-label="readText('home.settingsLabel')" @click="router.push('/parametres')" />
     </div>
-    <div class="text-center mb-8">
-      <div class="logo text-primary">{{ readText("app.name") }}</div>
-      <h1 class="headline text-ink mt-6">{{ readText("home.title") }}</h1>
-      <p class="text-h6 text-ink-soft">{{ readText("home.subtitle") }}</p>
+    <div class="home-top mb-8">
+      <div class="home-title text-center">
+        <div class="logo text-primary">{{ readText("app.name") }}</div>
+        <h1 class="headline text-ink mt-6">{{ readText("home.title") }}</h1>
+        <p class="text-h6 text-ink-soft">{{ readText("home.subtitle") }}</p>
+      </div>
+      <TotalsPanel v-if="!store.isLoading && !store.hasError" class="home-totals" :crown-total="store.crownTotal" :star-total="store.starTotal" />
     </div>
     <div v-if="store.isLoading" id="home-loading" class="text-center">
       <v-progress-circular indeterminate color="primary" size="64" />
@@ -63,6 +67,7 @@ onMounted(() => store.load());
           <template #summary>
             <span :class="`text-${subject.summary.matiere}`">{{ readText("home.gameCount", { count: subject.summary.game_count }) }}</span>
             <span class="text-crown-ink"><v-icon color="crown" icon="mdi-crown-outline" /> {{ subject.summary.crown_total }}</span>
+            <span class="text-crown-ink"><v-icon color="warning" icon="mdi-star-outline" /> {{ subject.summary.star_total }}</span>
           </template>
         </SubjectCard>
       </v-col>
@@ -82,5 +87,13 @@ onMounted(() => store.load());
 .logo,
 .headline {
   font-size: var(--font-size-screen-headline);
+}
+.home-top { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
+.home-totals { order: 1; }
+@media (min-width: 900px) {
+  /* The title stays centred on the page: an empty column of the same width sits on the left. */
+  .home-top { grid-template-columns: 1fr auto 1fr; }
+  .home-title { grid-column: 2; }
+  .home-totals { grid-column: 3; order: 0; justify-self: end; }
 }
 </style>

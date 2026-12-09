@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-import { listFailedExercises } from "../api/mistakes";
+import { clearFailedExercises, listFailedExercises } from "../api/mistakes";
 import { getStudentSettings } from "../api/settings";
 import { describeError } from "../helpers/describeError";
 import { mistakeTip } from "../helpers/mistakeTip";
@@ -20,6 +20,7 @@ export const useMistakesGameStore = defineStore("mistakesGame", () => {
   const failureStore = useFailureReactionStore();
   const exercises = ref<MistakeExercise[]>([]);
   const position = ref(0);
+  const currentSubject = ref<string | null>(null);
   const aids = ref<HelpSettings | null>(null);
   const isLoading = ref(false);
   const errorMessage = ref<string | null>(null);
@@ -54,6 +55,7 @@ export const useMistakesGameStore = defineStore("mistakesGame", () => {
   /** Loads the failed exercises of the subject and starts at the first. Sets errorMessage (French) on failure. */
   async function start(subject: string): Promise<void> {
     failureStore.resetSeries();
+    currentSubject.value = subject;
     exercises.value = [];
     position.value = 0;
     errorMessage.value = null;
@@ -78,9 +80,23 @@ export const useMistakesGameStore = defineStore("mistakesGame", () => {
     return "retry";
   }
 
+  /** After the last mistake the list is cleared: the subject button hides until a new error is recorded. */
+  async function finishReplay(): Promise<void> {
+    const studentId = studentStore.activeStudentId;
+    const subject = currentSubject.value;
+    if (studentId === null || subject === null) return;
+    try {
+      await clearFailedExercises(studentId, subject);
+      failedCountBySubject.value = { ...failedCountBySubject.value, [subject]: 0 };
+    } catch (error) {
+      errorMessage.value = describeError(error);
+    }
+  }
+
   function goToNext(): void {
     failureStore.resetExercise();
     position.value += 1;
+    if (isFinished.value) void finishReplay();
   }
 
   /** Leaving the page: stops the voice. */

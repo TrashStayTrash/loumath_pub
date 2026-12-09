@@ -8,12 +8,18 @@ import type { CorrectionMode, GameAnswerEvent, GeneratedExercise } from "../type
 import type { HelpSettings } from "../types/settings";
 import ArithmeticEquation from "./ArithmeticEquation.vue";
 
+const TEXT_PREFIX_BY_OPERATOR: Record<ArithmeticOperator, string> = {
+  add: "additions",
+  subtract: "soustractions",
+  multiply: "multiplications",
+  divide: "divisions",
+};
+const OPERATORS_WITH_DOTS: ArithmeticOperator[] = ["add", "subtract"];
 const CORRECTION_MODES_WITH_BUTTON: CorrectionMode[] = ["at_verify", "at_next_question"];
 const MAXIMUM_DOTS_TOTAL = 10;
 
 const props = defineProps<{
-  /** Prefix of the game ids and of its locale keys, such as "additions". */
-  textPrefix: string;
+  /** Operation of the game, used when the exercise does not say its own (exercises saved before the crown mix). */
   operator: ArithmeticOperator;
   exercise: GeneratedExercise;
   aids: HelpSettings;
@@ -27,6 +33,7 @@ const shownAnswer = ref<number | null>(null);
 const showTryAgain = ref(false);
 
 const statement = computed(() => props.exercise.statement);
+const activeOperator = computed(() => (statement.value.operator as ArithmeticOperator | undefined) ?? props.operator);
 const kind = computed(() => statement.value.kind as ArithmeticKind);
 const firstTerm = computed(() => Number(statement.value.firstTerm));
 const secondTerm = computed(() => Number(statement.value.secondTerm));
@@ -34,13 +41,13 @@ const total = computed(() => Number(statement.value.total));
 const maximum = computed(() => Number(statement.value.maximum));
 const choices = computed(() => (statement.value.choices ?? []) as number[]);
 const missingPosition = computed(() => (kind.value === "missing" ? (statement.value.missingPosition as MissingPosition) : null));
-const showDots = computed(() => props.aids.count_dots && kind.value === "choice" && Math.max(firstTerm.value, secondTerm.value, total.value) <= MAXIMUM_DOTS_TOTAL);
+const showDots = computed(() => props.aids.count_dots && OPERATORS_WITH_DOTS.includes(activeOperator.value) && kind.value === "choice" && Math.max(firstTerm.value, secondTerm.value, total.value) <= MAXIMUM_DOTS_TOTAL);
 const showVerify = computed(() => CORRECTION_MODES_WITH_BUTTON.includes(props.correctionMode));
 const verifyTextKey = computed(() => (props.correctionMode === "at_next_question" ? "feedback.next" : "feedback.verify"));
 const questionSuffix = computed(() => (kind.value === "missing" ? "questionMissing" : "questionResult"));
 
 function text(suffix: string, values: Record<string, string | number> = {}): string {
-  return readText(`${props.textPrefix}.${suffix}` as TextKey, values);
+  return readText(`${TEXT_PREFIX_BY_OPERATOR[activeOperator.value]}.${suffix}` as TextKey, values);
 }
 
 function submitAnswer(value: number): void {
@@ -75,7 +82,7 @@ watch(() => props.exercise, () => {
     <h2 id="arithmetic-question" class="arithmetic-question text-ink">{{ text(questionSuffix) }}</h2>
     <ArithmeticEquation
       id-prefix="arithmetic"
-      :operator="operator"
+      :operator="activeOperator"
       :dots-label="text('dotsLabel', { first: firstTerm, second: secondTerm })"
       :slot-label="text('slotLabel')"
       :first-term="firstTerm"

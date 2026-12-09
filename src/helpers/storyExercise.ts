@@ -1,8 +1,9 @@
 import type { GeneratedExercise, GeneratorContext } from "../types/game";
 import type { RandomSource } from "./shuffle";
 import {
-  buildNumberChoices, generateDifference, generateSum, type ArithmeticOperator,
+  buildNumberChoices, generateDifference, generateProduct, generateSum, TABLE_MAXIMUM_PRODUCT, type ArithmeticOperator,
 } from "./arithmeticHelper";
+import { operationsAvailable, pickOperation } from "./operationMix";
 import { readText } from "./readText";
 import { buildStory } from "./storyBuilder";
 
@@ -30,6 +31,14 @@ function drawNumbers(operation: ArithmeticOperator, range: Range, random: Random
     const sum = generateSum(range.minimum, range.maximum, null, random);
     return { first: sum.firstTerm, second: sum.secondTerm, result: sum.total };
   }
+  if (operation === "multiply") {
+    const product = generateProduct(random);
+    return { first: product.firstTerm, second: product.secondTerm, result: product.total };
+  }
+  if (operation === "divide") {
+    const product = generateProduct(random);
+    return { first: product.total, second: product.firstTerm, result: product.secondTerm };
+  }
   const difference = generateDifference(range.minimum, range.maximum, null, random);
   return { first: difference.minuend, second: difference.subtrahend, result: difference.difference };
 }
@@ -40,22 +49,40 @@ export function formatStoryAnswer(operation: ArithmeticOperator, result: number 
 }
 
 function parseOperation(value: string): ArithmeticOperator | null {
-  return value === "add" || value === "subtract" ? value : null;
+  return value === "add" || value === "subtract" || value === "multiply" || value === "divide" ? value : null;
 }
 
-/** Generates a written problem of the given operation; levels follow the crown rule through the context. */
+const EXPLANATION_KEY_BY_OPERATION = {
+  add: "story.explanationAdd",
+  subtract: "story.explanationSubtract",
+  multiply: "story.explanationMultiply",
+  divide: "story.explanationDivide",
+} as const;
+const SIGN_MISTAKE_KEY_BY_OPERATION = {
+  add: "story.signMistakeAdd",
+  subtract: "story.signMistakeSubtract",
+  multiply: "story.signMistakeMultiply",
+  divide: "story.signMistakeDivide",
+} as const;
+
+/**
+ * Generates a written problem of the game's own operation (add or subtract). The crowns of the game mix in the other
+ * operation, then multiplications and divisions (see operationMix.ts); levels follow the crown rule through the context.
+ */
 export function generateStoryExercise(
   context: GeneratorContext,
-  operation: ArithmeticOperator,
+  own: "add" | "subtract",
   random: RandomSource = Math.random,
 ): GeneratedExercise {
   const { effectiveLevel, extraSteps } = context;
-  const range = rangeFor(effectiveLevel, extraSteps);
+  const operation = pickOperation(own, context.crownCount, random);
+  const isTables = operation === "multiply" || operation === "divide";
+  const range = isTables ? { minimum: 2, maximum: TABLE_MAXIMUM_PRODUCT } : rangeFor(effectiveLevel, extraSteps);
   const { first, second, result } = drawNumbers(operation, range, random);
   const signShown = effectiveLevel < LEVEL_THREE;
   return {
     statement: {
-      operation, firstTerm: first, secondTerm: second, result,
+      operation, signOptions: operationsAvailable(own, context.crownCount), firstTerm: first, secondTerm: second, result,
       story: buildStory(operation, first, second, random),
       signShown,
       autoRead: effectiveLevel < 2,
@@ -63,7 +90,7 @@ export function generateStoryExercise(
       choices: buildNumberChoices(result, effectiveLevel >= LEVEL_THREE, random),
     },
     rightAnswer: formatStoryAnswer(operation, result),
-    explanation: readText(operation === "add" ? "story.explanationAdd" : "story.explanationSubtract", { first, second, result }),
+    explanation: readText(EXPLANATION_KEY_BY_OPERATION[operation], { first, second, result }),
   };
 }
 
@@ -73,6 +100,5 @@ export function explainStoryMistake(exercise: GeneratedExercise, givenAnswer: st
   const { operation, firstTerm, secondTerm, result } = exercise.statement;
   const rightOperation = parseOperation(String(operation));
   if (rightOperation === null || parseOperation(givenSign) === null || givenSign === rightOperation) return null;
-  const key = rightOperation === "add" ? "story.signMistakeAdd" : "story.signMistakeSubtract";
-  return readText(key, { first: Number(firstTerm), second: Number(secondTerm), result: Number(result) });
+  return readText(SIGN_MISTAKE_KEY_BY_OPERATION[rightOperation], { first: Number(firstTerm), second: Number(secondTerm), result: Number(result) });
 }

@@ -3,6 +3,7 @@ import CreditsEntryRow from "../components/CreditsEntryRow.vue";
 import CreditsHeader from "../components/CreditsHeader.vue";
 import CreditsSection from "../components/CreditsSection.vue";
 import { creditEntries } from "../data/credits/creditEntries";
+import { groupCreditEntries } from "../data/credits/groupCreditEntries";
 import type { CreditKind } from "../data/credits/creditTypes";
 import { readText } from "../helpers/readText";
 
@@ -15,7 +16,7 @@ const sectionKinds: readonly { kind: CreditKind; color: string }[] = [
 ];
 
 const sections = sectionKinds
-  .map(({ kind, color }) => ({ kind, color, entries: creditEntries.filter((entry) => entry.kind === kind) }))
+  .map(({ kind, color }) => ({ kind, color, entries: groupCreditEntries(creditEntries.filter((entry) => entry.kind === kind)) }))
   .filter((section) => section.entries.length > 0);
 </script>
 

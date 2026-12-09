@@ -11,6 +11,7 @@ defineProps<{
   level: number;
   dotStates: ExerciseDotState[];
   crownTotal: number;
+  starTotal: number;
   gameCrowns: number;
   currentExercise: number;
   successCount: number;
@@ -18,7 +19,7 @@ defineProps<{
 </script>
 
 <template>
-  <GameFrameHeader :active-subject="subject" :crown-total="crownTotal" />
+  <GameFrameHeader :active-subject="subject" :crown-total="crownTotal" :star-total="starTotal" />
   <v-main>
     <div class="frame-page">
       <GameStatusBar :subject="subject" :game-name="gameName" :level="level" :dot-states="dotStates">

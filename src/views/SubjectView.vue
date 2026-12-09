@@ -30,7 +30,7 @@ const title = computed(() => (isSubjectCode(props.subject) ? readSubjectText(pro
 
 <template>
   <div id="subject-view">
-    <SubjectHeader :crown-total="store.subjectGames?.crown_total ?? 0" />
+    <SubjectHeader :crown-total="store.subjectGames?.crown_total ?? 0" :star-total="store.subjectGames?.star_total ?? 0" :active-subject="isSubjectCode(subject) ? subject : null" />
     <v-main>
       <v-container fluid class="pa-4 pa-sm-8">
         <p class="subject-label">{{ title.toUpperCase() }}</p>
@@ -57,6 +57,7 @@ const title = computed(() => (isSubjectCode(props.subject) ? readSubjectText(pro
               :description="item.description"
               :level="item.game.niveau"
               :crowns="item.game.crown_count"
+              :stars="item.game.star_count"
               :finished="item.game.termine"
               :color="subject"
               :replay-busy="store.isReplaying"

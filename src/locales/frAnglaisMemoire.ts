@@ -7,6 +7,7 @@ export const frAnglaisMemoire = {
   "anglaisMemoire.imageLabel": "Image",
   "anglaisMemoire.wordHeard": "mot à écouter",
   "anglaisMemoire.outOfTries": "Oups ! Les cartes se sont mélangées dans ta tête. On essaie autrement ?",
+  "anglaisMemoire.pairTip": "Ces deux cartes ne vont pas ensemble. Regarde bien le mot et l’image, puis essaie une autre paire.",
   "anglaisMemoire.restart": "Recommencer",
   "anglaisMemoire.next": "Exercice suivant",
   "anglaisMemoire.explain": "Les paires : {pairs}.",

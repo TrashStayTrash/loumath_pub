@@ -1,4 +1,5 @@
 pub mod cancel_exercise_timer;
+pub mod clear_failed_exercises;
 pub mod crown_queries;
 pub mod exercise_timer_dto;
 pub mod exercise_timer_runner;

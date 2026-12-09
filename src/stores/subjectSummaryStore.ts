@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { getSubjectSummaries } from "../api/subjectSummary";
 import type { SubjectSummary } from "../types/subjectSummary";
 import { useStudentStore } from "./studentStore";
@@ -7,6 +7,8 @@ import { useStudentStore } from "./studentStore";
 export const useSubjectSummaryStore = defineStore("subjectSummary", () => {
   const studentStore = useStudentStore();
   const summaries = ref<SubjectSummary[]>([]);
+  const starTotal = computed(() => summaries.value.reduce((sum, summary) => sum + summary.star_total, 0));
+  const crownTotal = computed(() => summaries.value.reduce((sum, summary) => sum + summary.crown_total, 0));
   const isLoading = ref(false);
   const hasError = ref(false);
 
@@ -29,5 +31,5 @@ export const useSubjectSummaryStore = defineStore("subjectSummary", () => {
     }
   }
 
-  return { summaries, isLoading, hasError, load };
+  return { summaries, crownTotal, starTotal, isLoading, hasError, load };
 });

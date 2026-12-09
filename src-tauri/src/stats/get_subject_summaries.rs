@@ -1,6 +1,7 @@
 use tauri::State;
 
 use crate::error::AppError;
+use crate::stats::courage_stars::read_subject_star_total;
 use crate::stats::enabled_game_filter::{disabled_value, game_prefix, ENABLED_GAME_CONDITION};
 use crate::stats::subject_summary_dto::SubjectSummaryDto;
 use crate::students::student_queries::ensure_student_exists;
@@ -41,6 +42,7 @@ pub fn get_subject_summaries(student_id: i64, state: State<'_, AppState>) -> Res
             game_count,
             finished_count,
             crown_total,
+            star_total: read_subject_star_total(&conn, student_id, subject)?,
         });
     }
     Ok(summaries)

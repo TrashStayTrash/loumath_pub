@@ -18,6 +18,7 @@ import type { GameAnswerEvent } from "../types/game";
 
 const CODE_SEPARATOR = ".";
 const FALLBACK_SUBJECT = "nombres";
+const MAXIMUM_REACTION_LEVEL = 3;
 const SHAKE_DURATION_MS = 500;
 
 const props = defineProps<{ code: string }>();
@@ -35,6 +36,7 @@ const subject = computed(() => (isSubjectCode(subjectCode.value) ? subjectCode.v
 const gameName = computed(() => engine.series?.game_name ?? "");
 const gameCrowns = computed(() => engine.finishedSeries?.crown_count ?? engine.series?.crown_count ?? 0);
 const crownTotal = computed(() => subjectGamesStore.subjectGames?.crown_total ?? 0);
+const starTotal = computed(() => subjectGamesStore.subjectGames?.star_total ?? 0);
 
 function startSeries(): void {
   if (game.value !== null && subject.value !== null) engine.start(game.value);
@@ -58,10 +60,18 @@ async function handleAnswer(event: GameAnswerEvent): Promise<void> {
   }
 }
 
+/** A game that judges inside one exercise (memory) reports its wrong tries; the reaction is for levels 1 to 3 only. */
+function handleGameMistake(tip: string): void {
+  if (engine.level <= MAXIMUM_REACTION_LEVEL) void failureStore.reactToMistake(tip);
+}
+
 function leaveGame(): void {
   engine.leave();
   failureStore.resetExercise();
 }
+
+// The header shows a courage star at once (the backend total is already saved).
+watch(() => failureStore.courageStarCount, (count, before) => { if (count > before) subjectGamesStore.addStar(); });
 
 watch(() => failureStore.shakeCount, () => {
   isShaking.value = true;
@@ -84,6 +94,7 @@ watch(subject, (value) => { if (value !== null) subjectGamesStore.load(value); }
       :level="engine.level"
       :dot-states="engine.exerciseDots"
       :crown-total="crownTotal"
+      :star-total="starTotal"
       :game-crowns="gameCrowns"
       :current-exercise="engine.exerciseNumber"
       :success-count="engine.successCount"
@@ -115,6 +126,7 @@ watch(subject, (value) => { if (value !== null) subjectGamesStore.load(value); }
             :aids="engine.difficulty?.aids ?? engine.series.help"
             :correction-mode="engine.correctionMode"
             @answer="handleAnswer"
+            @mistake="handleGameMistake"
           />
         </ShakeArea>
         <FailureTip :tip="failureStore.currentTip ?? ''" />

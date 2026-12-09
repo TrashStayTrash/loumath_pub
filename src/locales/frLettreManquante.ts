@@ -7,6 +7,7 @@ export const frLettreManquante = {
   "lettreManquante.rowLabel": "La suite de lettres",
   "lettreManquante.choicesLabel": "Les lettres à choisir",
   "lettreManquante.choiceLabel": "Lettre {letter}",
+  "lettreManquante.choiceSelectedLabel": "Lettre {letter}, choisie. Touche le trou où la poser.",
   "lettreManquante.letterLabel": "Lettre {letter}",
   "lettreManquante.slotLabel": "Trou à remplir",
   "lettreManquante.slotFilledLabel": "Trou, contient {letter}. Touche pour reprendre la lettre.",

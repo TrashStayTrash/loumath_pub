@@ -13,6 +13,8 @@ export const frStory = {
   "story.signTokenSelectedLabel": "Signe {sign}, choisi : touche la case pour le poser",
   "story.signName.add": "plus",
   "story.signName.subtract": "moins",
+  "story.signName.multiply": "fois",
+  "story.signName.divide": "divisé par",
   "story.resultSlotLabel": "Case de la réponse",
   "story.choicesLabel": "Les réponses possibles",
   "story.choiceLabel": "Réponse {number}",
@@ -21,4 +23,8 @@ export const frStory = {
   "story.explanationSubtract": "Ici, on enlève une partie : c’est une soustraction. {first} moins {second} égale {result}.",
   "story.signMistakeAdd": "Presque ! Dans cette histoire, on ajoute : il faut le signe plus. {first} plus {second} égale {result}.",
   "story.signMistakeSubtract": "Presque ! Dans cette histoire, on enlève : il faut le signe moins. {first} moins {second} égale {result}.",
+  "story.explanationMultiply": "Ici, on a plusieurs groupes pareils : c’est une multiplication. {first} fois {second} égale {result}.",
+  "story.explanationDivide": "Ici, on partage en parts égales : c’est une division. {first} divisé par {second} égale {result}.",
+  "story.signMistakeMultiply": "Presque ! Dans cette histoire, il y a des groupes pareils : il faut le signe fois. {first} fois {second} égale {result}.",
+  "story.signMistakeDivide": "Presque ! Dans cette histoire, on partage en parts égales : il faut le signe divisé par. {first} divisé par {second} égale {result}.",
 } as const;

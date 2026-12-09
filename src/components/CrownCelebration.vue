@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { onMounted } from "vue";
+import { playCrownFanfare } from "../helpers/gameSounds";
 import { readText } from "../helpers/readText";
 
 const SPARKLE_COUNT = 8;
 const FULL_TURN_DEGREES = 360;
 
 defineProps<{ crownCount: number }>();
+
+onMounted(playCrownFanfare);
 
 function sparkleAngle(index: number): number {
   return (FULL_TURN_DEGREES / SPARKLE_COUNT) * index;

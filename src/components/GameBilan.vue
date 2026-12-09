@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
+import { playLevelPassedSound } from "../helpers/gameSounds";
 import { readText } from "../helpers/readText";
 import CrownCelebration from "./CrownCelebration.vue";
 import type { GameBilanRow } from "../types/gameBilan";
@@ -17,6 +18,11 @@ const props = defineProps<{
 
 /** A crown is earned exactly when the series just finished passed level 5 (the backend inserts it then). */
 const crownEarned = computed(() => props.passed && props.finished);
+
+/** Passing a level (not the last one) plays the cowboy yeehaw; the last one plays the crown fanfare instead. */
+onMounted(() => {
+  if (props.passed && !props.finished) playLevelPassedSound();
+});
 
 const emit = defineEmits<{ next: []; retry: []; replay: []; back: [] }>();
 

@@ -22,6 +22,8 @@ const choices = computed(() => props.exercise.statement.choices as string[]);
 const isHeard = computed(() => props.exercise.statement.isHeard === true);
 const expected = computed(() => props.exercise.rightAnswer.split(","));
 const placed = ref<(string | null)[]>([]);
+const selectedChoice = ref<string | null>(null);
+const draggedChoice = ref<string | null>(null);
 const showTryAgain = ref(false);
 const isSpeaking = ref(false);
 const hasNoVoice = ref(false);
@@ -45,6 +47,7 @@ function listen(): void {
 
 function resetState(): void {
   placed.value = gaps.value.map(() => null);
+  selectedChoice.value = draggedChoice.value = null;
   showTryAgain.value = false;
   stopSayingLetter();
   hasNoVoice.value = false;
@@ -56,9 +59,7 @@ function emitAnswer(isRight: boolean, givenLetters: (string | null)[]): void {
   emit("answer", { givenAnswer: givenLetters.join(","), isRight });
 }
 
-function pickChoice(choice: string): void {
-  const slot = placed.value.indexOf(null);
-  if (slot === -1) return;
+function placeChoice(slot: number, choice: string): void {
   const next = [...placed.value];
   next[slot] = choice;
   if (!showVerify.value && choice !== expected.value[slot]) {
@@ -70,10 +71,28 @@ function pickChoice(choice: string): void {
   else showTryAgain.value = false;
 }
 
-function takeBack(position: number): void {
+const tapChoice = (choice: string): void => { selectedChoice.value = selectedChoice.value === choice ? null : choice; };
+
+/** A filled slot gives its letter back; an empty one takes the letter picked up by tap (tap, then tap). */
+function tapSlot(position: number): void {
   const slot = gapNumber(position);
-  if (slot === -1 || placed.value[slot] === null) return;
-  placed.value = placed.value.map((letter, index) => (index === slot ? null : letter));
+  if (slot === -1) return;
+  if (placed.value[slot] !== null) {
+    placed.value = placed.value.map((letter, index) => (index === slot ? null : letter));
+    return;
+  }
+  const choice = selectedChoice.value;
+  if (choice === null) return;
+  selectedChoice.value = null;
+  placeChoice(slot, choice);
+}
+
+function dropOnSlot(position: number): void {
+  const slot = gapNumber(position);
+  const choice = draggedChoice.value;
+  draggedChoice.value = null;
+  selectedChoice.value = null;
+  if (choice !== null && slot !== -1 && placed.value[slot] === null) placeChoice(slot, choice);
 }
 
 function verify(): void {
@@ -102,7 +121,9 @@ onBeforeUnmount(stopSayingLetter);
           class="manquante-box manquante-slot"
           :class="{ 'manquante-slot-filled': placed[gapNumber(position)] !== null }"
           :aria-label="placed[gapNumber(position)] === null ? readText('lettreManquante.slotLabel') : readText('lettreManquante.slotFilledLabel', { letter: placed[gapNumber(position)] ?? '' })"
-          @click="takeBack(position)"
+          @click="tapSlot(position)"
+          @dragover.prevent
+          @drop.prevent="dropOnSlot(position)"
         >
           {{ placed[gapNumber(position)] ?? "?" }}
         </button>
@@ -110,7 +131,7 @@ onBeforeUnmount(stopSayingLetter);
       </template>
     </div>
     <div id="lettre-manquante-choices" class="manquante-choices" role="group" :aria-label="readText('lettreManquante.choicesLabel')">
-      <button v-for="choice in freeChoices" :id="`lettre-manquante-choice-${choice}`" :key="choice" type="button" class="manquante-choice" :aria-label="readText('lettreManquante.choiceLabel', { letter: choice })" @click="pickChoice(choice)">
+      <button v-for="choice in freeChoices" :id="`lettre-manquante-choice-${choice}`" :key="choice" type="button" class="manquante-choice" :class="{ 'manquante-choice-selected': selectedChoice === choice }" draggable="true" :aria-pressed="selectedChoice === choice" :aria-label="readText(selectedChoice === choice ? 'lettreManquante.choiceSelectedLabel' : 'lettreManquante.choiceLabel', { letter: choice })" @click="tapChoice(choice)" @dragstart="draggedChoice = choice" @dragend="draggedChoice = null">
         {{ choice }}
       </button>
     </div>
@@ -131,8 +152,10 @@ onBeforeUnmount(stopSayingLetter);
 .manquante-slot { touch-action: manipulation; border: 4px dashed rgb(var(--v-theme-nombres)); background: rgb(var(--v-theme-surface)); color: rgba(var(--v-theme-nombres), 0.6); }
 .manquante-slot-filled { border-style: solid; color: rgb(var(--v-theme-lettres)); }
 .manquante-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; max-width: 1400px; }
-.manquante-choice { min-width: 96px; min-height: 120px; padding: 0 16px; font-size: 3rem; font-weight: 900; border-radius: 28px; cursor: pointer; touch-action: manipulation; background: rgba(var(--v-theme-lettres), 0.15); color: rgb(var(--v-theme-lettres)); border: 4px solid rgba(var(--v-theme-lettres), 0.3); }
+.manquante-choice { min-width: 96px; min-height: 120px; padding: 0 16px; font-size: 3rem; font-weight: 900; border-radius: 28px; cursor: grab; touch-action: manipulation; user-select: none; transition: transform 0.15s; background: rgba(var(--v-theme-lettres), 0.15); color: rgb(var(--v-theme-lettres)); border: 4px solid rgba(var(--v-theme-lettres), 0.3); }
+.manquante-choice-selected { border-color: rgb(var(--v-theme-primary)); background: rgba(var(--v-theme-primary), 0.2); transform: translateY(-8px); }
 .manquante-feedback { min-height: 2rem; font-size: 1.5rem; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .manquante-choice { transition: none; } }
 @media (max-width: 600px) {
   .manquante-question { font-size: 1.5rem; }
   .manquante-row { gap: 8px; padding: 12px; }

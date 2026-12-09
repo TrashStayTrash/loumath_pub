@@ -1,7 +1,7 @@
 import type { RandomSource } from "./shuffle";
 export type ArithmeticKind = "choice" | "typed" | "missing";
 export type MissingPosition = "first" | "second";
-export type ArithmeticOperator = "add" | "subtract";
+export type ArithmeticOperator = "add" | "subtract" | "multiply" | "divide";
 
 export interface Sum {
   firstTerm: number;
@@ -83,3 +83,16 @@ export function buildNumberChoices(answer: number, includeTens: boolean, random:
   }
   return [answer, ...wrongChoices].sort((first, second) => first - second);
 }
+
+const TABLE_MINIMUM_FACTOR = 2;
+const TABLE_MAXIMUM_FACTOR = 10;
+
+/** A multiplication table fact: firstTerm x secondTerm = total, both factors from 2 to 10. */
+export function generateProduct(random: RandomSource): Sum {
+  const firstTerm = randomInteger(TABLE_MINIMUM_FACTOR, TABLE_MAXIMUM_FACTOR, random);
+  const secondTerm = randomInteger(TABLE_MINIMUM_FACTOR, TABLE_MAXIMUM_FACTOR, random);
+  return { firstTerm, secondTerm, total: firstTerm * secondTerm };
+}
+
+/** Largest result of a table fact, used as the maximum of the typed answer. */
+export const TABLE_MAXIMUM_PRODUCT = TABLE_MAXIMUM_FACTOR * TABLE_MAXIMUM_FACTOR;

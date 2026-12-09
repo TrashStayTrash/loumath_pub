@@ -2,6 +2,7 @@ import { frFailure } from "./frFailure";
 import { frAnglaisImagesEtMots } from "./frAnglaisImagesEtMots";
 import { frAdditions } from "./frAdditions";
 import { frSoustractions } from "./frSoustractions";
+import { frMultiplications } from "./frMultiplications";
 import { frStory } from "./frStory";
 import { frStoryTemplates } from "./frStoryTemplates";
 import { frAvantApres } from "./frAvantApres";
@@ -119,6 +120,7 @@ export const fr = {
   ...frMonnaie,
   ...frAdditions,
   ...frSoustractions,
+  ...frMultiplications,
   ...frStory,
   ...frStoryTemplates,
   ...frUpdate,

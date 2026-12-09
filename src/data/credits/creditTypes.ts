@@ -17,4 +17,8 @@ export interface CreditEntry {
   status: CreditStatus;
   path: string;
   note: string;
+  /** Name shown when several files share this source (credits screen). */
+  groupName?: string;
+  /** Note shown for that group instead of the note of one file. */
+  groupNote?: string;
 }

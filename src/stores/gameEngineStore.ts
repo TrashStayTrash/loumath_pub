@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { finishGameSeries, recordExercise, startGameSeries } from "../api/gameSeries";
+import { addCourageStar } from "../api/courageStars";
 import { allowsRetry, type AnswerOutcome } from "../helpers/answerOutcome";
 import { correctionModeForLevel } from "../helpers/correctionModeByLevel";
 import { computeCrownDifficulty } from "../helpers/crownDifficulty";
@@ -121,9 +122,20 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     }
   }
 
+  /** A retry after a mistake earns a courage star: shown now and added to the student's total. */
+  function rewardRetry(): void {
+    const starsBefore = failureStore.courageStarCount;
+    failureStore.rewardRetryIfPending();
+    const studentId = studentStore.activeStudentId;
+    if (failureStore.courageStarCount > starsBefore && studentId !== null) {
+      // A star that cannot be saved must never interrupt the game: the total just misses one.
+      addCourageStar(studentId, gameCode).catch(() => undefined);
+    }
+  }
+
   /** Handles a game answer. Succeeded only without any earlier error. A mistake with retry triggers the gentle reaction. */
   async function submitAnswer(event: GameAnswerEvent): Promise<AnswerOutcome> {
-    failureStore.rewardRetryIfPending();
+    rewardRetry();
     if (event.isRight) {
       await cancelTimer();
       await recordCurrent(drawStore.firstWrongAnswer === null, null);

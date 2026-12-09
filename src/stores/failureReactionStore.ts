@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { OOPS_DURATION_MILLISECONDS, playGentleOops } from "../helpers/playGentleOops";
+import { ERROR_SOUND_DURATION_MILLISECONDS, playErrorSound } from "../helpers/gameSounds";
 import { canSpeakTip, speakTip, stopSpeakingTip } from "../helpers/speakTip";
 import { getStudentSettings } from "../api/settings";
 import { useStudentStore } from "./studentStore";
@@ -59,10 +59,10 @@ export const useFailureReactionStore = defineStore("failureReaction", () => {
     isSpeaking.value = false;
     const { errorSound, tipVoice } = await readSoundSettings();
     if (thisReaction !== reactionId) return;
-    if (errorSound) playGentleOops();
+    if (errorSound) playErrorSound();
     if (!tipVoice || !canSpeakTip()) return;
     isSpeaking.value = true;
-    const delay = (errorSound ? OOPS_DURATION_MILLISECONDS : 0) + PAUSE_BEFORE_VOICE_MILLISECONDS;
+    const delay = (errorSound ? ERROR_SOUND_DURATION_MILLISECONDS : 0) + PAUSE_BEFORE_VOICE_MILLISECONDS;
     pendingVoiceTimer = window.setTimeout(() => {
       pendingVoiceTimer = null;
       speakTip(tip, () => {

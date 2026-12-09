@@ -36,6 +36,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             stats::get_subject_summaries::get_subject_summaries,
+            stats::courage_stars::add_courage_star,
             stats::get_subject_games::get_subject_games,
             settings::get_student_settings::get_student_settings,
             game_series::start_game_series::start_game_series,
@@ -43,6 +44,7 @@ pub fn run() {
             game_series::finish_game_series::finish_game_series,
             game_series::restart_game_series::restart_game_series,
             game_series::list_failed_exercises::list_failed_exercises,
+            game_series::clear_failed_exercises::clear_failed_exercises,
             game_series::start_exercise_timer::start_exercise_timer,
             game_series::cancel_exercise_timer::cancel_exercise_timer,
             settings::save_student_settings::save_student_settings,

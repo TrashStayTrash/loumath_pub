@@ -2,11 +2,9 @@ use tauri::State;
 
 use crate::error::AppError;
 use crate::game_series::failed_exercise_dto::FailedExerciseDto;
-use crate::game_series::failed_exercise_queries::find_failed_exercises;
+use crate::game_series::failed_exercise_queries::{find_failed_exercises, SUBJECTS};
 use crate::students::student_queries::ensure_student_exists;
 use crate::AppState;
-
-const SUBJECTS: [&str; 4] = ["nombres", "lettres", "mots", "anglais"];
 
 /// Last failed exercises of a subject for the student (read only).
 #[tauri::command]

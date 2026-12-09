@@ -1,6 +1,6 @@
-import type { RandomSource } from "../../helpers/shuffle";
-import { buildNumberChoices, generateDifference, hasBorrow, type MissingPosition } from "../../helpers/arithmeticHelper";
-import { readText } from "../../helpers/readText";
+import type { RandomSource } from "../shuffle";
+import { buildNumberChoices, generateDifference, hasBorrow, type MissingPosition } from "../arithmeticHelper";
+import { readText } from "../readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 
 const LEVEL_TWO = 2;
@@ -28,7 +28,7 @@ function drawDifference(effectiveLevel: number, extraSteps: number, random: Rand
 export function generateSoustractionsExercise(context: GeneratorContext, random: RandomSource = Math.random): GeneratedExercise {
   const { effectiveLevel, extraSteps } = context;
   const { minuend, subtrahend, difference, maximum } = drawDifference(effectiveLevel, extraSteps, random);
-  const base = { firstTerm: minuend, secondTerm: subtrahend, total: difference, maximum };
+  const base = { operator: "subtract", firstTerm: minuend, secondTerm: subtrahend, total: difference, maximum };
   if (effectiveLevel > LEVEL_FOUR) {
     const missingPosition: MissingPosition = random() < MISSING_FIRST_CHANCE ? "first" : "second";
     const isFirstMissing = missingPosition === "first";

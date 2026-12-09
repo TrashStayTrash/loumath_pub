@@ -31,4 +31,10 @@ export const loumathTheme: ThemeDefinition = {
     "crown-soft": "#fff4cc",
     "crown-ink": "#7a5200",
   },
+  // Vuetify defaults (0.04 hover, 0.12 focus) are too faint for children: the hover must be seen at once.
+  variables: {
+    "hover-opacity": 0.22,
+    "focus-opacity": 0.3,
+    "pressed-opacity": 0.35,
+  },
 };

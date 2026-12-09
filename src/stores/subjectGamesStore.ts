@@ -51,5 +51,10 @@ export const useSubjectGamesStore = defineStore("subjectGames", () => {
     }
   }
 
-  return { subjectGames, isLoading, hasError, isReplaying, replayError, load, replay };
+  /** A courage star was just earned in this subject: the header shows it at once. */
+  function addStar(): void {
+    if (subjectGames.value !== null) subjectGames.value = { ...subjectGames.value, star_total: subjectGames.value.star_total + 1 };
+  }
+
+  return { subjectGames, addStar, isLoading, hasError, isReplaying, replayError, load, replay };
 });

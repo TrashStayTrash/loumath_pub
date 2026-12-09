@@ -12,7 +12,7 @@ const rootFolder = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const registryFolder = join(rootFolder, "src", "data", "credits");
 const assetFolders = ["src/assets/fonts", "assets/images", "assets/audio"];
 const ignoredExtensions = [".css", ".txt", ".md"];
-const openLicencePrefixes = ["CC0", "CC BY", "CC BY-SA", "MIT", "Apache-2.0", "SIL OFL"];
+const openLicencePrefixes = ["CC0", "CC BY", "CC BY-SA", "MIT", "Apache-2.0", "Licence Pixabay", "SIL OFL"];
 
 const moduleCache = new Map();
 function loadModule(filePath) {

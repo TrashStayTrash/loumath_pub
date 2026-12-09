@@ -28,6 +28,7 @@ export function buildStory(operation: ArithmeticOperator, first: number, second:
   return readText(template, {
     name: pick(storyNames, random),
     firstObjects: countObjects(first, object),
+    first,
     secondObjects: countObjects(second, object),
     second,
     objects: object.plural,

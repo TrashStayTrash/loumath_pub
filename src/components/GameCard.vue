@@ -2,8 +2,10 @@
 import { readText } from "../helpers/readText";
 import CrownBadge from "./CrownBadge.vue";
 import LevelDots from "./LevelDots.vue";
+import StarBadge from "./StarBadge.vue";
 
 defineProps<{
+  stars: number;
   name: string;
   description: string;
   level: number;
@@ -20,7 +22,10 @@ const emit = defineEmits<{ replay: [] }>();
   <v-card class="game-card" :class="{ finished }" rounded="xl" elevation="2" min-height="150">
     <div class="card-head">
       <h2 class="game-name">{{ name }}</h2>
-      <CrownBadge :count="crowns" :highlighted="crowns > 0" />
+      <div class="card-badges">
+        <CrownBadge :count="crowns" :highlighted="crowns > 0" />
+        <StarBadge :count="stars" :aria-label="readText('subjectView.gameStars', { count: stars })" />
+      </div>
     </div>
     <p class="game-description">{{ description }}</p>
     <div v-if="finished" class="finished-label">
@@ -36,6 +41,7 @@ const emit = defineEmits<{ replay: [] }>();
 .game-card { padding: 20px; cursor: pointer; }
 .game-card.finished { border: 3px solid rgb(var(--v-theme-crown)); }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .game-name { font-family: "Fredoka Variable", sans-serif; font-size: 1.4rem; color: rgb(var(--v-theme-ink)); }
 .game-description { color: rgb(var(--v-theme-ink-soft)); margin: 8px 0 16px; }
 .finished-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: rgb(var(--v-theme-crown-ink)); font-size: 1.2rem; }

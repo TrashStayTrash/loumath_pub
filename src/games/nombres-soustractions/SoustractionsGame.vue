@@ -15,7 +15,6 @@ const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
 
 <template>
   <ArithmeticGame
-    text-prefix="soustractions"
     operator="subtract"
     :exercise="exercise"
     :aids="aids"

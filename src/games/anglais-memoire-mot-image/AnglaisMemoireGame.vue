@@ -15,7 +15,8 @@ const props = defineProps<{
   correctionMode: CorrectionMode;
 }>();
 
-const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
+/** `mistake` is sent at each wrong pair (with a tip) so the app can play the gentle error reaction. */
+const emit = defineEmits<{ answer: [event: GameAnswerEvent]; mistake: [tip: string] }>();
 
 const CARDS_PER_TRY = 2;
 const HIDE_DELAY_MS = 900;
@@ -86,6 +87,7 @@ function judgePair(): void {
   }
   errors.value += 1;
   isLocked.value = true;
+  emit("mistake", readText("anglaisMemoire.pairTip"));
   if (errors.value > pairs.value) {
     isOutOfTries.value = true;
     return;

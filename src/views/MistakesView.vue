@@ -68,6 +68,7 @@ onBeforeUnmount(store.leave);
                     :aids="store.aids"
                     :correction-mode="store.correctionMode"
                     @answer="handleAnswer"
+                    @mistake="(tip: string) => failureStore.reactToMistake(tip)"
                   />
                 </ShakeArea>
               </v-card>

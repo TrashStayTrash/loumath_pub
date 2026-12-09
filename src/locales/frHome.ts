@@ -2,6 +2,8 @@ export const frHome = {
   "home.title": "Bonjour ! À quoi veux-tu jouer ?",
   "home.subtitle": "Choisis un jeu pour commencer.",
   "home.settingsLabel": "Paramètres",
+  "home.totalCrowns": "{count} couronnes en tout",
+  "home.totalStars": "{count} étoiles de courage en tout",
   "home.gameCount": "{count} jeux",
   "home.loadError": "Oups, les jeux ne se sont pas chargés.",
   "home.retry": "Réessayer",
@@ -13,7 +15,8 @@ export const frHome = {
   "subjectView.settingsLabel": "Paramètres",
   "subjectView.loadError": "Oups, les jeux ne se sont pas chargés.",
   "subjectView.retry": "Réessayer",
-  "subjectView.replay": "Rejouer",
+  "subjectView.gameStars": "{count} étoiles de courage dans ce jeu",
+  "subjectView.replay":"Rejouer",
   "subjectView.replayError": "Oups, on n’a pas pu relancer le jeu.",
   "subjectView.empty": "Aucun jeu pour le moment.",
 } as const;

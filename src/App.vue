@@ -18,4 +18,26 @@
 html {
   font-family: "Nunito Variable", sans-serif;
 }
+/* Hover and keyboard focus of the buttons and cards we draw ourselves (Vuetify buttons use the theme opacities). */
+button:not(.v-btn),
+.v-card[role="button"] {
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+@media (hover: hover) {
+  button:not(.v-btn):not(:disabled):hover,
+  .v-card[role="button"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(var(--v-theme-primary), 0.4);
+    filter: saturate(1.25) brightness(0.95);
+  }
+}
+button:not(.v-btn):focus-visible,
+.v-card[role="button"]:focus-visible {
+  outline: 4px solid rgb(var(--v-theme-primary));
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(.v-btn), .v-card[role="button"] { transition: none; }
+  button:not(.v-btn):not(:disabled):hover, .v-card[role="button"]:hover { transform: none; }
+}
 </style>

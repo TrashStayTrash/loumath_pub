@@ -1,6 +1,6 @@
-import type { RandomSource } from "../../helpers/shuffle";
-import { buildNumberChoices, generateSum, hasCarry, type MissingPosition, type Sum } from "../../helpers/arithmeticHelper";
-import { readText } from "../../helpers/readText";
+import type { RandomSource } from "../shuffle";
+import { buildNumberChoices, generateSum, hasCarry, type MissingPosition, type Sum } from "../arithmeticHelper";
+import { readText } from "../readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 
 const LEVEL_TWO = 2;
@@ -28,7 +28,7 @@ export function generateAdditionsExercise(context: GeneratorContext, random: Ran
   const { effectiveLevel, extraSteps } = context;
   const { sum, maximum } = drawSum(effectiveLevel, extraSteps, random);
   const { firstTerm, secondTerm, total } = sum;
-  const base = { firstTerm, secondTerm, total, maximum };
+  const base = { operator: "add", firstTerm, secondTerm, total, maximum };
   if (effectiveLevel > LEVEL_FOUR) {
     const missingPosition: MissingPosition = random() < MISSING_FIRST_CHANCE ? "first" : "second";
     const answer = missingPosition === "first" ? firstTerm : secondTerm;

@@ -16,7 +16,7 @@ const props = defineProps<{
   slotLabel: string;
 }>();
 
-const SIGN_BY_OPERATOR: Record<ArithmeticOperator, string> = { add: "+", subtract: "−" };
+const SIGN_BY_OPERATOR: Record<ArithmeticOperator, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
 
 const slotText = computed(() => props.slotValue ?? "?");
 const firstText = computed(() => (props.missingPosition === "first" ? slotText.value : props.firstTerm));

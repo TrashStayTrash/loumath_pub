@@ -18,6 +18,20 @@
 html {
   font-family: "Nunito Variable", sans-serif;
 }
+/* App icon as a soft grey, transparent watermark behind every screen. */
+.v-application__wrap {
+  isolation: isolate;
+}
+.v-application__wrap::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../src-tauri/icons/loumath_icon.svg") center / min(85vmin, 900px) no-repeat;
+  filter: saturate(0.75);
+  opacity: 0.2;
+}
 /* Hover and keyboard focus of the buttons and cards we draw ourselves (Vuetify buttons use the theme opacities). */
 button:not(.v-btn),
 .v-card[role="button"] {

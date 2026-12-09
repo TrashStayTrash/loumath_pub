@@ -30,7 +30,14 @@ const typed = ref<string[]>([]);
 const showTryAgain = ref(false);
 const isSpeaking = ref(false);
 const isChecked = ref(false);
-const hasVoice = canReadAloud();
+const hasVoice = ref(canReadAloud());
+
+/** Voices load a moment after the page opens, so the check is repeated when the list changes. */
+function refreshVoice(): void {
+  const hadVoice = hasVoice.value;
+  hasVoice.value = canReadAloud();
+  if (!hadVoice && hasVoice.value && !isChecked.value) listen();
+}
 
 const showVerify = computed(() => CORRECTION_MODES_WITH_BUTTON.includes(props.correctionMode));
 const verifyTextKey = computed(() => (props.correctionMode === "at_verify" ? "feedback.verify" : "feedback.next"));
@@ -49,7 +56,7 @@ function slotLabel(position: number): string {
 }
 
 function listen(): void {
-  if (!hasVoice) return;
+  if (!hasVoice.value) return;
   isSpeaking.value = true;
   readAloud(word.value, () => { isSpeaking.value = false; });
 }
@@ -111,10 +118,13 @@ function preventSpaceClick(event: KeyboardEvent): void {
 watch(() => props.exercise, resetState, { immediate: true });
 onMounted(() => {
   window.addEventListener("keydown", handleKey);
+  if ("speechSynthesis" in window) window.speechSynthesis.addEventListener("voiceschanged", refreshVoice);
+  refreshVoice();
   window.addEventListener("keyup", preventSpaceClick);
 });
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", handleKey);
+  if ("speechSynthesis" in window) window.speechSynthesis.removeEventListener("voiceschanged", refreshVoice);
   window.removeEventListener("keyup", preventSpaceClick);
   stopReadingAloud();
 });

@@ -5,9 +5,6 @@ use rusqlite::Connection;
 use super::ensure::{self, TableDef};
 use crate::error::AppError;
 
-/// Every generated table: the modules rights apply to.
-pub const TABLES: &[&str] = &["couronne", "enfant", "jeu", "liste_dictee", "mot_dictee", "parametre", "progression", "reponse"];
-
 /// Creates the missing tables, adds the missing columns and indexes. Called after every unlock.
 pub fn apply_all(conn: &mut Connection) -> Result<(), AppError> {
     ensure::run(

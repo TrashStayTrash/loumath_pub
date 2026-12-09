@@ -39,28 +39,6 @@ impl Progression {
 }
 
 impl Entity for Progression {
-    const TABLE: &'static str = "progression";
-
-    fn id(&self) -> i64 {
-        self.id
-    }
-
-    fn created_at(&self) -> &str {
-        &self.created_at
-    }
-
-    fn updated_at(&self) -> &str {
-        &self.updated_at
-    }
-
-    fn deleted_at(&self) -> Option<&str> {
-        self.deleted_at.as_deref()
-    }
-
-    fn sync_status(&self) -> Option<i64> {
-        self.sync_status.map(|s| s.value())
-    }
-
     #[allow(unused_mut)]
     fn text_fields(&self) -> Vec<&str> {
         let mut v: Vec<&str> = Vec::new();
@@ -130,28 +108,6 @@ impl ProgressionDto {
 }
 
 impl Entity for ProgressionDto {
-    const TABLE: &'static str = "progression";
-
-    fn id(&self) -> i64 {
-        self.id
-    }
-
-    fn created_at(&self) -> &str {
-        &self.created_at
-    }
-
-    fn updated_at(&self) -> &str {
-        &self.updated_at
-    }
-
-    fn deleted_at(&self) -> Option<&str> {
-        self.deleted_at.as_deref()
-    }
-
-    fn sync_status(&self) -> Option<i64> {
-        self.sync_status.map(|s| s.value())
-    }
-
     #[allow(unused_mut)]
     fn text_fields(&self) -> Vec<&str> {
         let mut v: Vec<&str> = Vec::new();

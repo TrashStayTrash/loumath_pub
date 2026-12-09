@@ -29,33 +29,13 @@ pub fn fold_text(text: &str) -> String {
     out
 }
 
-/// Base interface of every table: all of them have an id and two timestamps.
+/// Base interface of every table: the text search over its fields.
 /// Generated entities (`Product`) and generated DTOs (`ProductDto`) both implement it.
 ///
 /// Lists are plain `Vec<T>`: contiguous memory, serde support and every search / filter the
 /// standard library offers (`first()` is the head, `iter().find()`, `iter().filter()`, `retain()`).
 /// The only thing std can't know is which fields are text, so that is provided here.
 pub trait Entity {
-    /// Name of the SQLite table.
-    const TABLE: &'static str;
-
-    fn id(&self) -> i64;
-
-    /// ISO-8601 UTC text, e.g. `2026-10-25T14:03:11.250Z`.
-    fn created_at(&self) -> &str;
-    fn updated_at(&self) -> &str;
-
-    /// Soft delete: when the row was deleted (ISO-8601 UTC text), `None` while it is live.
-    fn deleted_at(&self) -> Option<&str>;
-
-    /// Synchronisation state as its `SyncStatus` number (1 local, 2 pending, 3 synced, 4 conflict), `None` while
-    /// the row isn't tracked. The typed value is the `sync_status` field of the generated struct.
-    fn sync_status(&self) -> Option<i64>;
-
-    fn is_deleted(&self) -> bool {
-        self.deleted_at().is_some()
-    }
-
     /// Text values that `matches_text` looks into.
     fn text_fields(&self) -> Vec<&str>;
 
@@ -74,12 +54,6 @@ mod tests {
     struct Item(i64, &'static str);
 
     impl Entity for Item {
-        const TABLE: &'static str = "item";
-        fn id(&self) -> i64 { self.0 }
-        fn created_at(&self) -> &str { "" }
-        fn updated_at(&self) -> &str { "" }
-        fn deleted_at(&self) -> Option<&str> { None }
-        fn sync_status(&self) -> Option<i64> { None }
         fn text_fields(&self) -> Vec<&str> { vec![self.1] }
     }
 
@@ -99,7 +73,7 @@ mod tests {
     #[test]
     fn std_vec_covers_head_find_filter_and_search() {
         assert_eq!(items().first().map(|i| i.0), Some(1), "the head");
-        assert_eq!(items().iter().find(|i| i.id() == 2).map(|i| i.1), Some("banana"));
+        assert_eq!(items().iter().find(|i| i.0 == 2).map(|i| i.1), Some("banana"));
         assert_eq!(items().iter().filter(|i| i.0 > 1).count(), 2);
 
         let mut found = items();

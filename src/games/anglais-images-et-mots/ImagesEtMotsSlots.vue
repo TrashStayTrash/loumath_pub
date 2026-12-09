@@ -14,7 +14,7 @@ const emit = defineEmits<{ choose: [slot: number]; drop: [slot: number]; takeBac
 
 <template>
   <div id="images-et-mots-slots" class="images-et-mots-slots">
-    <div v-for="(entry, slot) in images" :id="`images-et-mots-slot-${slot}`" :key="entry.word" class="images-et-mots-slot">
+    <div v-for="(entry, slot) in images" :id="`images-et-mots-slot-${slot}`" :key="entry.word" class="images-et-mots-slot" @dragover.prevent @drop.prevent="emit('drop', slot)">
       <div class="images-et-mots-picture"><EnglishImage :image="entry.image" :label="entry.french" /></div>
       <div
         class="images-et-mots-dropzone"
@@ -23,8 +23,6 @@ const emit = defineEmits<{ choose: [slot: number]; drop: [slot: number]; takeBac
         :aria-label="readText('anglaisImages.slotLabel', { french: entry.french })"
         @click="emit('choose', slot)"
         @keydown.enter.prevent="emit('choose', slot)"
-        @dragover.prevent
-        @drop.prevent="emit('drop', slot)"
       >
         <button
           v-if="placed[slot] !== undefined"

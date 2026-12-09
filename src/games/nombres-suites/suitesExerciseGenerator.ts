@@ -1,8 +1,7 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 import { SUITES_LEVEL_PLANS, type SequenceDirection } from "./suitesPlan";
-
-type RandomSource = () => number;
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 
 const EXTRA_CARD_COUNT = 2;
 const MINIMUM_STEP_FOR_ALIGNED_START = 5;
@@ -13,15 +12,6 @@ function randomInteger(minimum: number, maximum: number, random: RandomSource): 
 
 function pick<Value>(values: Value[], random: RandomSource): Value {
   return values[randomInteger(0, values.length - 1, random)];
-}
-
-function shuffle<Value>(values: Value[], random: RandomSource): Value[] {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = randomInteger(0, index, random);
-    [result[index], result[other]] = [result[other], result[index]];
-  }
-  return result;
 }
 
 /** Ascending numbers from a start that fits under N; big jumps start on a multiple of the jump. */

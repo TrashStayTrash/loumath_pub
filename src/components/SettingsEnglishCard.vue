@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { englishThemeCodes } from "../helpers/settingsOptions";
+import { ENGLISH_THEME_CODES } from "../data/english/englishTypes";
 import { readText } from "../helpers/readText";
 import type { TextKey } from "../locales/fr";
 import SettingsCard from "./SettingsCard.vue";
@@ -16,7 +16,7 @@ function toggleTheme(code: string, enabled: boolean): void {
   <SettingsCard :title="readText('settingsPage.english.title')" color="anglais">
     <p class="text-body-1 text-ink-soft mb-2">{{ readText("settingsPage.english.help") }} {{ readText("settingsPage.english.count", { count: themes.length }) }}</p>
     <div class="themes-grid">
-      <v-checkbox v-for="code in englishThemeCodes" :id="`settings-theme-${code}`" :key="code" :label="readText(`settingsPage.theme.${code}` as TextKey)" :model-value="themes.includes(code)" color="primary" hide-details @update:model-value="toggleTheme(code, $event === true)" />
+      <v-checkbox v-for="code in ENGLISH_THEME_CODES" :id="`settings-theme-${code}`" :key="code" :label="readText(`settingsPage.theme.${code}` as TextKey)" :model-value="themes.includes(code)" color="primary" hide-details @update:model-value="toggleTheme(code, $event === true)" />
     </div>
   </SettingsCard>
 </template>

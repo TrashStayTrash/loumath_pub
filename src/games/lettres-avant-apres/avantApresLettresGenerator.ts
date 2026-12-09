@@ -1,6 +1,8 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
-import { ALPHABET, letterAt, lookAlikesOf, shuffleLetters, type RandomSource } from "../../helpers/alphabet";
+import { ALPHABET, letterAt, lookAlikesOf } from "../../helpers/alphabet";
+import { pickUnusedItem } from "../../helpers/pickUnusedItem";
+import { shuffle,type RandomSource } from "../../helpers/shuffle";
 
 const SINGLE_OFFSETS = [-1, 1];
 const DOUBLE_OFFSETS = [-2, -1, 1, 2];
@@ -30,10 +32,10 @@ function trapsFor(centerIndex: number, effectiveLevel: number, random: RandomSou
   const nearInPool = near.filter((letter): letter is string => letter !== undefined && pool.includes(letter));
   const far = pool.filter((letter) => Math.abs(pool.indexOf(letter) - centerIndex) >= FAR_DISTANCE);
   let ordered: string[];
-  if (effectiveLevel >= LOOK_ALIKE_LEVEL) ordered = [...shuffleLetters(rightLetters.flatMap(lookAlikesOf), random), ...shuffleLetters(nearInPool, random)];
-  else if (effectiveLevel >= WHOLE_ALPHABET_LEVEL) ordered = shuffleLetters(nearInPool, random);
+  if (effectiveLevel >= LOOK_ALIKE_LEVEL) ordered = [...shuffle(rightLetters.flatMap(lookAlikesOf), random), ...shuffle(nearInPool, random)];
+  else if (effectiveLevel >= WHOLE_ALPHABET_LEVEL) ordered = shuffle(nearInPool, random);
   else ordered = [];
-  return [...ordered, ...shuffleLetters(far, random), ...shuffleLetters(pool, random)];
+  return [...ordered, ...shuffle(far, random), ...shuffle(pool, random)];
 }
 
 export function generateAvantApresLettresExercise(context: GeneratorContext, random: RandomSource = Math.random): GeneratedExercise {
@@ -41,7 +43,8 @@ export function generateAvantApresLettresExercise(context: GeneratorContext, ran
   const offsets = effectiveLevel >= DOUBLE_LEVEL ? DOUBLE_OFFSETS : SINGLE_OFFSETS;
   const reach = Math.max(...offsets);
   const lastIndex = lastIndexFor(effectiveLevel);
-  const centerIndex = reach + Math.floor(random() * (lastIndex - 2 * reach + 1));
+  const centerIndexes = Array.from({ length: lastIndex - 2 * reach + 1 }, (_unused, position) => reach + position);
+  const centerIndex = pickUnusedItem(centerIndexes, (index) => letterAt(index), context.usedItemKeys, random);
   const center = letterAt(centerIndex);
   const rightLetters = offsets.map((offset) => letterAt(centerIndex + offset));
   const cards = [...rightLetters];
@@ -54,7 +57,8 @@ export function generateAvantApresLettresExercise(context: GeneratorContext, ran
   const shown = rightLetters.map(display);
   const values = Object.fromEntries(shown.map((letter, index) => [`letter${index + 1}`, letter]));
   return {
-    statement: { center: display(center), cards: shuffleLetters(cards, random).map(display), offsets },
+    itemKey: center,
+    statement: { center: display(center), cards: shuffle(cards, random).map(display), offsets },
     rightAnswer: shown.join(","),
     explanation: readText(explanationKey, { center: display(center), ...values }),
   };

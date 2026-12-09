@@ -20,7 +20,6 @@ const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
 const word = computed(() => String(props.exercise.statement.word));
 const slotCount = computed(() => Number(props.exercise.statement.slots));
 const tiles = computed(() => props.exercise.statement.tiles as string[]);
-const showWord = computed(() => props.exercise.statement.showWord === true);
 const expected = computed(() => props.exercise.rightAnswer.split(SYLLABLE_SEPARATOR));
 /** Tile index placed in each slot, or null. */
 const placed = ref<(number | null)[]>([]);
@@ -102,10 +101,9 @@ onBeforeUnmount(stopReadingAloud);
 
 <template>
   <div id="syllabes-game" class="syllabes-game">
-    <h2 id="syllabes-question" class="syllabes-question text-ink">{{ readText(showWord ? "syllabes.questionShown" : "syllabes.questionHeard") }}</h2>
+    <h2 id="syllabes-question" class="syllabes-question text-ink">{{ readText("syllabes.questionHeard") }}</h2>
     <div class="syllabes-listen">
       <v-btn id="syllabes-listen" color="primary" icon="mdi-volume-high" size="x-large" :loading="isSpeaking" :disabled="!hasVoice" :aria-label="readText('syllabes.listen')" @click="listen" />
-      <p v-if="showWord" id="syllabes-word" class="syllabes-word text-ink">{{ readText("syllabes.wordShown", { word }) }}</p>
       <p v-if="!hasVoice" id="syllabes-no-voice" class="text-medium-emphasis">{{ readText("syllabes.noVoice") }}</p>
     </div>
     <div id="syllabes-slots" class="syllabes-slots" role="group" :aria-label="readText('syllabes.slotsLabel')">
@@ -152,7 +150,6 @@ onBeforeUnmount(stopReadingAloud);
 .syllabes-game { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; }
 .syllabes-question { font-size: 2.25rem; font-weight: 800; text-align: center; }
 .syllabes-listen { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
-.syllabes-word { font-size: 1.5rem; font-weight: 800; }
 .syllabes-slots, .syllabes-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; max-width: 1400px; }
 .syllabes-slots { padding: 24px; border-radius: 32px; background: rgba(var(--v-theme-mots), 0.08); }
 .syllabes-box { min-width: 140px; min-height: 120px; padding: 0 20px; font-size: 3rem; font-weight: 900; border-radius: 28px; touch-action: manipulation; user-select: none; color: rgb(var(--v-theme-ink)); }

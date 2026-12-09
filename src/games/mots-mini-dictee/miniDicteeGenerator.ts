@@ -1,4 +1,5 @@
-import type { RandomSource } from "../../helpers/alphabet";
+import type { RandomSource } from "../../helpers/shuffle";
+import { pickUnusedItem } from "../../helpers/pickUnusedItem";
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 import { wordsForSelectedYears } from "../../data/words/wordsByYear";
@@ -17,10 +18,11 @@ export function generateMiniDicteeExercise(context: GeneratorContext, random: Ra
   if (words.length === 0) throw new Error(readText("miniDictee.errorNoList"));
   const candidates = dictationWordsForLevel(words, context.effectiveLevel);
   if (candidates.length === 0) throw new Error(readText("miniDictee.errorTooFewWords"));
-  const word = candidates[Math.floor(random() * candidates.length)];
+  const word = pickUnusedItem(candidates, (item) => item, context.usedItemKeys, random);
   return {
     statement: { word, hasHint: context.effectiveLevel <= LAST_LEVEL_WITH_HINT },
     rightAnswer: word,
+    itemKey: word,
     explanation: explain(word),
   };
 }

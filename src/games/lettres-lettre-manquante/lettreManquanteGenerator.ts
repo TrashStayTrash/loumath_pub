@@ -1,6 +1,7 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
-import { ALPHABET, letterAt, shuffleLetters, type RandomSource } from "../../helpers/alphabet";
+import { ALPHABET, letterAt } from "../../helpers/alphabet";
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 
 const SEQUENCE_LENGTH = 5;
 const EASY_LAST_START_INDEX = 5;
@@ -21,7 +22,7 @@ function gapCountFor(effectiveLevel: number): number {
 
 function pickGaps(count: number, random: RandomSource): number[] {
   const positions = Array.from({ length: SEQUENCE_LENGTH }, (_, position) => position);
-  return shuffleLetters(positions.map(String), random).slice(0, count).map(Number).sort((first, second) => first - second);
+  return shuffle(positions.map(String), random).slice(0, count).map(Number).sort((first, second) => first - second);
 }
 
 export function generateLettreManquanteExercise(context: GeneratorContext, random: RandomSource = Math.random): GeneratedExercise {
@@ -35,7 +36,7 @@ export function generateLettreManquanteExercise(context: GeneratorContext, rando
   const gaps = pickGaps(gapCountFor(effectiveLevel), random);
   const rightLetters = gaps.map((position) => shown[position]);
   const choices = [...rightLetters];
-  const pool = shuffleLetters(ALPHABET, random);
+  const pool = shuffle(ALPHABET, random);
   for (const candidate of pool) {
     const isNew = !choices.some((choice) => choice.toLowerCase() === candidate);
     if (isNew && choices.length < rightLetters.length + EXTRA_CHOICES) choices.push(!isMixed || random() < UPPER_CASE_PROBABILITY ? candidate.toUpperCase() : candidate);
@@ -45,7 +46,7 @@ export function generateLettreManquanteExercise(context: GeneratorContext, rando
     statement: {
       sequence: shown.map((letter, position) => (gaps.includes(position) ? "" : letter)),
       gaps,
-      choices: shuffleLetters(choices, random),
+      choices: shuffle(choices, random),
       isHeard: effectiveLevel === HEARD_LEVEL,
     },
     rightAnswer: rightLetters.join(","),

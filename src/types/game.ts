@@ -33,6 +33,10 @@ export interface GeneratorContext {
   wordListYears: number[];
   /** Words to sort at each level 1 to 5 (setting words_per_level, index 0 to 4). */
   wordsPerLevel: number[];
+  /** English theme codes chosen for the student (setting anglais.themes). */
+  englishThemes: string[];
+  /** itemKey of the exercises already accepted in this run of the level, in order (see helpers/pickUnusedItem.ts). */
+  usedItemKeys: string[];
 }
 
 /** What a game generator returns for one exercise. */
@@ -41,6 +45,8 @@ export interface GeneratedExercise {
   rightAnswer: string;
   /** Short French explanation shown in the bilan under a mistake. */
   explanation: string;
+  /** Key of the item (word, sentence, letter) behind the exercise; set by games that avoid repeats in a run. */
+  itemKey?: string;
 }
 
 /** Props the engine gives to a game component. */

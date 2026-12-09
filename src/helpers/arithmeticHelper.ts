@@ -1,5 +1,4 @@
-export type RandomSource = () => number;
-
+import type { RandomSource } from "./shuffle";
 export type ArithmeticKind = "choice" | "typed" | "missing";
 export type MissingPosition = "first" | "second";
 export type ArithmeticOperator = "add" | "subtract";

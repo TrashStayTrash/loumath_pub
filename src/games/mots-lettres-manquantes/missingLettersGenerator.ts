@@ -1,6 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
-import type { RandomSource } from "../../helpers/alphabet";
+import type { RandomSource } from "../../helpers/shuffle";
 import { wordsForSelectedYears } from "../../data/words/wordsByYear";
 import { planGaps, wordsForLevel } from "./gapPlan";
 import { buildTiles, isSpecialLetter } from "./letterTiles";

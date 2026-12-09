@@ -1,4 +1,5 @@
-import { buildNumberChoices, generateSum, hasCarry, type MissingPosition, type RandomSource, type Sum } from "../../helpers/arithmeticHelper";
+import type { RandomSource } from "../../helpers/shuffle";
+import { buildNumberChoices, generateSum, hasCarry, type MissingPosition, type Sum } from "../../helpers/arithmeticHelper";
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 

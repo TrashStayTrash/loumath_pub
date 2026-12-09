@@ -12,4 +12,5 @@ export const frCredits = {
   "credits.status.exception": "À autoriser",
   "credits.empty": "Aucune ressource à afficher pour le moment.",
   "credits.openSource": "Ouvrir la source de {name}",
+  "english.imagesCredit": "Images : OpenMoji, licence CC BY-SA 4.0",
 } as const;

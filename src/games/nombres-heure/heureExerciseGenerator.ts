@@ -1,5 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
+import type { RandomSource } from "../../helpers/shuffle";
 import {
   formatClockMinutes,
   formatTime,
@@ -10,8 +11,6 @@ import {
   hourOfClockMinutes,
   toClockMinutes,
 } from "./heureTime";
-
-type RandomSource = () => number;
 
 const LATER_LEVEL = 5;
 const DIGITAL_LAST_LEVEL = 3;

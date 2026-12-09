@@ -23,6 +23,7 @@ const hasHint = computed(() => props.exercise.statement.hasHint === true);
 const typed = ref<string[]>([]);
 const showTryAgain = ref(false);
 const isSpeaking = ref(false);
+const isChecked = ref(false);
 const hasVoice = canReadAloud();
 
 const showVerify = computed(() => CORRECTION_MODES_WITH_BUTTON.includes(props.correctionMode));
@@ -38,6 +39,7 @@ function listen(): void {
 
 function resetState(): void {
   typed.value = [];
+  isChecked.value = false;
   showTryAgain.value = isSpeaking.value = false;
   stopReadingAloud();
   listen();
@@ -66,10 +68,16 @@ function erase(): void {
 }
 
 function verify(): void {
+  if (!isComplete.value || isChecked.value) return;
+  isChecked.value = true;
   emitAnswer(typed.value.join("") === word.value, typed.value);
 }
 
 function handleKey(event: KeyboardEvent): void {
+  if (event.key === "Enter") {
+    if (showVerify.value) verify();
+    return;
+  }
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   const key = event.key.toLowerCase();
   if (key === "backspace") erase();

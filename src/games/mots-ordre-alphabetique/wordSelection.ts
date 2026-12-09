@@ -1,5 +1,6 @@
 import { readText } from "../../helpers/readText";
-import { ALPHABET, shuffleLetters, type RandomSource } from "../../helpers/alphabet";
+import { ALPHABET } from "../../helpers/alphabet";
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 import type { PoolWord } from "./wordPool";
 
 export interface SelectionPlan {
@@ -21,7 +22,7 @@ function groupByFirstLetter(pool: readonly PoolWord[]): Map<string, PoolWord[]> 
 
 /** Two words of the group that differ at their second letter, or null. */
 function pickSharedPair(group: readonly PoolWord[], random: RandomSource): PoolWord[] | null {
-  const order = shuffleLetters(group.map((_, index) => String(index)), random).map((index) => group[Number(index)]);
+  const order = shuffle(group.map((_, index) => String(index)), random).map((index) => group[Number(index)]);
   const first = order.find((entry) => entry.key.length > 1);
   if (first === undefined) return null;
   const second = order.find((entry) => entry.key.length > 1 && entry.key[1] !== first.key[1]);
@@ -35,7 +36,7 @@ function pickOne(group: readonly PoolWord[], random: RandomSource): PoolWord {
 function tryOnce(groups: Map<string, PoolWord[]>, wordCount: number, gap: number, window: number, sharedCount: number, random: RandomSource): PoolWord[] | null {
   const letters = ALPHABET.filter((letter) => groups.has(letter));
   const startIndex = Math.floor(random() * ALPHABET.length);
-  const candidates = shuffleLetters(letters.filter((letter) => ALPHABET.indexOf(letter) >= startIndex && ALPHABET.indexOf(letter) < startIndex + window), random);
+  const candidates = shuffle(letters.filter((letter) => ALPHABET.indexOf(letter) >= startIndex && ALPHABET.indexOf(letter) < startIndex + window), random);
   const chosen: string[] = [];
   const shared = new Map<string, PoolWord[]>();
   for (const letter of candidates) {

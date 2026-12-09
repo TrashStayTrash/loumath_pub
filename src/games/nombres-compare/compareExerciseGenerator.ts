@@ -1,5 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
+import type { RandomSource } from "../../helpers/shuffle";
 
 export type CompareSign = ">" | "<" | "=";
 
@@ -14,8 +15,6 @@ const MINIMUM_NUMBER = 1;
 const MAX_REVERSED_ATTEMPTS = 10;
 const DIGIT_BASE = 10;
 const HUNDRED = 100;
-
-type RandomSource = () => number;
 
 export function signBetween(left: number, right: number): CompareSign {
   if (left === right) return "=";

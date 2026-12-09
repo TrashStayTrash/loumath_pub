@@ -17,9 +17,10 @@ function hasAccent(word: string): boolean {
 /** Words the child can type with the on-screen keyboard and that fit the level. Duplicates are removed. */
 export function dictationWordsForLevel(words: readonly string[], effectiveLevel: number): string[] {
   const [minimum, maximum] = LENGTH_RANGE_BY_LEVEL[effectiveLevel - 1];
-  const fitting = [...new Set(words)].filter((word) => isTypeable(word) && word.length >= minimum && word.length <= maximum);
+  const typeable = [...new Set(words)].filter(isTypeable);
+  const fitsLength = (word: string) => word.length >= minimum && word.length <= maximum;
+  if (effectiveLevel === LEVEL_ACCENTS) return typeable.filter((word) => hasAccent(word) || fitsLength(word));
+  const fitting = typeable.filter(fitsLength);
   if (effectiveLevel === LEVEL_SILENT_LETTERS) return fitting.filter((word) => SILENT_ENDINGS.includes(word[word.length - 1]));
-  if (effectiveLevel !== LEVEL_ACCENTS) return fitting;
-  const accented = fitting.filter(hasAccent);
-  return accented.length > 0 ? accented : fitting;
+  return fitting;
 }

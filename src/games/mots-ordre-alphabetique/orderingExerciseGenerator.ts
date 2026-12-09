@@ -1,6 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
-import { shuffleLetters, type RandomSource } from "../../helpers/alphabet";
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 import { selectWords, type SelectionPlan } from "./wordSelection";
 import { buildWordPool, compareWords, type PoolWord } from "./wordPool";
 
@@ -26,7 +26,7 @@ function planFor(effectiveLevel: number, wordCount: number): SelectionPlan {
 
 function shuffleAwayFromAnswer(words: string[], answer: string[], random: RandomSource): string[] {
   for (let attempt = 0; attempt < MAXIMUM_SHUFFLE_ATTEMPTS; attempt++) {
-    const shuffled = shuffleLetters(words, random);
+    const shuffled = shuffle(words, random);
     if (shuffled.join(WORD_SEPARATOR) !== answer.join(WORD_SEPARATOR)) return shuffled;
   }
   return [...answer.slice(1), answer[0]];

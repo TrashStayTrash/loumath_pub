@@ -1,0 +1,16 @@
+{"status":"done","outputs":[
+{"path":"src/data/english/englishTypes.ts","layer":"data","note":"theme codes, EnglishImage (openmoji file | css color | css number), EnglishWord"},
+{"path":"src/data/english/englishOpenmojiWords.ts","layer":"data","note":"72 words in 8 themes, image file = <word>.svg, French translation"},
+{"path":"src/data/english/englishDrawnWords.ts","layer":"data","note":"10 colors and 10 numbers drawn in CSS (cssName = English color word, value 1-10)"},
+{"path":"src/data/english/englishWords.ts","layer":"data","note":"englishWords and englishWordsOfThemes(themes)"},
+{"path":"assets/images/openmoji/","layer":"assets","note":"72 OpenMoji color SVG named after the word + LICENSE.txt (CC BY-SA 4.0)"},
+{"path":"src/data/credits/openmojiCreditEntries.ts","layer":"data","note":"registry entries generated from the English data; spread in creditEntries.ts"},
+{"path":"src/data/credits/creditEntries.ts","layer":"data","note":"existing file: import + spread, Émojis note updated"},
+{"path":"CREDITS.md","layer":"docs","note":"72 OpenMoji rows, note updated"},
+{"path":"src/locales/frCredits.ts","layer":"locales","note":"key english.imagesCredit"}],
+"removed":[],
+"checks":[
+{"command":"node scripts/check-credits.mjs","status":"passed","note":"0 failures, 1 existing warning (Ministry list)"},
+{"command":"npm run build","status":"passed","note":"built; only chunk size warning"},
+{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":""},
+{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

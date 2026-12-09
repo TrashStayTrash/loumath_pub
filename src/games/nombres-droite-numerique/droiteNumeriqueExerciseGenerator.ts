@@ -1,8 +1,7 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 import { buildNumberLinePlan } from "./numberLinePlan";
-
-type RandomSource = () => number;
+import type { RandomSource } from "../../helpers/shuffle";
 
 /** The target is a snap position that is not already written on the line. */
 function targetCandidates(maximum: number, tickStep: number, labels: number[]): number[] {

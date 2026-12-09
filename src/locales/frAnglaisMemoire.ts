@@ -1,0 +1,15 @@
+export const frAnglaisMemoire = {
+  "anglaisMemoire.instruction": "Retourne 2 cartes : un mot anglais et son image",
+  "anglaisMemoire.status": "{pairs} paires · fais 2 cartes à la fois",
+  "anglaisMemoire.errors": "Erreurs : {count} (maximum {max})",
+  "anglaisMemoire.cardLabel": "Carte {number}",
+  "anglaisMemoire.cardShown": "Carte {number} : {text}",
+  "anglaisMemoire.imageLabel": "Image",
+  "anglaisMemoire.wordHeard": "mot à écouter",
+  "anglaisMemoire.outOfTries": "Oups ! Les cartes se sont mélangées dans ta tête. On essaie autrement ?",
+  "anglaisMemoire.restart": "Recommencer",
+  "anglaisMemoire.next": "Exercice suivant",
+  "anglaisMemoire.explain": "Les paires : {pairs}.",
+  "anglaisMemoire.noTheme": "Choisis au moins un thème d’anglais dans les paramètres.",
+  "anglaisMemoire.notEnoughWords": "Il faut au moins {count} mots dans les thèmes choisis. Ajoute un thème dans les paramètres.",
+} as const;

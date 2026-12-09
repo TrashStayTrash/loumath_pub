@@ -4,6 +4,7 @@ import {
   type CreditEntry,
 } from "./creditTypes";
 import { libraryCreditEntries } from "./libraryCreditEntries";
+import { openmojiCreditEntries } from "./openmojiCreditEntries";
 
 const SIL_OFL = "SIL OFL 1.1";
 
@@ -76,7 +77,7 @@ export const creditEntries: readonly CreditEntry[] = [
     licence: "Non applicable (aucun fichier distribué)",
     status: "open",
     path: CREDIT_GENERATED_IN_CODE,
-    note: "Fournis par le système, aucun fichier dans l'application. Aucun jeu d'émojis embarqué (OpenMoji n'est pas utilisé pour l'instant).",
+    note: "Fournis par le système, aucun fichier dans l'application. Les images des jeux d'anglais viennent d'OpenMoji (voir les entrées OpenMoji).",
   },
   {
     name: "Liste orthographique du Ministère (mots de la 1re à la 6e année)",
@@ -89,5 +90,6 @@ export const creditEntries: readonly CreditEntry[] = [
     path: "src/games/mots-ordre-alphabetique/mots1.ts à mots6.ts",
     note: "Utilisée par décision de l'équipe. Autorisation à demander (droitdauteur@mcc.gouv.qc.ca) avant toute diffusion.",
   },
+  ...openmojiCreditEntries,
   ...libraryCreditEntries,
 ];

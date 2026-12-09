@@ -1,4 +1,5 @@
 import { frFailure } from "./frFailure";
+import { frAnglaisImagesEtMots } from "./frAnglaisImagesEtMots";
 import { frAdditions } from "./frAdditions";
 import { frSoustractions } from "./frSoustractions";
 import { frStory } from "./frStory";
@@ -23,6 +24,7 @@ import { frHome } from "./frHome";
 import { frMistakes } from "./frMistakes";
 import { frHeure } from "./frHeure";
 import { frMemoireCalculs } from "./frMemoireCalculs";
+import { frAnglaisMemoire } from "./frAnglaisMemoire";
 import { frMonnaie } from "./frMonnaie";
 import { frOrdre } from "./frOrdre";
 import { frPlusPetitGrand } from "./frPlusPetitGrand";
@@ -75,6 +77,7 @@ const frShared = {
   "game.nombres.heure": "Placer les aiguilles",
   "game.nombres.memoire_calculs": "Un calcul et sa réponse",
   "game.lettres.avant_et_apres": "La lettre d’avant et d’après",
+  "game.lettres.lettre_manquante": "Trouver la lettre qui manque",
   "game.lettres.son_mystere": "Écouter et trouver le son",
   "game.mots.ordre_alphabetique": "Ranger des mots de A à Z",
   "game.mots.lettres_manquantes": "Compléter un mot",
@@ -107,10 +110,12 @@ export const fr = {
   ...frDroiteNumerique,
   ...frSuites,
   ...frPairImpair,
+  ...frAnglaisImagesEtMots,
   ...frDizainesUnites,
   ...frPlusPetitGrand,
   ...frHeure,
   ...frMemoireCalculs,
+  ...frAnglaisMemoire,
   ...frMonnaie,
   ...frAdditions,
   ...frSoustractions,

@@ -1,7 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
-
-type RandomSource = () => number;
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 
 const MAXIMUM_CARD_COUNT = 8;
 const MINIMUM_NUMBER_VALUE = 3;
@@ -17,15 +16,6 @@ const NEIGHBOUR_OFFSETS = [-3, -2, 2, 3];
 
 function randomInteger(minimum: number, maximum: number, random: RandomSource): number {
   return minimum + Math.floor(random() * (maximum - minimum + 1));
-}
-
-function shuffle(values: number[], random: RandomSource): number[] {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = randomInteger(0, index, random);
-    [result[index], result[other]] = [result[other], result[index]];
-  }
-  return result;
 }
 
 /** Centre of the exercise: a multiple of 10 (or 100 at level 5) in half of the cases from level 3. */

@@ -1,6 +1,7 @@
 import type { GeneratedExercise, GeneratorContext } from "../types/game";
+import type { RandomSource } from "./shuffle";
 import {
-  buildNumberChoices, generateDifference, generateSum, type ArithmeticOperator, type RandomSource,
+  buildNumberChoices, generateDifference, generateSum, type ArithmeticOperator,
 } from "./arithmeticHelper";
 import { readText } from "./readText";
 import { buildStory } from "./storyBuilder";

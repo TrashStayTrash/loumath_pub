@@ -1,3 +1,4 @@
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 import type { GeneratedExercise } from "../../types/game";
 
 export interface MemoireCardData {
@@ -14,19 +15,7 @@ export function readDeck(exercise: GeneratedExercise): MemoireCardData[] {
   return deckPairs.map((pairIndex, position) => ({ pairIndex: Number(pairIndex), text: String(deckTexts[position]) }));
 }
 
-export type RandomSource = () => number;
-
 const MAX_RESHUFFLES = 20;
-
-/** Returns a shuffled copy; the given list is never changed. */
-export function shuffle<T>(items: T[], random: RandomSource = Math.random): T[] {
-  const shuffled = [...items];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(random() * (index + 1));
-    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
-  }
-  return shuffled;
-}
 
 function isSameOrder(first: MemoireCardData[], second: MemoireCardData[]): boolean {
   return first.every((card, position) => card.text === second[position].text);

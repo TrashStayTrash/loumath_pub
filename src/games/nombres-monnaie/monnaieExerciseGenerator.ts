@@ -2,8 +2,7 @@ import { readText } from "../../helpers/readText";
 import type { TextKey } from "../../locales/fr";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 import { describeSimpleChange, formatMoney, MONEY_VALUES } from "./monnaieMoney";
-
-type RandomSource = () => number;
+import type { RandomSource } from "../../helpers/shuffle";
 
 type MonnaieKind = "pay" | "change";
 

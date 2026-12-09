@@ -23,12 +23,6 @@ export const lettersCaseOptions: SettingsOption<LettersCase>[] = [
   { value: "melangees", textKey: "settingsPage.letters.case.mixed" },
 ];
 
-/** Same names and order as the server and the mock. */
-export const englishThemeCodes = [
-  "animaux", "ecole", "maison", "outils", "couleurs",
-  "nombres", "nourriture", "corps", "vetements", "famille",
-] as const;
-
 export const wordListYears = [1, 2, 3, 4, 5, 6] as const;
 
 export const soundSwitches: { id: string; field: keyof SoundSettings }[] = [

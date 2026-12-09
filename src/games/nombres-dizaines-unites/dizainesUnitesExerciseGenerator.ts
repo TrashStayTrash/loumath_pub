@@ -1,8 +1,7 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 import { writeNumberInLetters } from "./numberWords";
-
-type RandomSource = () => number;
+import type { RandomSource } from "../../helpers/shuffle";
 
 interface NumberRange { minimum: number; maximum: number }
 

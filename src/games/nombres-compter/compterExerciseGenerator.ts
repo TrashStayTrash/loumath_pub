@@ -1,5 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
+import type { RandomSource } from "../../helpers/shuffle";
 
 export type CompterLayout = "line" | "groups" | "scattered" | "mixed" | "tens";
 export type CompterKind = "star" | "heart";
@@ -17,8 +18,6 @@ const LEVEL_5_MAXIMUM_COUNT = 60;
 const EXTRA_STEP_COUNT = 20;
 const LAYOUT_BY_LEVEL: CompterLayout[] = ["line", "groups", "scattered", "mixed", "tens"];
 const KINDS: CompterKind[] = ["star", "heart"];
-
-type RandomSource = () => number;
 
 function randomInteger(minimum: number, maximum: number, random: RandomSource): number {
   return minimum + Math.floor(random() * (maximum - minimum + 1));

@@ -1,4 +1,4 @@
-import type { RandomSource } from "../../helpers/alphabet";
+import type { RandomSource } from "../../helpers/shuffle";
 
 /** Sounds written with several letters that the first two levels hide. */
 const STUDIED_SOUNDS = ["eau", "ou", "on", "an", "en", "in", "ch", "oi", "au", "ai", "eu", "ei", "ph", "gn", "qu"];

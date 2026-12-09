@@ -1,7 +1,7 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
+import type { RandomSource } from "../../helpers/shuffle";
 
-type RandomSource = () => number;
 export type Parity = "even" | "odd";
 
 const CARD_COUNT = 8;

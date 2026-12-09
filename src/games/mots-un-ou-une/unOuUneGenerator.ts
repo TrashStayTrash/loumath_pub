@@ -1,5 +1,6 @@
 import { FIRST_YEAR_NOUNS, SECOND_YEAR_NOUNS, type GenderedNoun } from "../../data/words/nounsWithGender";
-import { shuffleLetters, type RandomSource } from "../../helpers/alphabet";
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
+import { pickUnusedItem } from "../../helpers/pickUnusedItem";
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 
@@ -37,15 +38,15 @@ function explain(noun: GenderedNoun, shownWord: string, article: string): string
 export function generateUnOuUneExercise(context: GeneratorContext, random: RandomSource = Math.random): GeneratedExercise {
   const { effectiveLevel } = context;
   const nouns = nounsFor(effectiveLevel);
-  const noun = nouns[Math.floor(random() * nouns.length)];
-  if (noun === undefined) throw new Error("Liste de noms vide pour Un ou une.");
+  const noun = pickUnusedItem(nouns, (item) => item.word, context.usedItemKeys, random);
   const isPlural = effectiveLevel >= PLURAL_LEVEL && !IRREGULAR_PLURAL_END.test(noun.word) && random() < PLURAL_CHANCE;
   const shownWord = isPlural ? `${noun.word}s` : noun.word;
   const article = pickArticle(noun, effectiveLevel, isPlural);
   const tiles = TILES_BY_LEVEL[effectiveLevel - 1] ?? TILES_BY_LEVEL[TILES_BY_LEVEL.length - 1];
   return {
-    statement: { word: shownWord, tiles: shuffleLetters(tiles, random), definite: effectiveLevel >= DEFINITE_LEVEL },
+    statement: { word: shownWord, tiles: shuffle(tiles, random), definite: effectiveLevel >= DEFINITE_LEVEL },
     rightAnswer: article,
+    itemKey: noun.word,
     explanation: explain(noun, shownWord, article),
   };
 }

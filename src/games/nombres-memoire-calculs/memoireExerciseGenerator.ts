@@ -1,6 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
-import { shuffle, type RandomSource } from "./memoireDeck";
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 
 interface MemoirePlan {
   pairs: number;

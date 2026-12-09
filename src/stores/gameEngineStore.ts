@@ -27,7 +27,7 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
   const series = ref<StartedGameSeries | null>(null);
   const bilanRows = ref<GameBilanRow[]>([]);
   const finishedSeries = ref<FinishedGameSeries | null>(null);
-  const wordSettings = ref<WordSettings>({ wordListYears: [], wordsPerLevel: [] });
+  const wordSettings = ref<WordSettings>({ wordListYears: [], wordsPerLevel: [], englishThemes: [] });
   const isLoading = ref(false);
   const errorMessage = ref<string | null>(null);
 

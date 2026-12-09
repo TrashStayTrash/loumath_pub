@@ -1,6 +1,7 @@
 import { storyNames, storyObjects, type StoryObject } from "../locales/frStoryWords";
 import type { TextKey } from "../locales/fr";
-import { randomInteger, type ArithmeticOperator, type RandomSource } from "./arithmeticHelper";
+import type { RandomSource } from "./shuffle";
+import { randomInteger, type ArithmeticOperator } from "./arithmeticHelper";
 import { readText } from "./readText";
 
 const TEMPLATE_COUNT = 4;

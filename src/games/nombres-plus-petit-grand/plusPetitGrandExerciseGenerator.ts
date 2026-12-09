@@ -1,5 +1,6 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
+import { shuffle, type RandomSource } from "../../helpers/shuffle";
 
 export type PlusPetitGrandPile = "smaller" | "larger" | "equal";
 
@@ -17,8 +18,6 @@ const EQUAL_CARD_COUNT = 2;
 const CARDS_PER_SIDE_MINIMUM = 2;
 const MINIMUM_NUMBER = 1;
 
-type RandomSource = () => number;
-
 export function pileFor(card: number, reference: number): PlusPetitGrandPile {
   if (card === reference) return "equal";
   return card < reference ? "smaller" : "larger";
@@ -26,15 +25,6 @@ export function pileFor(card: number, reference: number): PlusPetitGrandPile {
 
 function randomInteger(minimum: number, maximum: number, random: RandomSource): number {
   return minimum + Math.floor(random() * (maximum - minimum + 1));
-}
-
-function shuffle(values: number[], random: RandomSource): number[] {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = randomInteger(0, index, random);
-    [result[index], result[other]] = [result[other], result[index]];
-  }
-  return result;
 }
 
 function range(first: number, last: number): number[] {

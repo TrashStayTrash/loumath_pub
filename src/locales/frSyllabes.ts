@@ -1,9 +1,7 @@
 export const frSyllabes = {
-  "syllabes.questionShown": "Écoute le mot, puis glisse les syllabes dans l’ordre",
   "syllabes.questionHeard": "Écoute bien le mot, puis glisse les syllabes dans l’ordre",
   "syllabes.listen": "Écouter le mot",
-  "syllabes.noVoice": "Pas de voix française sur cet appareil : lis bien le mot.",
-  "syllabes.wordShown": "Mot : {word}",
+  "syllabes.noVoice": "Pas de voix française sur cet appareil : ce jeu a besoin de la voix.",
   "syllabes.slotsLabel": "Les places des syllabes",
   "syllabes.tilesLabel": "Les syllabes à placer",
   "syllabes.slotLabel": "Place vide",

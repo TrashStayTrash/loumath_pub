@@ -1,0 +1,11 @@
+{"status":"done","outputs":[
+{"path":"src/games/anglais-images-et-mots/ImagesEtMotsGame.vue","layer":"games","note":"drag + tap-then-tap, immediate error or Verifier"},
+{"path":"src/games/anglais-images-et-mots/ImagesEtMotsSlots.vue","layer":"games","note":"image slots and drop zones"},
+{"path":"src/games/anglais-images-et-mots/imagesEtMotsGenerator.ts","layer":"games","note":"3/4/4/5/6 images by effective level, 2 traps from level 3, throws explicit error when too few words"},
+{"path":"src/games/anglais-images-et-mots/imagesEtMotsMistakeTip.ts","layer":"games","note":"explainMistake"},
+{"path":"src/games/anglais-images-et-mots/imagesEtMotsGameDefinition.ts","layer":"games","note":"definition"},
+{"path":"src/games/gameRegistry.ts","layer":"games","note":"registered imagesEtMotsGame"},
+{"path":"src/locales/frAnglaisImagesEtMots.ts","layer":"locales","note":"texts updated; anglaisImages.credit removed, english.imagesCredit reused"}],
+"removed":[{"path":"src/locales/frAnglaisImagesEtMots.ts","what":"key anglaisImages.credit"}],
+"to_delete":["src/games/anglais_images_et_mots/ImagesEtMotsGame.vue (emptied to a stub, nothing imports it)","src/games/anglais_memoire_mot_image/ (T6)"],
+"checks":[{"command":"npm run build","status":"failed","note":"only errors left are in T6 memoire files (AnglaisMemoireGame.vue, AnglaisMemoireLayout.vue)"},{"command":"node scripts/check-credits.mjs","status":"passed","note":"0 failures"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":""},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

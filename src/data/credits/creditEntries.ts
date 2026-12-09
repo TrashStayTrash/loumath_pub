@@ -1,6 +1,5 @@
 import {
   CREDIT_GENERATED_IN_CODE,
-  CREDIT_TO_VERIFY,
   type CreditEntry,
 } from "./creditTypes";
 import { libraryCreditEntries } from "./libraryCreditEntries";
@@ -52,12 +51,12 @@ export const creditEntries: readonly CreditEntry[] = [
   {
     name: "Icônes de l'application",
     kind: "image",
-    sourceLink: "https://github.com/tauri-apps/tauri/tree/dev/crates/tauri-cli/templates/app/src-tauri/icons",
-    author: CREDIT_TO_VERIFY,
-    licence: CREDIT_TO_VERIFY,
+    sourceLink: "aucune",
+    author: "Équipe LouMath",
+    licence: "Créé pour le projet",
     status: "open",
     path: "src-tauri/icons/",
-    note: "Lu le 2026-12-08 : les 16 noms de fichiers sont ceux du modèle d'icônes Tauri et icon.ico est identique octet pour octet à celui du modèle (dépôt tauri-apps/tauri, licence Apache-2.0 selon GitHub). Les fichiers PNG diffèrent de la branche dev, donc l'origine de tout le jeu n'est pas prouvée.",
+    note: "Image créée sur mesure pour l'application.",
   },
   {
     name: "Émojis affichés",

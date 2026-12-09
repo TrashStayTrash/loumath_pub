@@ -1,19 +1,19 @@
 import { readText } from "../../helpers/readText";
 import type { GeneratedExercise, GeneratorContext } from "../../types/game";
 import { ALPHABET, letterAt } from "../../helpers/alphabet";
+import { lastLetterIndex, lettersUpTo, showLetter } from "../../helpers/lettersRange";
 import { shuffle, type RandomSource } from "../../helpers/shuffle";
 
 const SEQUENCE_LENGTH = 5;
 const EASY_LAST_START_INDEX = 5;
 const TWO_GAPS_LEVEL = 2;
 const REVERSED_LEVEL = 3;
-const MIXED_CASE_LEVEL = 4;
 const HEARD_LEVEL = 5;
 const EXTRA_CHOICES = 3;
-const UPPER_CASE_PROBABILITY = 0.5;
+const REVERSE_PROBABILITY = 0.5;
 
-function startIndexRange(effectiveLevel: number): number {
-  return effectiveLevel < TWO_GAPS_LEVEL ? EASY_LAST_START_INDEX + 1 : ALPHABET.length - SEQUENCE_LENGTH + 1;
+function levelLastIndex(effectiveLevel: number): number {
+  return effectiveLevel < TWO_GAPS_LEVEL ? EASY_LAST_START_INDEX + SEQUENCE_LENGTH - 1 : ALPHABET.length - 1;
 }
 
 function gapCountFor(effectiveLevel: number): number {
@@ -27,19 +27,19 @@ function pickGaps(count: number, random: RandomSource): number[] {
 
 export function generateLettreManquanteExercise(context: GeneratorContext, random: RandomSource = Math.random): GeneratedExercise {
   const { effectiveLevel } = context;
-  const start = Math.floor(random() * startIndexRange(effectiveLevel));
+  const lastIndex = lastLetterIndex(context.lettersUsed, SEQUENCE_LENGTH, levelLastIndex(effectiveLevel));
+  const start = Math.floor(random() * (lastIndex - SEQUENCE_LENGTH + 2));
   const ascending = Array.from({ length: SEQUENCE_LENGTH }, (_, step) => letterAt(start + step));
-  const isReversed = effectiveLevel === REVERSED_LEVEL || (effectiveLevel > REVERSED_LEVEL && random() < UPPER_CASE_PROBABILITY);
+  const isReversed = effectiveLevel === REVERSED_LEVEL || (effectiveLevel > REVERSED_LEVEL && random() < REVERSE_PROBABILITY);
   const letters = isReversed ? [...ascending].reverse() : ascending;
-  const isMixed = effectiveLevel >= MIXED_CASE_LEVEL;
-  const shown = letters.map((letter) => (!isMixed || random() < UPPER_CASE_PROBABILITY ? letter.toUpperCase() : letter));
+  const shown = letters.map((letter) => showLetter(letter, context.lettersCase, random));
   const gaps = pickGaps(gapCountFor(effectiveLevel), random);
   const rightLetters = gaps.map((position) => shown[position]);
   const choices = [...rightLetters];
-  const pool = shuffle(ALPHABET, random);
+  const pool = shuffle(lettersUpTo(lastIndex), random);
   for (const candidate of pool) {
     const isNew = !choices.some((choice) => choice.toLowerCase() === candidate);
-    if (isNew && choices.length < rightLetters.length + EXTRA_CHOICES) choices.push(!isMixed || random() < UPPER_CASE_PROBABILITY ? candidate.toUpperCase() : candidate);
+    if (isNew && choices.length < rightLetters.length + EXTRA_CHOICES) choices.push(showLetter(candidate, context.lettersCase, random));
   }
   const direction = isReversed ? "lettreManquante.explanationReversed" : "lettreManquante.explanation";
   return {

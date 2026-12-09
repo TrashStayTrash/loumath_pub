@@ -7,6 +7,8 @@ export const frSettings = {
   "settingsPage.save": "Enregistrer",
   "settingsPage.studentLabel": "Réglages de :",
   "settingsPage.studyYear": "Année d’étude : {year}",
+  "settingsPage.changeYear": "Changer l’année",
+  "settingsPage.changeYearTitle": "Quelle est la nouvelle année d’étude ?",
   "settingsPage.level": "Niveau {level}",
   "settingsPage.levelShort": "Niv. {level}",
 
@@ -31,10 +33,6 @@ export const frSettings = {
   "settingsPage.games.title": "Jeux proposés à l’enfant",
 
   "settingsPage.comfort.title": "Aide et confort",
-  "settingsPage.comfort.read.label": "Lire les questions à voix haute",
-  "settingsPage.comfort.read.hint": "Un bouton haut-parleur lit les problèmes écrits.",
-  "settingsPage.comfort.touch.label": "Toucher pour placer",
-  "settingsPage.comfort.touch.hint": "En plus du glisser-déposer : toucher une carte, puis la case.",
   "settingsPage.comfort.dots.label": "Afficher des points pour compter",
   "settingsPage.comfort.dots.hint": "Aux premiers niveaux des additions et soustractions.",
   "settingsPage.comfort.hint.label": "Donner un indice après 2 erreurs",
@@ -44,7 +42,7 @@ export const frSettings = {
 
   "settingsPage.sound.title": "Sons",
   "settingsPage.sound.error.label": "Son d’erreur",
-  "settingsPage.sound.error.hint": "Le petit « ho-ho-hooo » rigolo quand l’enfant se trompe.",
+  "settingsPage.sound.error.hint": "Le petit « wah wah » rigolo quand l’enfant se trompe.",
   "settingsPage.sound.voice.label": "Voix du conseil",
   "settingsPage.sound.voice.hint": "Lit à voix haute le conseil écrit après une erreur. Le conseil reste écrit à l’écran.",
 

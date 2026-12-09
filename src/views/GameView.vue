@@ -125,6 +125,7 @@ watch(subject, (value) => { if (value !== null) subjectGamesStore.load(value); }
             :level="engine.level"
             :aids="engine.difficulty?.aids ?? engine.series.help"
             :correction-mode="engine.correctionMode"
+            :is-hint-unlocked="engine.isHintUnlocked"
             @answer="handleAnswer"
             @mistake="handleGameMistake"
           />

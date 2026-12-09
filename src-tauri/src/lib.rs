@@ -1,4 +1,5 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
+mod app_control;
 mod enums;
 mod schema;
 mod business;
@@ -35,6 +36,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            app_control::quit_app::quit_app,
             stats::get_subject_summaries::get_subject_summaries,
             stats::courage_stars::add_courage_star,
             stats::get_subject_games::get_subject_games,

@@ -13,13 +13,14 @@ const props = defineProps<{
   level: GameLevel;
   aids: HelpSettings;
   correctionMode: CorrectionMode;
+  isHintUnlocked?: boolean;
 }>();
 
 const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
 
 const word = computed(() => props.exercise.statement.word as string);
 const expected = computed(() => [...word.value]);
-const hasHint = computed(() => props.exercise.statement.hasHint === true);
+const hasHint = computed(() => props.exercise.statement.hasHint === true || props.isHintUnlocked === true);
 const typed = ref<string[]>([]);
 const showTryAgain = ref(false);
 const isSpeaking = ref(false);

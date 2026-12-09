@@ -56,8 +56,6 @@ fn build_rows(settings: &SaveStudentSettingsDto) -> Vec<(String, String)> {
         rows.push((game_key(&game.code), encode_bool(game.enabled)));
     }
     let help = &settings.help;
-    rows.push((HELP_READ_ALOUD.to_string(), encode_bool(help.read_aloud)));
-    rows.push((HELP_TAP_TO_PLACE.to_string(), encode_bool(help.tap_to_place)));
     rows.push((HELP_COUNT_DOTS.to_string(), encode_bool(help.count_dots)));
     rows.push((HELP_HINT.to_string(), encode_bool(help.hint_after_errors)));
     rows.push((HELP_STOPWATCH.to_string(), encode_bool(help.stopwatch)));

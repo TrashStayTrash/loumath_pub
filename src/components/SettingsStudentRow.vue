@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { readText } from "../helpers/readText";
+import SettingsYearChange from "./SettingsYearChange.vue";
 
-defineProps<{ studentOptions: { title: string; value: number }[]; yearLabel: string }>();
+defineProps<{ studentOptions: { title: string; value: number }[]; yearLabel: string; currentYear: number; saveYear: (year: number) => Promise<void> }>();
 const selectedId = defineModel<number | null>("selectedId", { required: true });
 </script>
 
@@ -10,6 +11,7 @@ const selectedId = defineModel<number | null>("selectedId", { required: true });
     <span class="text-h6 text-ink">{{ readText("settingsPage.studentLabel") }}</span>
     <v-select id="settings-student" v-model="selectedId" :items="studentOptions" variant="outlined" rounded="lg" hide-details class="student-select" />
     <v-chip id="settings-year" color="primary" variant="tonal" size="large">{{ readText("settingsPage.studyYear", { year: yearLabel }) }}</v-chip>
+    <SettingsYearChange :current-year="currentYear" :save-year="saveYear" />
   </div>
 </template>
 

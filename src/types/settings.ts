@@ -10,8 +10,6 @@ export interface GameSetting {
 }
 
 export interface HelpSettings {
-  read_aloud: boolean;
-  tap_to_place: boolean;
   count_dots: boolean;
   hint_after_errors: boolean;
   stopwatch: boolean;

@@ -34,6 +34,8 @@ export const useMistakesGameStore = defineStore("mistakesGame", () => {
   const exerciseNumber = computed(() => Math.min(position.value + 1, total.value));
   const isFinished = computed(() => position.value >= total.value);
   const correctionMode = REPLAY_CORRECTION_MODE;
+  /** Replay always allows retry, so the hint rule is the same as in the engine. */
+  const isHintUnlocked = computed(() => (aids.value?.hint_after_errors ?? false) && failureStore.mistakeCount >= 2);
 
   async function fetchRebuilt(subject: string): Promise<MistakeExercise[]> {
     const studentId = studentStore.activeStudentId;
@@ -105,7 +107,7 @@ export const useMistakesGameStore = defineStore("mistakesGame", () => {
   }
 
   return {
-    currentMistake, total, exerciseNumber, isFinished, correctionMode, aids, isLoading, errorMessage, failedCountBySubject, failedCountError,
+    currentMistake, total, exerciseNumber, isFinished, correctionMode, isHintUnlocked, aids, isLoading, errorMessage, failedCountBySubject, failedCountError,
     loadFailedCount, start, submitAnswer, goToNext, leave,
   };
 });

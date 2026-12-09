@@ -6,6 +6,8 @@ export type OrdreDirection = "ascending" | "descending";
 
 /** Cards per effective level (plan: 5, 6, 7, 8, 10). */
 const CARD_COUNT_BY_LEVEL = [5, 6, 7, 8, 10];
+const MIN_CARD_COUNT = 2;
+const MAX_CARD_COUNT = 10;
 const DIRECTIONS: OrdreDirection[] = ["ascending", "descending"];
 /** Plan: from level 4 there is no help sentence about the direction. */
 const FIRST_LEVEL_WITHOUT_HINT = 4;
@@ -36,9 +38,14 @@ function shuffleUntilDifferent(values: number[], solution: number[], random: Ran
 
 export function generateOrdreExercise(context: GeneratorContext, random: RandomSource = Math.random): GeneratedExercise {
   const effectiveLevel = context.effectiveLevel;
-  const cardCount = CARD_COUNT_BY_LEVEL[effectiveLevel - 1];
+  const allCards = context.cardsMode === "toutes_jusqu_a_10";
+  const cardCount = allCards
+    ? Math.max(MIN_CARD_COUNT, Math.min(MAX_CARD_COUNT, context.numberValue))
+    : CARD_COUNT_BY_LEVEL[Math.min(effectiveLevel, CARD_COUNT_BY_LEVEL.length) - 1];
   const direction: OrdreDirection = effectiveLevel === 1 ? "ascending" : DIRECTIONS[randomInteger(0, DIRECTIONS.length - 1, random)];
-  const numbers = drawNumbers(cardCount, effectiveLevel, context.numberValue, random);
+  const numbers = allCards
+    ? Array.from({ length: cardCount }, (_, index) => index + 1)
+    : drawNumbers(cardCount, effectiveLevel, context.numberValue, random);
   const solution = sortValues(numbers, direction);
   return {
     statement: {

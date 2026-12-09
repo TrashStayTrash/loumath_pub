@@ -13,8 +13,6 @@ pub struct GameSettingDto {
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct HelpSettingsDto {
-    pub read_aloud: bool,
-    pub tap_to_place: bool,
     pub count_dots: bool,
     pub hint_after_errors: bool,
     pub stopwatch: bool,

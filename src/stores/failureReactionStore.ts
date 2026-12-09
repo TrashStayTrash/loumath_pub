@@ -16,6 +16,8 @@ export const useFailureReactionStore = defineStore("failureReaction", () => {
   const currentTip = ref<string | null>(null);
   /** Increases at each mistake; the view shakes when it changes. */
   const shakeCount = ref(0);
+  /** Mistakes made on the current exercise. */
+  const mistakeCount = ref(0);
   /** Courage stars earned in the current series. */
   const courageStarCount = ref(0);
   /** True while the star of the latest retry is shown. */
@@ -52,6 +54,7 @@ export const useFailureReactionStore = defineStore("failureReaction", () => {
     const thisReaction = reactionId;
     currentTip.value = tip;
     shakeCount.value += 1;
+    mistakeCount.value += 1;
     isStarVisible.value = false;
     isRetryPending = true;
     cancelPendingVoice();
@@ -91,6 +94,7 @@ export const useFailureReactionStore = defineStore("failureReaction", () => {
     reactionId += 1;
     isSpeaking.value = false;
     currentTip.value = null;
+    mistakeCount.value = 0;
     isStarVisible.value = false;
     isRetryPending = false;
     cancelPendingVoice();
@@ -104,7 +108,7 @@ export const useFailureReactionStore = defineStore("failureReaction", () => {
   }
 
   return {
-    currentTip, shakeCount, courageStarCount, isStarVisible, isSpeaking,
+    currentTip, shakeCount, mistakeCount, courageStarCount, isStarVisible, isSpeaking,
     reactToMistake, skipVoice, rewardRetryIfPending, resetExercise, resetSeries,
   };
 });

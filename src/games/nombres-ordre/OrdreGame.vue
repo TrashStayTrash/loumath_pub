@@ -10,6 +10,7 @@ const props = defineProps<{
   level: GameLevel;
   aids: HelpSettings;
   correctionMode: CorrectionMode;
+  isHintUnlocked?: boolean;
 }>();
 
 const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
@@ -20,7 +21,7 @@ const draggedIndex = ref<number | null>(null);
 const showTryAgain = ref(false);
 
 const direction = computed(() => props.exercise.statement.direction as OrdreDirection);
-const showHint = computed(() => props.exercise.statement.showHint === true);
+const showHint = computed(() => props.exercise.statement.showHint === true || props.isHintUnlocked === true);
 const verifyTextKey = computed(() => (props.correctionMode === "at_next_question" ? "feedback.next" : "feedback.verify"));
 
 function resetFromExercise(): void {

@@ -7,6 +7,7 @@ import SettingsStudentRow from "../components/SettingsStudentRow.vue";
 import SettingsStudentsSection from "../components/SettingsStudentsSection.vue";
 import SettingsTitleBlock from "../components/SettingsTitleBlock.vue";
 import SettingsUpdatesSection from "../components/SettingsUpdatesSection.vue";
+import { isParentUnlocked } from "../helpers/parentUnlock";
 import { readText, readYearLabel } from "../helpers/readText";
 import { useSettingsStore } from "../stores/settingsStore";
 import { useStudentStore } from "../stores/studentStore";
@@ -48,6 +49,13 @@ async function saveSettings(): Promise<void> {
   }
 }
 
+/** Changes the study year of the selected student (the first name stays). The settings reload for the new year. */
+async function saveYear(year: number): Promise<void> {
+  const student = selectedStudent.value;
+  if (student === null) return;
+  await studentStore.update(student.id, { firstName: student.prenom, studyYear: year });
+}
+
 async function applyDefaults(): Promise<void> {
   saveError.value = "";
   try {
@@ -58,7 +66,10 @@ async function applyDefaults(): Promise<void> {
 }
 
 onMounted(() => studentStore.load());
-onBeforeUnmount(() => updateStore.resetOnLeave());
+onBeforeUnmount(() => {
+  updateStore.resetOnLeave();
+  isParentUnlocked.value = false;
+});
 </script>
 
 <template>
@@ -74,7 +85,7 @@ onBeforeUnmount(() => updateStore.resetOnLeave());
         </v-alert>
         <v-alert v-else-if="selectedStudent === null" id="settings-no-student" type="info" variant="tonal" class="my-6">{{ readText("settingsWiring.noStudent") }}</v-alert>
         <template v-else>
-          <div class="my-6"><SettingsStudentRow v-model:selected-id="selectedId" :student-options="studentOptions" :year-label="readYearLabel(selectedStudent.annee_etude)" /></div>
+          <div class="my-6"><SettingsStudentRow v-model:selected-id="selectedId" :student-options="studentOptions" :year-label="readYearLabel(selectedStudent.annee_etude)" :current-year="selectedStudent.annee_etude" :save-year="saveYear" /></div>
           <v-progress-linear v-if="isLoading" indeterminate color="primary" class="my-6" />
           <v-alert v-else-if="hasError || formSettings === null" id="settings-error" type="error" variant="tonal" class="mb-6">
             {{ readText("settingsWiring.settingsError") }}

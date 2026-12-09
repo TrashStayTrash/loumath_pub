@@ -21,11 +21,11 @@ Licence copiée dans `src/assets/fonts/OFL.txt` (ne reprend que l'avis de Fredok
 | Nom | Auteur | Licence | Source | Fichier |
 |---|---|---|---|---|
 | Formes dessinées (CSS et SVG) | Équipe LouMath | Créé pour le projet | aucune | généré dans le code |
-| Icônes de l'application | à vérifier | à vérifier | https://github.com/tauri-apps/tauri/tree/dev/crates/tauri-cli/templates/app/src-tauri/icons | src-tauri/icons/ |
+| Icônes de l'application | Équipe LouMath | Créé pour le projet | aucune | src-tauri/icons/ |
 | Émojis affichés | aucun (fournis par le système) | Non applicable (aucun fichier distribué) | aucune | généré dans le code |
 | OpenMoji (72 images des jeux d'anglais) | OpenMoji contributors | CC BY-SA 4.0 | https://openmoji.org | assets/images/openmoji/ |
 
-Voix de l'appareil et émojis : fournis par le système, aucun fichier dans l'application. Les images des jeux d'anglais viennent d'OpenMoji (CC BY-SA 4.0, dépôt https://github.com/hfg-gmuend/openmoji, licence dans `assets/images/openmoji/LICENSE.txt`). Icônes, lu le 2026-12-08 : les 16 noms de fichiers sont ceux du modèle d'icônes Tauri et icon.ico est identique octet pour octet à celui du modèle (dépôt tauri-apps/tauri, licence Apache-2.0 selon GitHub), mais les PNG diffèrent de la branche dev : origine non prouvée, reste à vérifier.
+Voix de l'appareil et émojis : fournis par le système, aucun fichier dans l'application. Les images des jeux d'anglais viennent d'OpenMoji (CC BY-SA 4.0, dépôt https://github.com/hfg-gmuend/openmoji, licence dans `assets/images/openmoji/LICENSE.txt`).
 
 ## Données
 | Nom | Auteur | Licence | Statut |

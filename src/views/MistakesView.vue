@@ -67,6 +67,7 @@ onBeforeUnmount(store.leave);
                     :level="store.currentMistake.level"
                     :aids="store.aids"
                     :correction-mode="store.correctionMode"
+                    :is-hint-unlocked="store.isHintUnlocked"
                     @answer="handleAnswer"
                     @mistake="(tip: string) => failureStore.reactToMistake(tip)"
                   />

@@ -31,8 +31,6 @@ export const soundSwitches: { id: string; field: keyof SoundSettings }[] = [
 ];
 
 export const comfortSwitches: { id: string; field: keyof HelpSettings }[] = [
-  { id: "read", field: "read_aloud" },
-  { id: "touch", field: "tap_to_place" },
   { id: "dots", field: "count_dots" },
   { id: "hint", field: "hint_after_errors" },
   { id: "timer", field: "stopwatch" },

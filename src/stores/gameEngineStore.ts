@@ -28,7 +28,9 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
   const series = ref<StartedGameSeries | null>(null);
   const bilanRows = ref<GameBilanRow[]>([]);
   const finishedSeries = ref<FinishedGameSeries | null>(null);
-  const wordSettings = ref<WordSettings>({ wordListYears: [], wordsPerLevel: [], englishThemes: [] });
+  const wordSettings = ref<WordSettings>({
+    wordListYears: [], wordsPerLevel: [], englishThemes: [], cardsMode: "selon_niveau", lettersUsed: "alphabet_complet", lettersCase: "majuscules",
+  });
   const isLoading = ref(false);
   const errorMessage = ref<string | null>(null);
 
@@ -175,8 +177,14 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     }
   }
 
+  /** Hint unlocked after two mistakes on the exercise, when the aid is on. */
+  const isHintUnlocked = computed(() => {
+    const aids = difficulty.value?.aids ?? series.value?.help;
+    return (aids?.hint_after_errors ?? false) && failureStore.mistakeCount >= 2;
+  });
+
   return {
-    series, currentExercise, bilanRows, finishedSeries, isLoading, errorMessage,
+    isHintUnlocked, series, currentExercise, bilanRows, finishedSeries, isLoading, errorMessage,
     level, difficulty, exerciseNumber, successCount, correctionMode, exerciseDots,
     start, submitAnswer, goToNextExercise, leave,
   };

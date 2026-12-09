@@ -1,5 +1,5 @@
 import type { Component } from "vue";
-import type { HelpSettings } from "./settings";
+import type { CardsMode, HelpSettings, LettersCase, LettersUsed } from "./settings";
 
 export type GameLevel = 1 | 2 | 3 | 4 | 5;
 
@@ -35,6 +35,12 @@ export interface GeneratorContext {
   wordsPerLevel: number[];
   /** English theme codes chosen for the student (setting anglais.themes). */
   englishThemes: string[];
+  /** Memory cards shown (setting cards_mode). */
+  cardsMode: CardsMode;
+  /** Letters used by the letter games (setting letters_used). */
+  lettersUsed: LettersUsed;
+  /** Letter case of the letter games (setting letters_case). */
+  lettersCase: LettersCase;
   /** itemKey of the exercises already accepted in this run of the level, in order (see helpers/pickUnusedItem.ts). */
   usedItemKeys: string[];
 }
@@ -55,6 +61,8 @@ export interface GameComponentProps {
   level: GameLevel;
   aids: HelpSettings;
   correctionMode: CorrectionMode;
+  /** True when the hint after errors is unlocked for this exercise. */
+  isHintUnlocked?: boolean;
 }
 
 /** Event a game component emits at each gesture, choice or Vérifier click. */

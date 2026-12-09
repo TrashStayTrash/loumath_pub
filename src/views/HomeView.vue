@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
+import SettingsMenu from "../components/SettingsMenu.vue";
 import StudentChip from "../components/StudentChip.vue";
 import SubjectCard from "../components/SubjectCard.vue";
 import TotalsPanel from "../components/TotalsPanel.vue";
@@ -32,7 +33,7 @@ onMounted(() => store.load());
   <v-container id="home-view" class="home-view py-8">
     <div class="d-flex justify-space-between align-center">
       <StudentChip :first-name="studentStore.activeStudent?.prenom ?? ''" @change="router.push('/eleves')" />
-      <v-btn id="home-settings" icon="mdi-cog-outline" color="primary" variant="tonal" size="large" :aria-label="readText('home.settingsLabel')" @click="router.push('/parametres')" />
+      <SettingsMenu id="home-settings" :aria-label="readText('home.settingsLabel')" />
     </div>
     <div class="home-top mb-8">
       <div class="home-title text-center">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { isParentUnlocked } from "../helpers/parentUnlock";
 import { createParentCheckQuestion, isParentCheckAnswerCorrect } from "../helpers/parentCheck";
 import { readText, readYearLabel } from "../helpers/readText";
 import { validateStudentInput } from "../helpers/studentValidation";
@@ -22,7 +23,6 @@ const studentRows = computed(() =>
 );
 
 // Unlocked until the view is left: the view is unmounted on leave, which resets it.
-const isParentUnlocked = ref(false);
 const isParentCheckOpen = ref(false);
 const parentQuestion = ref(createParentCheckQuestion());
 const parentCheckAnswer = ref("");

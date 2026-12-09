@@ -86,8 +86,6 @@ fn build_settings(conn: &Connection, student: &StudentDto, stored: &StoredValues
         words_per_level: read_integers(stored, WORDS_LEVEL_PREFIX, DEFAULT_WORDS_PER_LEVEL)?,
         games: read_games(conn, stored)?,
         help: HelpSettingsDto {
-            read_aloud: read_flag(stored, HELP_READ_ALOUD, DEFAULT_HELP_READ_ALOUD)?,
-            tap_to_place: read_flag(stored, HELP_TAP_TO_PLACE, DEFAULT_HELP_TAP_TO_PLACE)?,
             count_dots: read_flag(stored, HELP_COUNT_DOTS, DEFAULT_HELP_COUNT_DOTS)?,
             hint_after_errors: read_flag(stored, HELP_HINT, DEFAULT_HELP_HINT)?,
             stopwatch: read_flag(stored, HELP_STOPWATCH, DEFAULT_HELP_STOPWATCH)?,

@@ -2,6 +2,8 @@
 pub mod couronne;
 pub mod enfant;
 pub mod jeu;
+pub mod liste_dictee;
+pub mod mot_dictee;
 pub mod parametre;
 pub mod progression;
 pub mod reponse;

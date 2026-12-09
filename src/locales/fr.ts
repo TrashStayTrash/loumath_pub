@@ -19,6 +19,7 @@ import { frDroiteNumerique } from "./frDroiteNumerique";
 import { frPairImpair } from "./frPairImpair";
 import { frCompter } from "./frCompter";
 import { frCredits } from "./frCredits";
+import { frDictationLists } from "./frDictationLists";
 import { frDizainesUnites } from "./frDizainesUnites";
 import { frGames } from "./frGames";
 import { frHome } from "./frHome";
@@ -86,6 +87,7 @@ const frShared = {
   "game.mots.phrase_melangee": "Remettre les mots en ordre",
   "game.mots.un_ou_une": "Le bon petit mot",
   "game.mots.mini_dictee": "Écouter et écrire",
+  "game.mots.dictee_semaine": "Les mots de la dictée de la semaine",
   "game.anglais.images_et_mots": "Glisser le mot sous l’image",
   "game.anglais.memoire_mot_image": "Retrouver les paires",
 } as const;
@@ -127,6 +129,7 @@ export const fr = {
   ...frStudents,
   ...frSettings,
   ...frCredits,
+  ...frDictationLists,
 } as const;
 
 export type TextKey = keyof typeof fr;

@@ -4,11 +4,9 @@ import { finishGameSeries, recordExercise, startGameSeries } from "../api/gameSe
 import { addCourageStar } from "../api/courageStars";
 import { allowsRetry, type AnswerOutcome } from "../helpers/answerOutcome";
 import { correctionModeForLevel } from "../helpers/correctionModeByLevel";
-import { computeCrownDifficulty } from "../helpers/crownDifficulty";
 import { describeError } from "../helpers/describeError";
 import { buildExerciseDots } from "../helpers/exerciseDots";
 import { buildExerciseRecord } from "../helpers/exerciseRecordPayload";
-import { loadWordSettings, type WordSettings } from "../helpers/loadWordSettings";
 import { mistakeTip } from "../helpers/mistakeTip";
 import type { GameAnswerEvent, GameDefinition, GameLevel } from "../types/game";
 import type { GameBilanRow } from "../types/gameBilan";
@@ -16,26 +14,24 @@ import type { FinishedGameSeries, StartedGameSeries } from "../types/gameSeries"
 import { useExerciseDrawStore } from "./exerciseDrawStore";
 import { useExerciseTimerStore } from "./exerciseTimerStore";
 import { useFailureReactionStore } from "./failureReactionStore";
+import { useExerciseContextStore } from "./exerciseContextStore";
 import { useStudentStore } from "./studentStore";
 
 export const EXERCISES_PER_SERIES = 10;
 
 export const useGameEngineStore = defineStore("gameEngine", () => {
   const studentStore = useStudentStore();
+  const contextStore = useExerciseContextStore();
   const timerStore = useExerciseTimerStore();
   const drawStore = useExerciseDrawStore();
   const failureStore = useFailureReactionStore();
   const series = ref<StartedGameSeries | null>(null);
   const bilanRows = ref<GameBilanRow[]>([]);
   const finishedSeries = ref<FinishedGameSeries | null>(null);
-  const wordSettings = ref<WordSettings>({
-    wordListYears: [], wordsPerLevel: [], englishThemes: [], cardsMode: "selon_niveau", lettersUsed: "alphabet_complet", lettersCase: "majuscules",
-  });
   const isLoading = ref(false);
   const errorMessage = ref<string | null>(null);
 
-  let game: GameDefinition | null = null;
-  let gameCode = "";
+  let game: GameDefinition | null = null, gameCode = "";
   const currentExercise = computed(() => drawStore.currentExercise);
   const level = computed(() => (series.value?.niveau ?? 1) as GameLevel);
   const exerciseNumber = computed(() => Math.min(bilanRows.value.length + 1, EXERCISES_PER_SERIES));
@@ -43,44 +39,31 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
   const correctionMode = computed(() => correctionModeForLevel(level.value, game?.supportedCorrectionModes ?? []));
   const exerciseDots = computed(() => buildExerciseDots(bilanRows.value, EXERCISES_PER_SERIES, finishedSeries.value !== null));
 
-  const difficulty = computed(() => {
-    const started = series.value;
-    if (started === null) return null;
-    return computeCrownDifficulty(level.value, started.crown_count, started.number_levels, started.help);
-  });
+  const difficulty = computed(() => contextStore.difficulty);
 
   function drawExercise(): void {
-    const current = difficulty.value;
-    if (game === null || current === null) return;
+    const input = contextStore.buildDrawInput(level.value);
+    if (game === null || input === null) return;
     failureStore.resetExercise();
-    drawStore.draw(game, { level: level.value, ...wordSettings.value, ...current });
+    drawStore.draw(game, input);
     startTimer();
   }
 
+  const reportError = (message: string): void => { errorMessage.value = message; };
+  const cancelTimer = () => timerStore.cancelGuarded(reportError);
+  const leave = () => timerStore.leave(reportError); // leaving the page: stops the backend timer and listeners
+
   function startTimer(): void {
     const studentId = studentStore.activeStudentId;
-    if (studentId === null) return;
-    void guardTimer(() => timerStore.begin(studentId, gameCode, timeOut));
+    if (studentId !== null) void timerStore.startGuarded(studentId, gameCode, timeOut, reportError);
   }
-
-  async function guardTimer(action: () => Promise<void>): Promise<void> {
-    try {
-      await action();
-    } catch (error) {
-      errorMessage.value = describeError(error);
-    }
-  }
-
-  const cancelTimer = () => guardTimer(timerStore.cancel);
-  /** Leaving the game page: stops the backend timer and the event listeners. */
-  const leave = () => guardTimer(timerStore.stop);
 
   /** Starts a new series of 10 exercises. Sets errorMessage (backend French text) when refused. */
   async function start(selectedGame: GameDefinition): Promise<void> {
     const studentId = studentStore.activeStudentId;
     game = selectedGame;
     gameCode = selectedGame.code;
-    series.value = null;
+    series.value = null; contextStore.setSeries(null);
     failureStore.resetSeries();
     drawStore.reset(null);
     bilanRows.value = [];
@@ -90,7 +73,8 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     isLoading.value = true;
     try {
       series.value = await startGameSeries(studentId, gameCode);
-      wordSettings.value = await loadWordSettings(studentId);
+      contextStore.setSeries(series.value);
+      await contextStore.load(studentId, studentStore.activeStudent?.annee_etude ?? null);
       drawStore.reset(series.value.last_enonce);
       drawExercise();
     } catch (error) {
@@ -98,12 +82,6 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     } finally {
       isLoading.value = false;
     }
-  }
-
-  async function finishSeries(studentId: number, started: StartedGameSeries): Promise<void> {
-    const { partie_no: partieNo, niveau, serie_no: serieNo } = started;
-    finishedSeries.value = await finishGameSeries({ studentId, gameCode, partieNo, niveau, serieNo });
-    drawStore.clearExercise();
   }
 
   async function recordCurrent(succeeded: boolean, givenAnswer: string | null): Promise<void> {
@@ -129,10 +107,8 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     const starsBefore = failureStore.courageStarCount;
     failureStore.rewardRetryIfPending();
     const studentId = studentStore.activeStudentId;
-    if (failureStore.courageStarCount > starsBefore && studentId !== null) {
-      // A star that cannot be saved must never interrupt the game: the total just misses one.
-      addCourageStar(studentId, gameCode).catch(() => undefined);
-    }
+    // A star that cannot be saved must never interrupt the game: the total just misses one.
+    if (failureStore.courageStarCount > starsBefore && studentId !== null) addCourageStar(studentId, gameCode).catch(() => undefined);
   }
 
   /** Handles a game answer. Succeeded only without any earlier error. A mistake with retry triggers the gentle reaction. */
@@ -165,19 +141,18 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     const studentId = studentStore.activeStudentId;
     const started = series.value;
     if (studentId === null || started === null || errorMessage.value !== null) return;
-    if (bilanRows.value.length < EXERCISES_PER_SERIES) {
-      drawExercise();
-      return;
-    }
+    if (bilanRows.value.length < EXERCISES_PER_SERIES) return drawExercise();
     await cancelTimer();
     try {
-      await finishSeries(studentId, started);
+      const { partie_no: partieNo, niveau, serie_no: serieNo } = started;
+      finishedSeries.value = await finishGameSeries({ studentId, gameCode, partieNo, niveau, serieNo });
+      drawStore.clearExercise();
     } catch (error) {
       errorMessage.value = describeError(error);
     }
   }
 
-  /** Hint unlocked after two mistakes on the exercise, when the aid is on. */
+  // Hint unlocked after two mistakes on the exercise, when the aid is on.
   const isHintUnlocked = computed(() => {
     const aids = difficulty.value?.aids ?? series.value?.help;
     return (aids?.hint_after_errors ?? false) && failureStore.mistakeCount >= 2;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { storeToRefs } from "pinia";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import DictationListsSection from "../components/DictationListsSection.vue";
 import SettingsForm from "../components/SettingsForm.vue";
 import SettingsHeader from "../components/SettingsHeader.vue";
 import SettingsStudentRow from "../components/SettingsStudentRow.vue";
@@ -99,6 +100,7 @@ onBeforeUnmount(() => {
             <SettingsForm v-model="formSettings" />
           </template>
         </template>
+        <DictationListsSection v-if="selectedStudent !== null" :year-label="readYearLabel(selectedStudent.annee_etude)" :study-year="selectedStudent.annee_etude" />
         <SettingsStudentsSection :students="studentStore.students" :update-student="studentStore.update" :remove-student="studentStore.remove" />
         <SettingsUpdatesSection
           v-model:has-consent="hasConsent"

@@ -30,11 +30,12 @@ const GAMES: &[(&str, &str, &str)] = &[
     ("mots", "phrase_melangee", "Phrase mélangée"),
     ("mots", "un_ou_une", "Un ou une"),
     ("mots", "mini_dictee", "Mini-dictée"),
+    ("mots", "dictee_semaine", "Pratique dictée de la semaine"),
     ("anglais", "images_et_mots", "Images et mots"),
     ("anglais", "memoire_mot_image", "Mémoire mot-image"),
 ];
 
-/// Inserts the 27 games, keyed on `code`; safe to run at every startup.
+/// Inserts the 28 games, keyed on `code`; safe to run at every startup.
 pub fn seed(conn: &mut Connection) -> Result<(), AppError> {
     with_transaction(conn, |tx| {
         for (subject, key, name) in GAMES {

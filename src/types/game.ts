@@ -41,6 +41,10 @@ export interface GeneratorContext {
   lettersUsed: LettersUsed;
   /** Letter case of the letter games (setting letters_case). */
   lettersCase: LettersCase;
+  /** Words of the primary custom dictation list of the student's year (empty when none). */
+  primaryListWords: string[];
+  /** Words of each other custom dictation list of the same year. */
+  otherListsWords: string[][];
   /** itemKey of the exercises already accepted in this run of the level, in order (see helpers/pickUnusedItem.ts). */
   usedItemKeys: string[];
 }

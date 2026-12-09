@@ -28,6 +28,7 @@ const emit = defineEmits<{ replay: [] }>();
       </div>
     </div>
     <p class="game-description">{{ description }}</p>
+    <slot name="notice" />
     <div v-if="finished" class="finished-label">
       <v-icon icon="mdi-crown" color="crown" />
       <strong>{{ readText("game.finished") }}</strong>

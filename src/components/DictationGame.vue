@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { canReadAloud, readAloud, stopReadingAloud } from "../../helpers/readAloud";
-import { readText } from "../../helpers/readText";
-import type { CorrectionMode, GameAnswerEvent, GameLevel, GeneratedExercise } from "../../types/game";
-import type { HelpSettings } from "../../types/settings";
-import { KEYBOARD_LETTERS, KEYBOARD_ROWS } from "./keyboardLayout";
+import { canReadAloud, readAloud, stopReadingAloud } from "../helpers/readAloud";
+import { readText } from "../helpers/readText";
+import type { CorrectionMode, GameAnswerEvent, GameLevel, GeneratedExercise } from "../types/game";
+import type { HelpSettings } from "../types/settings";
+import { KEYBOARD_LETTERS } from "../helpers/keyboardLayout";
+import { APOSTROPHE_CHARACTER, SPACE_CHARACTER, appendCharacter, dictationLetters, eraseCharacter, initialAnswer, isFixedCharacter } from "../helpers/dictationAnswer";
+import DictationKeyboard from "./DictationKeyboard.vue";
 
 const CORRECTION_MODES_WITH_BUTTON: CorrectionMode[] = ["at_verify", "at_next_question"];
+const FIRST_TYPING_LEVEL = 4;
 
 const props = defineProps<{
   exercise: GeneratedExercise;
@@ -20,6 +23,8 @@ const emit = defineEmits<{ answer: [event: GameAnswerEvent] }>();
 
 const word = computed(() => props.exercise.statement.word as string);
 const expected = computed(() => [...word.value]);
+/** Levels 1 to 3: the child chooses letters only, the game places the spaces and apostrophes. */
+const placesFixedCharacters = computed(() => props.level < FIRST_TYPING_LEVEL);
 const hasHint = computed(() => props.exercise.statement.hasHint === true || props.isHintUnlocked === true);
 const typed = ref<string[]>([]);
 const showTryAgain = ref(false);
@@ -30,7 +35,18 @@ const hasVoice = canReadAloud();
 const showVerify = computed(() => CORRECTION_MODES_WITH_BUTTON.includes(props.correctionMode));
 const verifyTextKey = computed(() => (props.correctionMode === "at_verify" ? "feedback.verify" : "feedback.next"));
 const isComplete = computed(() => typed.value.length === expected.value.length);
-const hintText = computed(() => readText("miniDictee.hint", { count: String(expected.value.length), letter: expected.value[0] }));
+const hintText = computed(() => readText("miniDictee.hint", { count: String(dictationLetters(word.value).length), letter: expected.value[0] }));
+
+function characterLabel(character: string): string {
+  if (character === SPACE_CHARACTER) return readText("miniDictee.spaceLabel");
+  if (character === APOSTROPHE_CHARACTER) return readText("miniDictee.apostropheLabel");
+  return readText("miniDictee.slotFilledLabel", { letter: character });
+}
+
+function slotLabel(position: number): string {
+  const character = typed.value[position];
+  return character === undefined ? readText("miniDictee.slotLabel") : characterLabel(character);
+}
 
 function listen(): void {
   if (!hasVoice) return;
@@ -39,7 +55,7 @@ function listen(): void {
 }
 
 function resetState(): void {
-  typed.value = [];
+  typed.value = initialAnswer(expected.value, placesFixedCharacters.value);
   isChecked.value = false;
   showTryAgain.value = isSpeaking.value = false;
   stopReadingAloud();
@@ -52,10 +68,10 @@ function emitAnswer(isRight: boolean, given: string[]): void {
 }
 
 function pressLetter(letter: string): void {
-  if (isComplete.value) return;
-  const next = [...typed.value, letter];
+  if (isComplete.value || (placesFixedCharacters.value && isFixedCharacter(letter))) return;
+  const next = appendCharacter(typed.value, letter, expected.value, placesFixedCharacters.value);
   if (!showVerify.value && letter !== expected.value[typed.value.length]) {
-    emitAnswer(false, next);
+    emitAnswer(false, [...typed.value, letter]);
     return;
   }
   typed.value = next;
@@ -64,7 +80,7 @@ function pressLetter(letter: string): void {
 }
 
 function erase(): void {
-  typed.value = typed.value.slice(0, -1);
+  typed.value = eraseCharacter(typed.value, placesFixedCharacters.value);
   showTryAgain.value = false;
 }
 
@@ -76,19 +92,30 @@ function verify(): void {
 
 function handleKey(event: KeyboardEvent): void {
   if (event.key === "Enter") {
+    event.preventDefault();
     if (showVerify.value) verify();
     return;
   }
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   const key = event.key.toLowerCase();
+  if (key === SPACE_CHARACTER) event.preventDefault();
   if (key === "backspace") erase();
   else if (KEYBOARD_LETTERS.includes(key)) pressLetter(key);
 }
 
+/** A focused button would otherwise be clicked when the space key is released. */
+function preventSpaceClick(event: KeyboardEvent): void {
+  if (event.key === SPACE_CHARACTER) event.preventDefault();
+}
+
 watch(() => props.exercise, resetState, { immediate: true });
-onMounted(() => window.addEventListener("keydown", handleKey));
+onMounted(() => {
+  window.addEventListener("keydown", handleKey);
+  window.addEventListener("keyup", preventSpaceClick);
+});
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", handleKey);
+  window.removeEventListener("keyup", preventSpaceClick);
   stopReadingAloud();
 });
 </script>
@@ -103,24 +130,17 @@ onBeforeUnmount(() => {
     <p v-if="!hasVoice" id="mini-dictee-no-voice" class="text-medium-emphasis dictee-no-voice">{{ readText("miniDictee.noVoice") }}</p>
     <div id="mini-dictee-answer" class="dictee-answer" role="group" :aria-label="readText('miniDictee.answerLabel')">
       <div
-        v-for="(_, position) in expected"
+        v-for="(character, position) in expected"
         :id="`mini-dictee-slot-${position}`"
         :key="position"
         class="dictee-slot"
-        :class="{ 'dictee-slot-filled': typed[position] !== undefined }"
-        :aria-label="typed[position] === undefined ? readText('miniDictee.slotLabel') : readText('miniDictee.slotFilledLabel', { letter: typed[position] })"
+        :class="{ 'dictee-slot-filled': typed[position] !== undefined, 'dictee-slot-fixed': isFixedCharacter(character) }"
+        :aria-label="slotLabel(position)"
       >
-        {{ typed[position] ?? "" }}
+        {{ typed[position] === SPACE_CHARACTER ? "" : typed[position] ?? "" }}
       </div>
     </div>
-    <div id="mini-dictee-keyboard" class="dictee-keyboard" role="group" :aria-label="readText('miniDictee.keyboardLabel')">
-      <div v-for="(row, rowIndex) in KEYBOARD_ROWS" :key="rowIndex" class="dictee-row">
-        <button v-for="letter in row" :id="`mini-dictee-key-${letter}`" :key="letter" type="button" class="dictee-key" :aria-label="readText('miniDictee.keyLabel', { letter })" @click="pressLetter(letter)">{{ letter }}</button>
-        <button v-if="rowIndex === KEYBOARD_ROWS.length - 1" id="mini-dictee-erase" type="button" class="dictee-key dictee-erase" :disabled="typed.length === 0" :aria-label="readText('miniDictee.erase')" @click="erase">
-          <v-icon icon="mdi-backspace-outline" />
-        </button>
-      </div>
-    </div>
+    <DictationKeyboard :has-automatic-fixed-characters="placesFixedCharacters" :can-erase="typed.length > 0" @press="pressLetter" @erase="erase" />
     <p id="mini-dictee-feedback" class="dictee-feedback text-primary">{{ showTryAgain ? readText("feedback.tryAgain") : "" }}</p>
     <v-btn v-if="showVerify" id="mini-dictee-verify" color="primary" size="x-large" rounded="xl" :disabled="!isComplete" @click="verify">
       {{ readText(verifyTextKey) }}
@@ -137,19 +157,12 @@ onBeforeUnmount(() => {
 .dictee-answer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 24px; border-radius: 32px; background: rgba(var(--v-theme-mots), 0.08); }
 .dictee-slot { display: flex; align-items: center; justify-content: center; min-width: 88px; min-height: 120px; font-size: 3.5rem; font-weight: 900; border-radius: 24px; border: 4px dashed rgb(var(--v-theme-primary)); background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-ink)); }
 .dictee-slot-filled { border-style: solid; }
-.dictee-keyboard { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-.dictee-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.dictee-key { min-width: 80px; min-height: 80px; font-size: 2.25rem; font-weight: 900; border-radius: 24px; cursor: pointer; touch-action: manipulation; user-select: none; background: rgba(var(--v-theme-mots), 0.15); color: rgb(var(--v-theme-ink)); border: 4px solid rgba(var(--v-theme-mots), 0.3); transition: transform 0.15s; }
-.dictee-key:active { transform: scale(0.94); }
-.dictee-key:disabled { opacity: 0.5; cursor: default; }
-.dictee-erase { background: rgba(var(--v-theme-error), 0.15); border-color: rgba(var(--v-theme-error), 0.3); }
+.dictee-slot-fixed { min-width: 44px; }
 .dictee-feedback { min-height: 2rem; font-size: 1.5rem; font-weight: 800; }
 @media (max-width: 600px) {
   .dictee-question { font-size: 1.5rem; }
   .dictee-answer { gap: 6px; padding: 12px; }
   .dictee-slot { min-width: 40px; min-height: 64px; font-size: 2rem; border-radius: 14px; }
-  .dictee-row { gap: 6px; }
-  .dictee-key { min-width: 44px; min-height: 56px; padding: 0; font-size: 1.5rem; border-radius: 14px; }
+  .dictee-slot-fixed { min-width: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .dictee-key { transition: none; } .dictee-key:active { transform: none; } }
 </style>

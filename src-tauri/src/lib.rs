@@ -14,6 +14,7 @@ mod stats;
 mod storage;
 mod students;
 mod updater;
+mod word_lists;
 
 pub use state::AppState;
 
@@ -55,6 +56,12 @@ pub fn run() {
             students::create_student::create_student,
             students::update_student::update_student,
             students::delete_student::delete_student,
+            word_lists::list_word_lists::list_word_lists,
+            word_lists::create_word_list::create_word_list,
+            word_lists::rename_word_list::rename_word_list,
+            word_lists::save_word_list_words::save_word_list_words,
+            word_lists::delete_word_list::delete_word_list,
+            word_lists::set_primary_word_list::set_primary_word_list,
             updater::check_update::check_for_update,
             updater::download_update::download_update,
             updater::cancel_update_download::cancel_update_download,
@@ -84,6 +91,23 @@ pub fn run() {
             commands::generated::jeu::jeu_create,
             commands::generated::jeu::jeu_update,
             commands::generated::jeu::jeu_delete,
+            commands::generated::liste_dictee::liste_dictee_get,
+            commands::generated::liste_dictee::liste_dictee_list,
+            commands::generated::liste_dictee::liste_dictee_get_dto,
+            commands::generated::liste_dictee::liste_dictee_list_dtos,
+            commands::generated::liste_dictee::liste_dictee_search,
+            commands::generated::liste_dictee::liste_dictee_create,
+            commands::generated::liste_dictee::liste_dictee_update,
+            commands::generated::liste_dictee::liste_dictee_delete,
+            commands::generated::liste_dictee::liste_dictee_get_by_annee_etude_and_nom,
+            commands::generated::mot_dictee::mot_dictee_get,
+            commands::generated::mot_dictee::mot_dictee_list,
+            commands::generated::mot_dictee::mot_dictee_get_dto,
+            commands::generated::mot_dictee::mot_dictee_list_dtos,
+            commands::generated::mot_dictee::mot_dictee_search,
+            commands::generated::mot_dictee::mot_dictee_create,
+            commands::generated::mot_dictee::mot_dictee_update,
+            commands::generated::mot_dictee::mot_dictee_delete,
             commands::generated::parametre::parametre_get,
             commands::generated::parametre::parametre_list,
             commands::generated::parametre::parametre_get_dto,

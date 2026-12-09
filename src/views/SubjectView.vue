@@ -4,6 +4,8 @@ import { useRouter } from "vue-router";
 import GameCard from "../components/GameCard.vue";
 import SubjectHeader from "../components/SubjectHeader.vue";
 import { isSubjectCode, readGameDescription, readSubjectText, readText } from "../helpers/readText";
+import { useDictationListsStore } from "../stores/dictationListsStore";
+import { useStudentStore } from "../stores/studentStore";
 import { useMistakesGameStore } from "../stores/mistakesGameStore";
 import { useSubjectGamesStore } from "../stores/subjectGamesStore";
 
@@ -11,6 +13,23 @@ const props = defineProps<{ subject: string }>();
 const router = useRouter();
 const store = useSubjectGamesStore();
 const mistakesStore = useMistakesGameStore();
+const listsStore = useDictationListsStore();
+const studentStore = useStudentStore();
+const WEEKLY_DICTATION_CODE = "mots.dictee_semaine";
+const studyYear = computed(() => studentStore.activeStudent?.annee_etude ?? null);
+const needsPrimaryList = computed(
+  () => props.subject === "mots" && listsStore.loadedYear === studyYear.value && !listsStore.lists.some((list) => list.isPrimary),
+);
+function isLockedGame(code: string): boolean {
+  return code === WEEKLY_DICTATION_CODE && needsPrimaryList.value;
+}
+function openGame(game: { id: string; termine: boolean }): void {
+  if (game.termine || isLockedGame(game.id)) return;
+  router.push({ name: "game", params: { code: game.id } });
+}
+watch([() => props.subject, studyYear], ([subject, year]) => {
+  if (subject === "mots" && year !== null) listsStore.load(year);
+}, { immediate: true });
 const hasFailedExercises = computed(() => (mistakesStore.failedCountBySubject[props.subject] ?? 0) > 0);
 const games = computed(() =>
   (store.subjectGames?.games ?? []).map((game) => ({
@@ -61,9 +80,14 @@ const title = computed(() => (isSubjectCode(props.subject) ? readSubjectText(pro
               :finished="item.game.termine"
               :color="subject"
               :replay-busy="store.isReplaying"
-              @click="item.game.termine ? undefined : router.push({ name: 'game', params: { code: item.game.id } })"
+              @click="openGame(item.game)"
               @replay="replayGame(item.game.id)"
-            />
+            >
+              <template v-if="isLockedGame(item.game.id)" #notice>
+                <p class="no-primary-notice">{{ readText("dictationLists.noPrimaryNotice") }}</p>
+                <v-btn id="subject-open-settings" color="primary" rounded="pill" size="large" class="mb-4" @click.stop="router.push({ name: 'settings' })">{{ readText("dictationLists.noPrimaryButton") }}</v-btn>
+              </template>
+            </GameCard>
           </v-col>
         </v-row>
         <div v-if="mistakesStore.failedCountError === null" id="subject-mistakes" class="mt-8 text-center">
@@ -89,4 +113,5 @@ const title = computed(() => (isSubjectCode(props.subject) ? readSubjectText(pro
 <style scoped>
 .subject-label { font-weight: 800; letter-spacing: 0.1em; color: rgb(var(--v-theme-ink-soft)); }
 .subject-title { font-family: "Fredoka Variable", sans-serif; font-size: var(--font-size-subject-title); color: rgb(var(--v-theme-primary)); margin-bottom: 24px; }
+.no-primary-notice { color: rgb(var(--v-theme-ink)); margin-bottom: 12px; }
 </style>

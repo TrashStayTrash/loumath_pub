@@ -24,10 +24,11 @@ import { motsSyllabesGame } from "./mots-syllabes/syllabesGameDefinition";
 import { anglaisMemoireGame } from "./anglais-memoire-mot-image/anglaisMemoireGameDefinition";
 import { motsUnOuUneGame } from "./mots-un-ou-une/unOuUneGameDefinition";
 import { motsMiniDicteeGame } from "./mots-mini-dictee/miniDicteeGameDefinition";
+import { motsDicteeSemaineGame } from "./mots-dictee-semaine/dicteeSemaineGameDefinition";
 import { motsPhraseMelangeeGame } from "./mots-phrase-melangee/phraseGameDefinition";
 import { imagesEtMotsGame } from "./anglais-images-et-mots/imagesEtMotsGameDefinition";
 
-const GAMES: GameDefinition[] = [imagesEtMotsGame, anglaisMemoireGame,motsMiniDicteeGame, motsPhraseMelangeeGame, lettresAvantApresGame,lettresLettreManquanteGame, lettresSonMystereGame, motsOrdreAlphabetiqueGame, motsLettresManquantesGame, motsSyllabesGame, motsUnOuUneGame, compareGame, compterGame, ordreGame, plusPetitGrandGame, avantApresGame, pairImpairGame, dizainesUnitesGame, droiteNumeriqueGame, suitesGame, monnaieGame, heureGame, memoireGame, additionsGame, soustractionsGame, problemesAdditionGame, problemesSoustractionGame];
+const GAMES: GameDefinition[] = [imagesEtMotsGame, anglaisMemoireGame,motsMiniDicteeGame, motsDicteeSemaineGame, motsPhraseMelangeeGame, lettresAvantApresGame,lettresLettreManquanteGame, lettresSonMystereGame, motsOrdreAlphabetiqueGame, motsLettresManquantesGame, motsSyllabesGame, motsUnOuUneGame, compareGame, compterGame, ordreGame, plusPetitGrandGame, avantApresGame, pairImpairGame, dizainesUnitesGame, droiteNumeriqueGame, suitesGame, monnaieGame, heureGame, memoireGame, additionsGame, soustractionsGame, problemesAdditionGame, problemesSoustractionGame];
 
 /** The game for a jeu.code, or null when it is not built yet. */
 export function findGame(gameCode: string): GameDefinition | null {

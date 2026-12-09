@@ -6,7 +6,7 @@ use super::ensure::{self, TableDef};
 use crate::error::AppError;
 
 /// Every generated table: the modules rights apply to.
-pub const TABLES: &[&str] = &["couronne", "enfant", "jeu", "parametre", "progression", "reponse"];
+pub const TABLES: &[&str] = &["couronne", "enfant", "jeu", "liste_dictee", "mot_dictee", "parametre", "progression", "reponse"];
 
 /// Creates the missing tables, adds the missing columns and indexes. Called after every unlock.
 pub fn apply_all(conn: &mut Connection) -> Result<(), AppError> {
@@ -16,6 +16,8 @@ pub fn apply_all(conn: &mut Connection) -> Result<(), AppError> {
             TableDef { name: super::couronne::TABLE, create: super::couronne::CREATE_TABLE, indexes: super::couronne::INDEXES },
             TableDef { name: super::enfant::TABLE, create: super::enfant::CREATE_TABLE, indexes: super::enfant::INDEXES },
             TableDef { name: super::jeu::TABLE, create: super::jeu::CREATE_TABLE, indexes: super::jeu::INDEXES },
+            TableDef { name: super::liste_dictee::TABLE, create: super::liste_dictee::CREATE_TABLE, indexes: super::liste_dictee::INDEXES },
+            TableDef { name: super::mot_dictee::TABLE, create: super::mot_dictee::CREATE_TABLE, indexes: super::mot_dictee::INDEXES },
             TableDef { name: super::parametre::TABLE, create: super::parametre::CREATE_TABLE, indexes: super::parametre::INDEXES },
             TableDef { name: super::progression::TABLE, create: super::progression::CREATE_TABLE, indexes: super::progression::INDEXES },
             TableDef { name: super::reponse::TABLE, create: super::reponse::CREATE_TABLE, indexes: super::reponse::INDEXES },

@@ -7,6 +7,7 @@ import {
   listenExerciseTimerTick,
   startExerciseTimer,
 } from "../api/exerciseTimer";
+import { describeError } from "../helpers/describeError";
 
 /** Mirrors the backend timer of the current exercise. Only stores what the backend sends, runs no clock. */
 export const useExerciseTimerStore = defineStore("exerciseTimer", () => {
@@ -76,5 +77,19 @@ export const useExerciseTimerStore = defineStore("exerciseTimer", () => {
     await cancel();
   }
 
-  return { limitSeconds, elapsedSeconds, remainingSeconds, isRunning, begin, cancel, stop };
+  /** Runs a timer action; a failure is reported once through onError with the message text, never thrown. */
+  async function guard(action: () => Promise<void>, onError: (message: string) => void): Promise<void> {
+    try {
+      await action();
+    } catch (error) {
+      onError(describeError(error));
+    }
+  }
+
+  const startGuarded = (studentId: number, gameCode: string, handleExpired: () => void, onError: (message: string) => void) =>
+    guard(() => begin(studentId, gameCode, handleExpired), onError);
+  const cancelGuarded = (onError: (message: string) => void) => guard(cancel, onError);
+  const leave = (onError: (message: string) => void) => guard(stop, onError);
+
+  return { limitSeconds, elapsedSeconds, remainingSeconds, isRunning, startGuarded, cancelGuarded, leave };
 });

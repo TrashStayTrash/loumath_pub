@@ -1,6 +1,6 @@
 use serde::Deserialize;
 
-use crate::settings::student_settings_dto::HelpSettingsDto;
+use crate::settings::student_settings_dto::{HelpSettingsDto, SoundSettingsDto};
 
 /// Enabled flag of one game, as sent by the settings screen.
 #[derive(Debug, Deserialize)]
@@ -21,6 +21,7 @@ pub struct SaveStudentSettingsDto {
     pub words_per_level: Vec<i64>,
     pub games: Vec<GameChoiceDto>,
     pub help: HelpSettingsDto,
+    pub sound: SoundSettingsDto,
     pub english_themes: Vec<String>,
     pub word_list_years: Vec<i64>,
 }

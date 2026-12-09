@@ -1,0 +1,1 @@
+{"status":"done","outputs":[{"path":"src/games/nombres-compare/compareExerciseGenerator.ts","layer":"ui","note":"drawPair uses context.effectiveLevel (N and dots come from the shared helper)"}],"removed":[],"checks":[{"command":"npm run build","status":"passed","note":"built"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

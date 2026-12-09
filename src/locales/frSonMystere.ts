@@ -1,0 +1,16 @@
+export const frSonMystere = {
+  "sonMystere.questionSound": "Quel son entends-tu dans la case ?",
+  "sonMystere.questionSpelling": "Comment s’écrit le son de la case ?",
+  "sonMystere.listen": "Écouter le mot",
+  "sonMystere.noVoice": "Pas de voix française sur cet appareil : lis bien le mot et trouve le son.",
+  "sonMystere.wordLabel": "Le mot avec une case à remplir",
+  "sonMystere.choicesLabel": "Les choix",
+  "sonMystere.choiceSoundLabel": "Son {choice}",
+  "sonMystere.choiceSpellingLabel": "Écriture {choice}",
+  "sonMystere.choiceSelectedLabel": "{choice}, choisi. Touche la case pour le poser.",
+  "sonMystere.slotLabel": "Case à remplir",
+  "sonMystere.slotFilledLabel": "Case, contient {choice}. Touche pour reprendre.",
+  "sonMystere.explanationSound": "Dans le mot {word}, on entend le son {sound}.",
+  "sonMystere.explanationSpelling": "Dans le mot {word}, le son s’écrit {spelling}.",
+  "sonMystere.mistakeSpelling": "Le mot {word} s’écrit avec {right}, pas avec {given}.",
+} as const;

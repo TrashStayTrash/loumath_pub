@@ -1,58 +1,56 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { finishGameSeries, recordExercise, startGameSeries } from "../api/gameSeries";
+import { allowsRetry, type AnswerOutcome } from "../helpers/answerOutcome";
 import { correctionModeForLevel } from "../helpers/correctionModeByLevel";
+import { computeCrownDifficulty } from "../helpers/crownDifficulty";
 import { describeError } from "../helpers/describeError";
 import { buildExerciseDots } from "../helpers/exerciseDots";
 import { buildExerciseRecord } from "../helpers/exerciseRecordPayload";
-import { isSameAsPrevious, serializeStatement } from "../helpers/exerciseRepeatRule";
-import type { CorrectionMode, GameAnswerEvent, GameDefinition, GameLevel, GeneratedExercise } from "../types/game";
+import { loadWordSettings, type WordSettings } from "../helpers/loadWordSettings";
+import { mistakeTip } from "../helpers/mistakeTip";
+import type { GameAnswerEvent, GameDefinition, GameLevel } from "../types/game";
 import type { GameBilanRow } from "../types/gameBilan";
 import type { FinishedGameSeries, StartedGameSeries } from "../types/gameSeries";
+import { useExerciseDrawStore } from "./exerciseDrawStore";
 import { useExerciseTimerStore } from "./exerciseTimerStore";
+import { useFailureReactionStore } from "./failureReactionStore";
 import { useStudentStore } from "./studentStore";
 
 export const EXERCISES_PER_SERIES = 10;
-const MAX_DRAW_ATTEMPTS = 20;
-const CORRECTION_MODES_WITH_RETRY: CorrectionMode[] = ["each_gesture", "at_choice"];
-
-/** retry: wrong gesture, keep trying. right and final_wrong: exercise recorded, call goToNextExercise. */
-export type AnswerOutcome = "right" | "retry" | "final_wrong";
 
 export const useGameEngineStore = defineStore("gameEngine", () => {
   const studentStore = useStudentStore();
   const timerStore = useExerciseTimerStore();
+  const drawStore = useExerciseDrawStore();
+  const failureStore = useFailureReactionStore();
   const series = ref<StartedGameSeries | null>(null);
-  const currentExercise = ref<GeneratedExercise | null>(null);
   const bilanRows = ref<GameBilanRow[]>([]);
   const finishedSeries = ref<FinishedGameSeries | null>(null);
+  const wordSettings = ref<WordSettings>({ wordListYears: [], wordsPerLevel: [] });
   const isLoading = ref(false);
   const errorMessage = ref<string | null>(null);
-  const firstWrongAnswer = ref<string | null>(null);
 
   let game: GameDefinition | null = null;
   let gameCode = "";
-  let previousSerializedStatement: string | null = null;
-  let exerciseStartedAt = 0;
-
+  const currentExercise = computed(() => drawStore.currentExercise);
   const level = computed(() => (series.value?.niveau ?? 1) as GameLevel);
   const exerciseNumber = computed(() => Math.min(bilanRows.value.length + 1, EXERCISES_PER_SERIES));
   const successCount = computed(() => bilanRows.value.filter((row) => row.succeeded).length);
   const correctionMode = computed(() => correctionModeForLevel(level.value, game?.supportedCorrectionModes ?? []));
   const exerciseDots = computed(() => buildExerciseDots(bilanRows.value, EXERCISES_PER_SERIES, finishedSeries.value !== null));
 
-  function drawExercise(): void {
+  const difficulty = computed(() => {
     const started = series.value;
-    if (game === null || started === null) return;
-    const context = { level: level.value, numberValue: started.number_limit, aids: started.help };
-    let exercise = game.generateExercise(context);
-    for (let attempt = 1; attempt < MAX_DRAW_ATTEMPTS && isSameAsPrevious(exercise.statement, previousSerializedStatement); attempt++) {
-      exercise = game.generateExercise(context);
-    }
-    previousSerializedStatement = serializeStatement(exercise.statement);
-    currentExercise.value = exercise;
-    firstWrongAnswer.value = null;
-    exerciseStartedAt = Date.now();
+    if (started === null) return null;
+    return computeCrownDifficulty(level.value, started.crown_count, started.number_levels, started.help);
+  });
+
+  function drawExercise(): void {
+    const current = difficulty.value;
+    if (game === null || current === null) return;
+    failureStore.resetExercise();
+    drawStore.draw(game, { level: level.value, ...wordSettings.value, ...current });
     startTimer();
   }
 
@@ -71,7 +69,6 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
   }
 
   const cancelTimer = () => guardTimer(timerStore.cancel);
-
   /** Leaving the game page: stops the backend timer and the event listeners. */
   const leave = () => guardTimer(timerStore.stop);
 
@@ -81,7 +78,8 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     game = selectedGame;
     gameCode = selectedGame.code;
     series.value = null;
-    currentExercise.value = null;
+    failureStore.resetSeries();
+    drawStore.reset(null);
     bilanRows.value = [];
     finishedSeries.value = null;
     errorMessage.value = null;
@@ -89,7 +87,8 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     isLoading.value = true;
     try {
       series.value = await startGameSeries(studentId, gameCode);
-      previousSerializedStatement = series.value.last_enonce;
+      wordSettings.value = await loadWordSettings(studentId);
+      drawStore.reset(series.value.last_enonce);
       drawExercise();
     } catch (error) {
       errorMessage.value = describeError(error);
@@ -101,7 +100,7 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
   async function finishSeries(studentId: number, started: StartedGameSeries): Promise<void> {
     const { partie_no: partieNo, niveau, serie_no: serieNo } = started;
     finishedSeries.value = await finishGameSeries({ studentId, gameCode, partieNo, niveau, serieNo });
-    currentExercise.value = null;
+    drawStore.clearExercise();
   }
 
   async function recordCurrent(succeeded: boolean, givenAnswer: string | null): Promise<void> {
@@ -112,7 +111,7 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     try {
       await recordExercise(studentId, buildExerciseRecord(
         gameCode, started, exercise, bilanRows.value.length + 1, succeeded,
-        firstWrongAnswer.value ?? givenAnswer, Date.now() - exerciseStartedAt,
+        drawStore.firstWrongAnswer ?? givenAnswer, Date.now() - drawStore.exerciseStartedAt,
       ));
       bilanRows.value.push({
         exerciseNumber: bilanRows.value.length + 1, succeeded, rightAnswer: exercise.rightAnswer, explanation: exercise.explanation,
@@ -122,18 +121,17 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
     }
   }
 
-  /**
-   * Handles a game answer. Succeeded only without any earlier error.
-   * Extension point for C9 (failure reward): react here when outcome is "retry" or "final_wrong".
-   */
+  /** Handles a game answer. Succeeded only without any earlier error. A mistake with retry triggers the gentle reaction. */
   async function submitAnswer(event: GameAnswerEvent): Promise<AnswerOutcome> {
+    failureStore.rewardRetryIfPending();
     if (event.isRight) {
       await cancelTimer();
-      await recordCurrent(firstWrongAnswer.value === null, null);
+      await recordCurrent(drawStore.firstWrongAnswer === null, null);
       return "right";
     }
-    if (CORRECTION_MODES_WITH_RETRY.includes(correctionMode.value)) {
-      firstWrongAnswer.value ??= event.givenAnswer;
+    if (allowsRetry(correctionMode.value)) {
+      drawStore.firstWrongAnswer ??= event.givenAnswer;
+      failureStore.reactToMistake(mistakeTip(game, currentExercise.value, event.givenAnswer));
       return "retry";
     }
     await cancelTimer();
@@ -166,8 +164,8 @@ export const useGameEngineStore = defineStore("gameEngine", () => {
   }
 
   return {
-    series, currentExercise, bilanRows, finishedSeries, isLoading, errorMessage, firstWrongAnswer,
-    level, exerciseNumber, successCount, correctionMode, exerciseDots,
+    series, currentExercise, bilanRows, finishedSeries, isLoading, errorMessage,
+    level, difficulty, exerciseNumber, successCount, correctionMode, exerciseDots,
     start, submitAnswer, goToNextExercise, leave,
   };
 });

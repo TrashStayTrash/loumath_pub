@@ -1,0 +1,15 @@
+export const frCredits = {
+  "credits.back": "Retour aux jeux",
+  "credits.settings": "Paramètres",
+  "credits.title": "Crédits et licences",
+  "credits.intro": "LouMath utilise des ressources libres. Merci à leurs auteurs ! Les ressources « à autoriser » sont utilisées avec une permission encore à obtenir.",
+  "credits.section.font": "Polices",
+  "credits.section.sound": "Voix et sons",
+  "credits.section.image": "Images",
+  "credits.section.data": "Mots et données",
+  "credits.section.library": "Bibliothèques",
+  "credits.status.open": "Utilisé",
+  "credits.status.exception": "À autoriser",
+  "credits.empty": "Aucune ressource à afficher pour le moment.",
+  "credits.openSource": "Ouvrir la source de {name}",
+} as const;

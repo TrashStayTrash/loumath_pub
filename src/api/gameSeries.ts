@@ -11,6 +11,11 @@ export function startGameSeries(studentId: number, gameCode: string): Promise<St
   return invoke("start_game_series", { studentId, gameCode });
 }
 
+/** Only for a finished game: partie_no + 1, level 1, crowns kept. Rejects with the French message of the backend. */
+export function restartGameSeries(studentId: number, gameCode: string): Promise<void> {
+  return invoke("restart_game_series", { studentId, gameCode });
+}
+
 /** Rejects with the French message of the backend. */
 export function recordExercise(studentId: number, exercise: RecordedExercise): Promise<void> {
   return invoke("record_exercise", { studentId, exercise });

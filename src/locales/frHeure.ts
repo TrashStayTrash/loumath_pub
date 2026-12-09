@@ -1,0 +1,16 @@
+export const frHeure = {
+  "heure.setQuestion": "Place les aiguilles à {time}",
+  "heure.laterQuestion": "Il est {start}. Quelle heure sera-t-il dans {delay} minutes ?",
+  "heure.clockLabel": "Horloge à aiguilles",
+  "heure.hourHand": "Petite aiguille",
+  "heure.minuteHand": "Grande aiguille",
+  "heure.less": "Reculer",
+  "heure.more": "Avancer",
+  "heure.hourHandLabel": "Petite aiguille, les heures",
+  "heure.minuteHandLabel": "Grande aiguille, les minutes",
+  "heure.explainOnTheHour": "À {time}, la petite aiguille est sur le {hour} et la grande aiguille est sur le 12.",
+  "heure.explainMinutes": "À {time}, la petite aiguille est tout près du {hour} et la grande aiguille est sur le {mark}, ce qui fait {minutes} minutes.",
+  "heure.explainLater": "{start} plus {delay} minutes, cela fait {time}.",
+  "heure.wrongMinuteHand": "L’heure est bonne, mais la grande aiguille doit être sur le {mark}.",
+  "heure.wrongHourHand": "La grande aiguille est bonne, mais la petite aiguille doit être sur le {hour}.",
+} as const;

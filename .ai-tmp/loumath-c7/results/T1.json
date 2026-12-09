@@ -1,0 +1,11 @@
+{"status":"done","outputs":[
+{"path":"src/games/mots-ordre-alphabetique/mots1.ts","layer":"data","note":"year 1 words (208), header with source and copyright status"},
+{"path":"src/games/mots-ordre-alphabetique/mots2.ts","layer":"data","note":"year 2 words (196)"},
+{"path":"src/games/mots-ordre-alphabetique/mots3.ts","layer":"data","note":"year 3 words (409)"},
+{"path":"src/games/mots-ordre-alphabetique/mots4.ts","layer":"data","note":"year 4 words (407)"},
+{"path":"src/games/mots-ordre-alphabetique/mots5.ts","layer":"data","note":"year 5 words (737)"},
+{"path":"src/games/mots-ordre-alphabetique/mots6.ts","layer":"data","note":"year 6 words (466)"},
+{"path":"src/games/mots-ordre-alphabetique/wordsByYear.ts","layer":"helper","note":"wordsUpToYear(year) and wordsForSelectedYears(word_list_years: highest chosen year, includes previous years)"}],
+"removed":[],
+"checks":[{"command":"npm run build","status":"passed","note":"built; only chunk-size warning"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"OK: every colour used is defined; no hex outside the theme file"}],
+"note":"Real list read: PDF downloaded by WebFetch and converted with pdftotext; words taken from sections 2.3.3 to 2.3.8 (words to work on per year). Extraction is automatic from a 2-column table: kept only single lowercase words of 3-9 letters, no duplicates across years; no definitions/examples. NOT verified by hand: no human review of the 2,400 words (possible stray non-word tokens or words with class/inflection variants like feminine forms); needs a quick read. Words of 10+ letters and with apostrophes/hyphens were dropped on purpose. Credits: project has only the route /credits and text app.credits (HomeView link); no credits page or CREDITS.md exists yet, so the Ministry record (title, publisher, link, 2026-12-08, droits reserves, permission to ask at droitdauteur@mcc.gouv.qc.ca, not open licence) is still to add in C14/C17 and must be in the asset registry as an explicit exception. Licence never claimed open. Setting: word_list_years (number[] 1-6, per student, checkboxes in SettingsWordListsDialog)."}

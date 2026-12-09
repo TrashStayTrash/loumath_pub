@@ -1,0 +1,18 @@
+export const frMotsOrdreAlphabetique = {
+  "motsOrdreAlphabetique.question": "Range les mots selon leur première lettre",
+  "motsOrdreAlphabetique.questionShared": "Range les mots dans l’ordre alphabétique",
+  "motsOrdreAlphabetique.direction.ascending": "De A à Z",
+  "motsOrdreAlphabetique.direction.descending": "De Z à A",
+  "motsOrdreAlphabetique.directionLabel": "Sens du rangement",
+  "motsOrdreAlphabetique.cardsLabel": "Les mots à ranger",
+  "motsOrdreAlphabetique.cardLabel": "Mot {word}",
+  "motsOrdreAlphabetique.cardSelectedLabel": "Mot {word}, choisi",
+  "motsOrdreAlphabetique.slotLabel": "Place {position}",
+  "motsOrdreAlphabetique.slotFilledLabel": "Place {position}, contient {word}. Touche pour reprendre le mot.",
+  "motsOrdreAlphabetique.explanation.ascending": "De A à Z, on regarde la première lettre : {letters}. Les mots viennent dans cet ordre : {words}.",
+  "motsOrdreAlphabetique.explanation.descending": "De Z à A, on regarde la première lettre : {letters}. Les mots viennent dans cet ordre : {words}.",
+  "motsOrdreAlphabetique.explanation.shared": "Les mots {first} et {second} commencent pareil : on regarde alors la deuxième lettre.",
+  "motsOrdreAlphabetique.errorNoList": "Aucune liste de mots n’est choisie. Un parent peut en choisir une dans les paramètres.",
+  "motsOrdreAlphabetique.errorTooFewWords": "Les listes de mots choisies ne contiennent pas assez de mots différents pour en ranger {count}. Un parent peut ajouter une année dans les paramètres.",
+  "motsOrdreAlphabetique.errorNoWordCount": "Le nombre de mots à ranger est manquant pour le niveau {level}.",
+} as const;

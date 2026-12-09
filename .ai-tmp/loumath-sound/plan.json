@@ -1,0 +1,30 @@
+{
+  "objective": "Per-student sound options (error sound, tip voice), skippable voice (Space key and 'Passer la voix' button), mistake-specific tip in Pair ou impair. No schema change: parametre is key/value, so no db task.",
+  "tasks": [
+    {
+      "id": "B1",
+      "owner": "bck-agent",
+      "goal": "Folder src-tauri/src/settings: add two boolean settings (error sound, tip voice), both on by default, as new parametre keys in setting_keys.rs, defaults from setting_defaults.rs (single source, returned by get_default_student_settings), read/write in the reader/writer, DTOs, and validation on save. Write the api shape in the result.",
+      "depends_on": []
+    },
+    {
+      "id": "U1",
+      "owner": "ui-agent",
+      "goal": "Settings screen (src/components, src/types/settings.ts, src/api, src/locales): add the two sound toggles to the types and a new 'Sons' card in the style of the existing Settings*Card.vue, with large toggles, French texts in a src/locales file, wired into SettingsForm and the save/defaults flow. Under 175 lines per file.",
+      "phase": "logic",
+      "depends_on": ["B1"]
+    },
+    {
+      "id": "U2",
+      "owner": "ui-agent",
+      "goal": "Game engine (src/games/gameRegistry.ts, src/types/game.ts, src/stores/gameEngineStore.ts, src/stores/mistakesGameStore.ts, src/games/nombres-pair-impair, src/locales/frPairImpair.ts): add optional GameDefinition hook explainMistake(statement, givenAnswer) decided in one place with fallback to explanation; make the Pair ou impair wrong answer carry card and basket; add texts '{number} est impair.' and '{number} est pair.' followed by the existing explanation; keep the bilan sensible.",
+      "depends_on": []
+    },
+    {
+      "id": "U3",
+      "owner": "ui-agent",
+      "goal": "Failure reaction (src/stores/failureReactionStore.ts, src/helpers, src/components/FailureTip.vue, game screen views): read the student sound settings at each mistake (sounds stay on when no active student) and skip playGentleOops / speakTip accordingly in games and the mistakes mini-game; add isSpeaking state (single source) and skipVoice that stops speech and cancels the pending timer; add a large 'Passer la voix' button next to the written tip, shown only while speaking or pending; Space key listener added/removed with the game screen, ignored when a text field, dialog or button has focus, with preventDefault; texts in src/locales.",
+      "depends_on": ["U1", "U2"]
+    }
+  ]
+}

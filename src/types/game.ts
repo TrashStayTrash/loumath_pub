@@ -17,10 +17,22 @@ export type SerializableStatement = Record<
 >;
 
 export interface GeneratorContext {
+  /** Real level shown to the student. */
   level: GameLevel;
-  /** N value of the level, given by the engine from the student settings. */
+  /** Crowns of this game for the student. */
+  crownCount: number;
+  /** min(5, level + crownCount): generators use it for traits. See helpers/crownDifficulty.ts. */
+  effectiveLevel: GameLevel;
+  /** max(0, level + crownCount - 5): steps past the hardest plan level, no cap. */
+  extraSteps: number;
+  /** N value: settings value of the effective level, times (1 + extraSteps) past level 5. */
   numberValue: number;
+  /** Aids after the crown rule (dots only at effective level 1). */
   aids: HelpSettings;
+  /** Study years chosen for the word lists (setting word_list_years). */
+  wordListYears: number[];
+  /** Words to sort at each level 1 to 5 (setting words_per_level, index 0 to 4). */
+  wordsPerLevel: number[];
 }
 
 /** What a game generator returns for one exercise. */
@@ -50,5 +62,7 @@ export interface GameDefinition {
   code: string;
   supportedCorrectionModes: CorrectionMode[];
   generateExercise: (context: GeneratorContext) => GeneratedExercise;
+  /** Optional tip that depends on the wrong answer. Returns null to fall back to exercise.explanation. */
+  explainMistake?: (exercise: GeneratedExercise, givenAnswer: string) => string | null;
   component: Component;
 }

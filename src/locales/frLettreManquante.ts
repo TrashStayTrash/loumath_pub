@@ -1,0 +1,15 @@
+export const frLettreManquante = {
+  "lettreManquante.question": "Quelle lettre manque dans la suite ?",
+  "lettreManquante.questionDouble": "Quelles lettres manquent dans la suite ?",
+  "lettreManquante.questionHeard": "Écoute la lettre qui manque et touche-la",
+  "lettreManquante.listen": "Écouter la lettre",
+  "lettreManquante.noVoice": "Pas de voix française sur cet appareil : regarde bien les lettres autour du trou.",
+  "lettreManquante.rowLabel": "La suite de lettres",
+  "lettreManquante.choicesLabel": "Les lettres à choisir",
+  "lettreManquante.choiceLabel": "Lettre {letter}",
+  "lettreManquante.letterLabel": "Lettre {letter}",
+  "lettreManquante.slotLabel": "Trou à remplir",
+  "lettreManquante.slotFilledLabel": "Trou, contient {letter}. Touche pour reprendre la lettre.",
+  "lettreManquante.explanation": "Dans l’alphabet, on dit {sequence}. La lettre qui manque est {missing}.",
+  "lettreManquante.explanationReversed": "À l’envers, on dit {sequence}. La lettre qui manque est {missing}.",
+} as const;

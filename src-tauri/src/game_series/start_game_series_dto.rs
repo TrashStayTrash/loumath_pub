@@ -10,7 +10,8 @@ pub struct StartGameSeriesDto {
     pub niveau: i64,
     pub partie_no: i64,
     pub serie_no: i64,
-    pub number_limit: i64,
+    pub crown_count: i64,
+    pub number_levels: Vec<i64>,
     pub last_enonce: Option<String>,
     pub help: HelpSettingsDto,
 }

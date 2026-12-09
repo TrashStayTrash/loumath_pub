@@ -1,0 +1,9 @@
+{"status":"done","outputs":[
+{"path":"src/data/words/nounsWithGender.ts","layer":"content data","note":"72 hand-written nouns with gender, to proofread"},
+{"path":"src/data/README.md","layer":"doc","note":"one line added"},
+{"path":"src/games/mots-un-ou-une/unOuUneGenerator.ts","layer":"game","note":"generator"},
+{"path":"src/games/mots-un-ou-une/MotsUnOuUneGame.vue","layer":"game","note":"drag and tap-then-tap"},
+{"path":"src/games/mots-un-ou-une/unOuUneGameDefinition.ts","layer":"game","note":"code mots.un_ou_une"},
+{"path":"src/locales/frUnOuUne.ts","layer":"texts","note":"registered in fr.ts"},
+{"path":"src/games/gameRegistry.ts","layer":"registry","note":"registered"}],
+"removed":[],"checks":[{"command":"npm run build","status":"passed","note":"built in 702ms"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"OK"}]}

@@ -22,6 +22,7 @@ const GAMES: &[(&str, &str, &str)] = &[
     ("nombres", "heure", "L’heure"),
     ("nombres", "memoire_calculs", "Mémoire des calculs"),
     ("lettres", "avant_et_apres", "Avant et après"),
+    ("lettres", "lettre_manquante", "Lettre manquante"),
     ("lettres", "son_mystere", "Le son mystère"),
     ("mots", "ordre_alphabetique", "Ordre alphabétique"),
     ("mots", "lettres_manquantes", "Lettres manquantes"),
@@ -33,7 +34,7 @@ const GAMES: &[(&str, &str, &str)] = &[
     ("anglais", "memoire_mot_image", "Mémoire mot-image"),
 ];
 
-/// Inserts the 26 games, keyed on `code`; safe to run at every startup.
+/// Inserts the 27 games, keyed on `code`; safe to run at every startup.
 pub fn seed(conn: &mut Connection) -> Result<(), AppError> {
     with_transaction(conn, |tx| {
         for (subject, key, name) in GAMES {

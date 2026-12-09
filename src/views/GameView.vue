@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import CourageStar from "../components/CourageStar.vue";
+import FailureTip from "../components/FailureTip.vue";
+import ShakeArea from "../components/ShakeArea.vue";
 import GameBilan from "../components/GameBilan.vue";
 import GameFrame from "../components/GameFrame.vue";
 import GameMessage from "../components/GameMessage.vue";
@@ -8,24 +11,29 @@ import GameStopwatch from "../components/GameStopwatch.vue";
 import { findGame } from "../games/gameRegistry";
 import { isSubjectCode, readText } from "../helpers/readText";
 import { useExerciseTimerStore } from "../stores/exerciseTimerStore";
+import { useFailureReactionStore } from "../stores/failureReactionStore";
 import { useGameEngineStore } from "../stores/gameEngineStore";
 import { useSubjectGamesStore } from "../stores/subjectGamesStore";
 import type { GameAnswerEvent } from "../types/game";
 
 const CODE_SEPARATOR = ".";
 const FALLBACK_SUBJECT = "nombres";
+const SHAKE_DURATION_MS = 500;
 
 const props = defineProps<{ code: string }>();
 const router = useRouter();
 const engine = useGameEngineStore();
 const subjectGamesStore = useSubjectGamesStore();
 const timerStore = useExerciseTimerStore();
+const failureStore = useFailureReactionStore();
 const isBusy = ref(false);
+const isShaking = ref(false);
 
 const game = computed(() => findGame(props.code));
 const subjectCode = computed(() => props.code.split(CODE_SEPARATOR)[0] ?? "");
 const subject = computed(() => (isSubjectCode(subjectCode.value) ? subjectCode.value : null));
 const gameName = computed(() => engine.series?.game_name ?? "");
+const gameCrowns = computed(() => engine.finishedSeries?.crown_count ?? engine.series?.crown_count ?? 0);
 const crownTotal = computed(() => subjectGamesStore.subjectGames?.crown_total ?? 0);
 
 function startSeries(): void {
@@ -34,6 +42,10 @@ function startSeries(): void {
 
 function backToSubject(): void {
   router.push({ name: "subject", params: { subject: subject.value ?? FALLBACK_SUBJECT } });
+}
+
+async function replayGame(): Promise<void> {
+  if (await subjectGamesStore.replay(props.code)) startSeries();
 }
 
 async function handleAnswer(event: GameAnswerEvent): Promise<void> {
@@ -46,7 +58,17 @@ async function handleAnswer(event: GameAnswerEvent): Promise<void> {
   }
 }
 
-onBeforeUnmount(engine.leave);
+function leaveGame(): void {
+  engine.leave();
+  failureStore.resetExercise();
+}
+
+watch(() => failureStore.shakeCount, () => {
+  isShaking.value = true;
+  window.setTimeout(() => { isShaking.value = false; }, SHAKE_DURATION_MS);
+});
+
+onBeforeUnmount(leaveGame);
 watch(() => props.code, startSeries, { immediate: true });
 watch(subject, (value) => { if (value !== null) subjectGamesStore.load(value); }, { immediate: true });
 </script>
@@ -62,9 +84,11 @@ watch(subject, (value) => { if (value !== null) subjectGamesStore.load(value); }
       :level="engine.level"
       :dot-states="engine.exerciseDots"
       :crown-total="crownTotal"
+      :game-crowns="gameCrowns"
       :current-exercise="engine.exerciseNumber"
       :success-count="engine.successCount"
     >
+      <v-alert v-if="subjectGamesStore.replayError !== null" id="game-replay-error" type="error" variant="tonal">{{ readText("subjectView.replayError") }} {{ subjectGamesStore.replayError }}</v-alert>
       <v-progress-circular v-if="engine.isLoading || engine.series === null" id="game-loading" indeterminate color="primary" size="64" />
       <GameBilan
         v-else-if="engine.finishedSeries !== null"
@@ -74,19 +98,27 @@ watch(subject, (value) => { if (value !== null) subjectGamesStore.load(value); }
         :next-level="engine.finishedSeries.niveau"
         :finished="engine.finishedSeries.termine"
         @next="startSeries"
+        :replay-busy="subjectGamesStore.isReplaying"
+        :star-count="failureStore.courageStarCount"
+        :crown-count="engine.finishedSeries.crown_count"
         @retry="startSeries"
+        @replay="replayGame"
         @back="backToSubject"
       />
       <template v-else-if="engine.currentExercise !== null">
         <GameStopwatch v-if="timerStore.isRunning" />
-        <component
-          :is="game.component"
-          :exercise="engine.currentExercise"
-          :level="engine.level"
-          :aids="engine.series.help"
-          :correction-mode="engine.correctionMode"
-          @answer="handleAnswer"
-        />
+        <ShakeArea :active="isShaking">
+          <component
+            :is="game.component"
+            :exercise="engine.currentExercise"
+            :level="engine.level"
+            :aids="engine.difficulty?.aids ?? engine.series.help"
+            :correction-mode="engine.correctionMode"
+            @answer="handleAnswer"
+          />
+        </ShakeArea>
+        <FailureTip :tip="failureStore.currentTip ?? ''" />
+        <CourageStar :visible="failureStore.isStarVisible" />
       </template>
     </GameFrame>
   </div>

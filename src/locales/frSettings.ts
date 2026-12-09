@@ -42,6 +42,12 @@ export const frSettings = {
   "settingsPage.comfort.timer.label": "Chronomètre aux niveaux 4 et 5",
   "settingsPage.comfort.timer.hint": "60 secondes par exercice. Un exercice pas terminé à temps compte comme raté.",
 
+  "settingsPage.sound.title": "Sons",
+  "settingsPage.sound.error.label": "Son d’erreur",
+  "settingsPage.sound.error.hint": "Le petit « ho-ho-hooo » rigolo quand l’enfant se trompe.",
+  "settingsPage.sound.voice.label": "Voix du conseil",
+  "settingsPage.sound.voice.hint": "Lit à voix haute le conseil écrit après une erreur. Le conseil reste écrit à l’écran.",
+
   "settingsPage.english.title": "Anglais : thèmes de vocabulaire",
   "settingsPage.english.help": "Les jeux d’anglais tirent leurs mots et leurs images dans les thèmes cochés.",
   "settingsPage.english.count": "{count} thème(s) choisi(s).",

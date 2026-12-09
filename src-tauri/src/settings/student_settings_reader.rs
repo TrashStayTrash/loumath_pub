@@ -7,7 +7,7 @@ use crate::error::AppError;
 use crate::settings::setting_defaults::*;
 use crate::settings::setting_keys::*;
 use crate::settings::setting_values::*;
-use crate::settings::student_settings_dto::{GameSettingDto, HelpSettingsDto, StudentSettingsDto};
+use crate::settings::student_settings_dto::{GameSettingDto, HelpSettingsDto, SoundSettingsDto, StudentSettingsDto};
 use crate::students::student_dto::StudentDto;
 
 type StoredValues = HashMap<String, String>;
@@ -91,6 +91,10 @@ fn build_settings(conn: &Connection, student: &StudentDto, stored: &StoredValues
             count_dots: read_flag(stored, HELP_COUNT_DOTS, DEFAULT_HELP_COUNT_DOTS)?,
             hint_after_errors: read_flag(stored, HELP_HINT, DEFAULT_HELP_HINT)?,
             stopwatch: read_flag(stored, HELP_STOPWATCH, DEFAULT_HELP_STOPWATCH)?,
+        },
+        sound: SoundSettingsDto {
+            error_sound: read_flag(stored, SOUND_ERROR, DEFAULT_SOUND_ERROR)?,
+            tip_voice: read_flag(stored, SOUND_TIP_VOICE, DEFAULT_SOUND_TIP_VOICE)?,
         },
         english_themes: match stored.get(ENGLISH_THEMES) {
             Some(text) => decode_text_list(text),

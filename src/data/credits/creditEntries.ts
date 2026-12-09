@@ -1,0 +1,93 @@
+import {
+  CREDIT_GENERATED_IN_CODE,
+  CREDIT_TO_VERIFY,
+  type CreditEntry,
+} from "./creditTypes";
+import { libraryCreditEntries } from "./libraryCreditEntries";
+
+const SIL_OFL = "SIL OFL 1.1";
+
+export const creditEntries: readonly CreditEntry[] = [
+  {
+    name: "Fredoka",
+    kind: "font",
+    sourceLink: "https://github.com/hafontia/Fredoka-One",
+    author: "The Fredoka Project Authors",
+    licence: SIL_OFL,
+    status: "open",
+    path: "src/assets/fonts/fredoka-latin-wght-normal.woff2",
+    note: "Licence copiée dans src/assets/fonts/OFL.txt.",
+  },
+  {
+    name: "Nunito",
+    kind: "font",
+    sourceLink: "https://github.com/googlefonts/nunito",
+    author: "The Nunito Project Authors (concepteur : Vernon Adams)",
+    licence: SIL_OFL,
+    status: "open",
+    path: "src/assets/fonts/nunito-latin-wght-normal.woff2",
+    note: "Lu le 2026-12-08 : le README du dépôt googlefonts/nunito indique « by Vernon Adams », licence « OFL-1.1 », et son OFL.txt commence par « Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito) ». Le OFL.txt du projet ne reprend que l'avis de Fredoka.",
+  },
+  {
+    name: "Voix de l'appareil",
+    kind: "sound",
+    sourceLink: "aucune",
+    author: "aucun (fournie par le système)",
+    licence: "Non applicable (aucun fichier distribué)",
+    status: "open",
+    path: "aucun fichier (voix de l'appareil)",
+    note: "Fournie par le système, aucun fichier dans l'application. Lecture à voix haute par la synthèse vocale de l'appareil.",
+  },
+  {
+    name: "Son d'erreur « hohooooo »",
+    kind: "sound",
+    sourceLink: "aucune",
+    author: "Équipe LouMath",
+    licence: "Créé pour le projet",
+    status: "open",
+    path: CREDIT_GENERATED_IN_CODE,
+    note: "Son produit par le code, sans fichier audio.",
+  },
+  {
+    name: "Formes dessinées (CSS et SVG)",
+    kind: "image",
+    sourceLink: "aucune",
+    author: "Équipe LouMath",
+    licence: "Créé pour le projet",
+    status: "open",
+    path: CREDIT_GENERATED_IN_CODE,
+    note: "Formes et illustrations dessinées dans le code des jeux.",
+  },
+  {
+    name: "Icônes de l'application",
+    kind: "image",
+    sourceLink: "https://github.com/tauri-apps/tauri/tree/dev/crates/tauri-cli/templates/app/src-tauri/icons",
+    author: CREDIT_TO_VERIFY,
+    licence: CREDIT_TO_VERIFY,
+    status: "open",
+    path: "src-tauri/icons/",
+    note: "Lu le 2026-12-08 : les 16 noms de fichiers sont ceux du modèle d'icônes Tauri et icon.ico est identique octet pour octet à celui du modèle (dépôt tauri-apps/tauri, licence Apache-2.0 selon GitHub). Les fichiers PNG diffèrent de la branche dev, donc l'origine de tout le jeu n'est pas prouvée.",
+  },
+  {
+    name: "Émojis affichés",
+    kind: "image",
+    sourceLink: "aucune",
+    author: "aucun (fournis par le système)",
+    licence: "Non applicable (aucun fichier distribué)",
+    status: "open",
+    path: CREDIT_GENERATED_IN_CODE,
+    note: "Fournis par le système, aucun fichier dans l'application. Aucun jeu d'émojis embarqué (OpenMoji n'est pas utilisé pour l'instant).",
+  },
+  {
+    name: "Liste orthographique du Ministère (mots de la 1re à la 6e année)",
+    kind: "data",
+    sourceLink:
+      "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/Liste-orthographique-document-reference.pdf",
+    author: "Ministère de l'Éducation du Québec",
+    licence: "Droits réservés du gouvernement du Québec",
+    status: "exception",
+    path: "src/games/mots-ordre-alphabetique/mots1.ts à mots6.ts",
+    note: "Utilisée par décision de l'équipe. Autorisation à demander (droitdauteur@mcc.gouv.qc.ca) avant toute diffusion.",
+  },
+  ...libraryCreditEntries,
+];

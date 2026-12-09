@@ -1,0 +1,11 @@
+{"status":"done","outputs":[
+{"path":"src/games/nombres-heure/HeureGame.vue","layer":"view","note":"steppers for hour and minute hands, Verifier button"},
+{"path":"src/games/nombres-heure/HeureClock.vue","layer":"component","note":"SVG clock, theme colours"},
+{"path":"src/games/nombres-heure/HeureHandStepper.vue","layer":"component","note":"minus/plus stepper"},
+{"path":"src/games/nombres-heure/heureTime.ts","layer":"helper","note":"Quebec time format, clock minutes"},
+{"path":"src/games/nombres-heure/heureExerciseGenerator.ts","layer":"logic","note":"levels 1-4 set the hands, level 5 plus delay (20 + 5 per extra step)"},
+{"path":"src/games/nombres-heure/heureGameDefinition.ts","layer":"logic","note":"nombres.heure, explainMistake for hour or minute hand"},
+{"path":"src/locales/frHeure.ts","layer":"texts","note":"registered in fr.ts"},
+{"path":"src/games/gameRegistry.ts","layer":"logic","note":"heureGame registered"}],
+"removed":[],
+"checks":[{"command":"npm run build","status":"passed","note":"built"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"OK: every colour used is defined; no hex outside the theme file."}]}

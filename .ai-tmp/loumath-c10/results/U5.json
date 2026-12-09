@@ -1,0 +1,7 @@
+{"status":"done","outputs":[
+{"path":"src/helpers/crownDifficulty.ts","layer":"helpers","note":"extraSteps = max(0, level+crownCount-5), numberValue = number_levels[4]*(1+extraSteps) past level 5, documented table updated"},
+{"path":"src/types/game.ts","layer":"types","note":"GeneratorContext.extraSteps added, numberValue doc updated"},
+{"path":"src/games/nombres-compter/compterExerciseGenerator.ts","layer":"games","note":"level 5 largest count = 60 + 20*extraSteps; levels 1-4 keep min(N, 10/20/20/20)"}],
+"removed":[{"path":"src/games/nombres-compter/compterExerciseGenerator.ts","what":"fifth entry (60) of MAXIMUM_COUNT_BY_LEVEL, replaced by LEVEL_5_MAXIMUM_COUNT + EXTRA_STEP_COUNT"}],
+"checks":[{"command":"npm run build","status":"passed","note":"built in 696ms, output seen (only chunk-size warning)"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}],
+"review":"Compare, Ordre, Plus petit ou plus grand read with large N: no code change needed (ranges/pools scale with N, card counts fixed, no unbounded loops, level never impossible). Compter large counts wrap in flex layout. Not run in browser."}

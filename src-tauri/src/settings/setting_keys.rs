@@ -13,6 +13,8 @@ pub const HELP_TAP_TO_PLACE: &str = "aide.toucher";
 pub const HELP_COUNT_DOTS: &str = "aide.points";
 pub const HELP_HINT: &str = "aide.indice";
 pub const HELP_STOPWATCH: &str = "aide.chrono";
+pub const SOUND_ERROR: &str = "son.erreur";
+pub const SOUND_TIP_VOICE: &str = "son.voix_conseil";
 pub const ENGLISH_THEMES: &str = "anglais.themes";
 pub const WORD_LISTS: &str = "mots.listes";
 

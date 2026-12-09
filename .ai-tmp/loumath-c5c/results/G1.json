@@ -1,0 +1,13 @@
+{"status":"done","outputs":[
+{"path":"src/games/nombres-droite-numerique/DroiteNumeriqueGame.vue","layer":"games","note":"game component, drag and drop + tap-then-tap, verify button for at_verify/at_next_question"},
+{"path":"src/games/nombres-droite-numerique/NumberLineTrack.vue","layer":"games","note":"line with snap slots, scrolls horizontally on narrow screens"},
+{"path":"src/games/nombres-droite-numerique/numberLinePlan.ts","layer":"games","note":"plan per effective level, scaled by extraSteps"},
+{"path":"src/games/nombres-droite-numerique/droiteNumeriqueExerciseGenerator.ts","layer":"games","note":"target never a written mark"},
+{"path":"src/games/nombres-droite-numerique/droiteNumeriqueMistake.ts","layer":"games","note":"explainMistake: too far left or right"},
+{"path":"src/games/nombres-droite-numerique/droiteNumeriqueGameDefinition.ts","layer":"games","note":"code nombres.droite_numerique"},
+{"path":"src/locales/frDroiteNumerique.ts","layer":"locales","note":"texts, registered in fr.ts"},
+{"path":"src/games/gameRegistry.ts","layer":"games","note":"registered"}],
+"removed":[],
+"checks":[{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"OK: every colour used is defined; no hex outside the theme file"},
+{"command":"npm run build","status":"passed","note":"built; only the chunk size warning"}],
+"notes":"Range comes from the plan by effective level times (1+extraSteps); numberValue not used because settings N is a different scale (plan fixes 0-100 at level 5). Snap count stays 11 to 21 so no cap needed; labels just grow. Not checked: playing, drag in browser, phone scroll, reduced motion, check-rules (script absent)."}

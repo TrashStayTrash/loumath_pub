@@ -1,0 +1,15 @@
+export const frMiniDictee = {
+  "miniDictee.question": "Écoute le mot et écris-le",
+  "miniDictee.listen": "Écouter le mot",
+  "miniDictee.noVoice": "Aucune voix française n’est disponible sur cet appareil. Demande à un adulte d’en installer une.",
+  "miniDictee.hint": "Indice : {count} lettres, commence par « {letter} »",
+  "miniDictee.answerLabel": "Le mot que tu écris",
+  "miniDictee.keyboardLabel": "Clavier de lettres",
+  "miniDictee.slotLabel": "Case vide",
+  "miniDictee.slotFilledLabel": "Contient {letter}",
+  "miniDictee.keyLabel": "Lettre {letter}",
+  "miniDictee.erase": "Effacer la dernière lettre",
+  "miniDictee.explanation": "Le mot s’écrit « {word} » : {letters}.",
+  "miniDictee.errorNoList": "Aucune liste de mots n’est choisie. Un parent peut en choisir une dans les paramètres.",
+  "miniDictee.errorTooFewWords": "Les listes de mots choisies n’ont pas de mot qui convient à ce niveau. Un parent peut ajouter une année dans les paramètres.",
+} as const;

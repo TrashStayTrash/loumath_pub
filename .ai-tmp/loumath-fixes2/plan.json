@@ -1,0 +1,5 @@
+{"objective":"Voice pause 200 ms, Dizaines et unites rises with crowns, one central colour theme","tasks":[
+{"id":"T1","owner":"ui-agent","goal":"src/stores: failureReactionStore.ts PAUSE_BEFORE_VOICE_MILLISECONDS 500 -> 200, nothing else","depends_on":[]},
+{"id":"T2","owner":"ui-agent","goal":"src/games/nombres-dizaines-unites: generator uses effectiveLevel traits plus numberValue and extraSteps for number size (via crownDifficulty context, no recomputation); level 1 with 0 crowns keeps 11-20; check DizainesUnitesPieces large numbers","depends_on":["T1"]},
+{"id":"T3","owner":"ui-agent","goal":"central colour theme file, check script. BLOCKED: no scripts/ folder and no fitting src folder, needs user decision","depends_on":["T2"]}
+]}

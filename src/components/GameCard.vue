@@ -10,7 +10,10 @@ defineProps<{
   crowns: number;
   finished: boolean;
   color: string;
+  replayBusy: boolean;
 }>();
+
+const emit = defineEmits<{ replay: [] }>();
 </script>
 
 <template>
@@ -23,6 +26,7 @@ defineProps<{
     <div v-if="finished" class="finished-label">
       <v-icon icon="mdi-crown" color="crown" />
       <strong>{{ readText("game.finished") }}</strong>
+      <v-btn class="replay-button" color="primary" rounded="pill" size="large" :loading="replayBusy" @click.stop="emit('replay')">{{ readText("subjectView.replay") }}</v-btn>
     </div>
     <LevelDots v-else :level="level" :color="color" />
   </v-card>
@@ -34,5 +38,5 @@ defineProps<{
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .game-name { font-family: "Fredoka Variable", sans-serif; font-size: 1.4rem; color: rgb(var(--v-theme-ink)); }
 .game-description { color: rgb(var(--v-theme-ink-soft)); margin: 8px 0 16px; }
-.finished-label { display: flex; align-items: center; gap: 8px; color: rgb(var(--v-theme-crown-ink)); font-size: 1.2rem; }
+.finished-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: rgb(var(--v-theme-crown-ink)); font-size: 1.2rem; }
 </style>

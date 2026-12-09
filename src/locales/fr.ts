@@ -1,7 +1,34 @@
+import { frFailure } from "./frFailure";
+import { frAdditions } from "./frAdditions";
+import { frSoustractions } from "./frSoustractions";
+import { frStory } from "./frStory";
+import { frStoryTemplates } from "./frStoryTemplates";
+import { frAvantApres } from "./frAvantApres";
+import { frLettresAvantApres } from "./frLettresAvantApres";
+import { frMotsLettresManquantes } from "./frMotsLettresManquantes";
+import { frMotsOrdreAlphabetique } from "./frMotsOrdreAlphabetique";
+import { frLettreManquante } from "./frLettreManquante";
+import { frSonMystere } from "./frSonMystere";
+import { frSyllabes } from "./frSyllabes";
+import { frPhraseMelangee } from "./frPhraseMelangee";
+import { frUnOuUne } from "./frUnOuUne";
+import { frMiniDictee } from "./frMiniDictee";
+import { frDroiteNumerique } from "./frDroiteNumerique";
+import { frPairImpair } from "./frPairImpair";
+import { frCompter } from "./frCompter";
+import { frCredits } from "./frCredits";
+import { frDizainesUnites } from "./frDizainesUnites";
 import { frGames } from "./frGames";
 import { frHome } from "./frHome";
+import { frMistakes } from "./frMistakes";
+import { frHeure } from "./frHeure";
+import { frMemoireCalculs } from "./frMemoireCalculs";
+import { frMonnaie } from "./frMonnaie";
+import { frOrdre } from "./frOrdre";
+import { frPlusPetitGrand } from "./frPlusPetitGrand";
 import { frSettings } from "./frSettings";
 import { frStudents } from "./frStudents";
+import { frSuites } from "./frSuites";
 import { frUpdate } from "./frUpdate";
 
 const frShared = {
@@ -62,10 +89,37 @@ const frShared = {
 export const fr = {
   ...frShared,
   ...frHome,
+  ...frMistakes,
   ...frGames,
+  ...frCompter,
+  ...frFailure,
+  ...frOrdre,
+  ...frAvantApres,
+  ...frLettresAvantApres,
+  ...frMotsOrdreAlphabetique,
+  ...frMotsLettresManquantes,
+  ...frLettreManquante,
+  ...frSonMystere,
+  ...frSyllabes,
+  ...frPhraseMelangee,
+  ...frUnOuUne,
+  ...frMiniDictee,
+  ...frDroiteNumerique,
+  ...frSuites,
+  ...frPairImpair,
+  ...frDizainesUnites,
+  ...frPlusPetitGrand,
+  ...frHeure,
+  ...frMemoireCalculs,
+  ...frMonnaie,
+  ...frAdditions,
+  ...frSoustractions,
+  ...frStory,
+  ...frStoryTemplates,
   ...frUpdate,
   ...frStudents,
   ...frSettings,
+  ...frCredits,
 } as const;
 
 export type TextKey = keyof typeof fr;

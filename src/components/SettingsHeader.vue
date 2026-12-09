@@ -11,7 +11,7 @@ import { readText } from "../helpers/readText";
       </span>
     </div>
     <v-spacer />
-    <v-btn id="settings-credits" variant="outlined" color="primary" size="x-large" rounded="lg" class="mr-2 d-none d-sm-inline-flex">{{ readText("app.credits") }}</v-btn>
+    <v-btn id="settings-credits" variant="outlined" color="primary" size="x-large" rounded="lg" class="mr-2 d-none d-sm-inline-flex" to="/credits">{{ readText("app.credits") }}</v-btn>
     <v-btn id="settings-back" variant="tonal" color="primary" size="x-large" rounded="lg" to="/">{{ readText("settingsPage.backToGames") }}</v-btn>
   </v-app-bar>
 </template>

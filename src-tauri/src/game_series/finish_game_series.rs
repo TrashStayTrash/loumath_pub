@@ -2,6 +2,7 @@ use tauri::State;
 
 use crate::db::with_transaction;
 use crate::error::AppError;
+use crate::game_series::crown_queries::{count_crowns, insert_crown};
 use crate::game_series::finish_game_series_dto::FinishGameSeriesDto;
 use crate::game_series::finish_game_series_queries::{save_progression, series_totals};
 use crate::game_series::game_series_constants::*;
@@ -44,6 +45,10 @@ pub fn finish_game_series(
         let termine = passed && niveau == LAST_LEVEL;
         let new_niveau = if passed && niveau < LAST_LEVEL { niveau + 1 } else { niveau };
         save_progression(tx, student_id, game.id, partie_no, new_niveau, termine)?;
-        Ok(FinishGameSeriesDto { success_count: totals.success_count, passed, niveau: new_niveau, termine })
+        if termine {
+            insert_crown(tx, student_id, game.id, partie_no)?;
+        }
+        let crown_count = count_crowns(tx, student_id, game.id)?;
+        Ok(FinishGameSeriesDto { success_count: totals.success_count, passed, niveau: new_niveau, termine, crown_count })
     })
 }

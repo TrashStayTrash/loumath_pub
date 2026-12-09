@@ -1,0 +1,16 @@
+export const frPairImpair = {
+  "pairImpair.question": "Glisse chaque carte dans le bon panier",
+  "pairImpair.even": "Pair",
+  "pairImpair.odd": "Impair",
+  "pairImpair.evenHint": "0, 2, 4, 6, 8 à la fin",
+  "pairImpair.oddHint": "1, 3, 5, 7, 9 à la fin",
+  "pairImpair.cardsLabel": "Les cartes à ranger",
+  "pairImpair.cardLabel": "Carte {number}",
+  "pairImpair.cardSelectedLabel": "Carte {number}, choisie",
+  "pairImpair.basketLabel": "Panier des nombres {parity}",
+  "pairImpair.placedCardLabel": "Carte {number}, dans le panier {parity}. Touche pour la reprendre.",
+  "pairImpair.explanation": "Un nombre est pair s’il finit par 0, 2, 4, 6 ou 8. Pairs : {evens}. Impairs : {odds}.",
+  "pairImpair.mistakeOdd": "{number} est impair. Un nombre est impair s’il finit par 1, 3, 5, 7 ou 9. Pairs : {evens}.",
+  "pairImpair.mistakeEven": "{number} est pair. Un nombre est pair s’il finit par 0, 2, 4, 6 ou 8. Impairs : {odds}.",
+  "pairImpair.none": "aucun",
+} as const;

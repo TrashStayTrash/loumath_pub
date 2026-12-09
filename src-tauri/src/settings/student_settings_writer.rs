@@ -61,6 +61,8 @@ fn build_rows(settings: &SaveStudentSettingsDto) -> Vec<(String, String)> {
     rows.push((HELP_COUNT_DOTS.to_string(), encode_bool(help.count_dots)));
     rows.push((HELP_HINT.to_string(), encode_bool(help.hint_after_errors)));
     rows.push((HELP_STOPWATCH.to_string(), encode_bool(help.stopwatch)));
+    rows.push((SOUND_ERROR.to_string(), encode_bool(settings.sound.error_sound)));
+    rows.push((SOUND_TIP_VOICE.to_string(), encode_bool(settings.sound.tip_voice)));
     rows.push((ENGLISH_THEMES.to_string(), encode_list(&settings.english_themes)));
     rows.push((WORD_LISTS.to_string(), encode_list(&settings.word_list_years)));
     rows

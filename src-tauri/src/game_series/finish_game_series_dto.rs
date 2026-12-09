@@ -7,4 +7,5 @@ pub struct FinishGameSeriesDto {
     pub passed: bool,
     pub niveau: i64,
     pub termine: bool,
+    pub crown_count: i64,
 }

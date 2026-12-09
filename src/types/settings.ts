@@ -17,6 +17,11 @@ export interface HelpSettings {
   stopwatch: boolean;
 }
 
+export interface SoundSettings {
+  error_sound: boolean;
+  tip_voice: boolean;
+}
+
 export interface StudentSettings {
   student_id: number;
   number_levels: number[];
@@ -26,6 +31,7 @@ export interface StudentSettings {
   words_per_level: number[];
   games: GameSetting[];
   help: HelpSettings;
+  sound: SoundSettings;
   english_themes: string[];
   word_list_years: number[];
 }
@@ -39,6 +45,7 @@ export interface StudentSettingsInput {
   words_per_level: number[];
   games: { code: string; enabled: boolean }[];
   help: HelpSettings;
+  sound: SoundSettings;
   english_themes: string[];
   word_list_years: number[];
 }

@@ -1,6 +1,7 @@
 export const frGames = {
   "gameFrame.subjectTabs": "Matières",
   "gameFrame.crownLabel": "Couronnes",
+  "gameFrame.gameCrowns": "Couronnes de ce jeu",
   "gameFrame.settingsLabel": "Paramètres",
   "gameFrame.title": "{subject} · {game}",
   "gameFrame.level": "Niveau {level} · {name}",
@@ -38,6 +39,9 @@ export const frGames = {
   "bilan.finished": "{success} réussis sur 10 : bravo, tu as terminé le jeu !",
   "bilan.nextLevel": "Niveau suivant",
   "bilan.retryLevel": "Recommencer le niveau",
+  "bilan.replay": "Rejouer depuis le niveau 1",
+  "crown.celebration.message": "Bravo ! Tu as gagné une couronne ! Tu en as maintenant {count}.",
+  "crown.celebration.harder": "Tu peux maintenant recommencer ce jeu avec des exercices plus difficiles.",
   "bilan.backToGames": "Retour aux jeux",
   "bilan.saveError": "Oups, ton bilan ne s’est pas enregistré.",
   "bilan.retrySave": "Réessayer",

@@ -1,7 +1,7 @@
 use tauri::State;
 
 use crate::error::AppError;
-use crate::game_series::game_series_constants::*;
+use crate::game_series::crown_queries::count_crowns;
 use crate::game_series::game_series_queries::*;
 use crate::game_series::start_game_series_dto::StartGameSeriesDto;
 use crate::settings::student_settings_reader::read_student_settings;
@@ -28,14 +28,15 @@ pub fn start_game_series(student_id: i64, game_code: String, state: State<'_, Ap
     }
     let serie_no = next_series_number(&conn, student_id, game.id, progression.partie_no, progression.niveau)?;
     let last_enonce = find_last_enonce(&conn, student_id, game.id)?;
-    let number_limit = settings.number_levels[(progression.niveau - FIRST_LEVEL) as usize];
+    let crown_count = count_crowns(&conn, student_id, game.id)?;
     Ok(StartGameSeriesDto {
         game_id: game.id,
         game_name: game.name,
         niveau: progression.niveau,
         partie_no: progression.partie_no,
         serie_no,
-        number_limit,
+        crown_count,
+        number_levels: settings.number_levels,
         last_enonce,
         help: settings.help,
     })

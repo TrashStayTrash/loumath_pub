@@ -1,0 +1,18 @@
+export const frMotsLettresManquantes = {
+  "motsLettresManquantes.question": "Glisse les lettres qui manquent",
+  "motsLettresManquantes.listen": "Écouter le mot",
+  "motsLettresManquantes.noVoice": "Aucune voix française n’est disponible sur cet appareil.",
+  "motsLettresManquantes.wordLabel": "Le mot à compléter",
+  "motsLettresManquantes.tilesLabel": "Les lettres à placer",
+  "motsLettresManquantes.letterLabel": "Lettre {letter}",
+  "motsLettresManquantes.slotLabel": "Place vide",
+  "motsLettresManquantes.slotFilledLabel": "Contient {letter}. Touche pour reprendre la lettre.",
+  "motsLettresManquantes.tileLabel": "Lettre {letter}",
+  "motsLettresManquantes.tileSelectedLabel": "Lettre {letter}, choisie",
+  "motsLettresManquantes.explanation.word": "Le mot s’écrit « {word} ».",
+  "motsLettresManquantes.explanation.sound": "Il manquait le son « {sound} ».",
+  "motsLettresManquantes.explanation.letters": "Il manquait : {letters}.",
+  "motsLettresManquantes.explanation.accent": "Attention aux accents, ils font partie du mot.",
+  "motsLettresManquantes.errorNoList": "Aucune liste de mots n’est choisie. Un parent peut en choisir une dans les paramètres.",
+  "motsLettresManquantes.errorTooFewWords": "Les listes de mots choisies n’ont pas de mot assez long pour ce niveau. Un parent peut ajouter une année dans les paramètres.",
+} as const;

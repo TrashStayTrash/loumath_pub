@@ -13,5 +13,7 @@ export const frHome = {
   "subjectView.settingsLabel": "Paramètres",
   "subjectView.loadError": "Oups, les jeux ne se sont pas chargés.",
   "subjectView.retry": "Réessayer",
+  "subjectView.replay": "Rejouer",
+  "subjectView.replayError": "Oups, on n’a pas pu relancer le jeu.",
   "subjectView.empty": "Aucun jeu pour le moment.",
 } as const;

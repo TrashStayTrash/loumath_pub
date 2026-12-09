@@ -1,0 +1,10 @@
+{
+  "objective": "C6: four engine games (Additions, Soustractions, Problemes d'addition, Problemes de soustraction) with shared arithmetic helper, typed numeric answer, and student-triggered read-aloud of written problems",
+  "tasks": [
+    {"id": "T1", "owner": "ui-agent", "phase": "logic", "goal": "Shared pieces: src/helpers/ one arithmetic helper file (sum and difference generation, carry and borrow detection, bounded), src/helpers/ one read-aloud helper (device voice fr-CA, cancel on new exercise or leave, 'no French voice' state, reusing speakTip.ts logic), src/components/ a numeric answer input component (digits only, bounded, Enter validates, large target). No game yet.", "depends_on": []},
+    {"id": "T2", "owner": "ui-agent", "phase": "logic", "goal": "Game folder src/games/nombres-additions (code 'additions'): levels 1-5 per app-informations table and mock 7, components per role, generator, definition, locale file in src/locales registered in fr.ts, registered in gameRegistry.ts, explanation on every wrong answer.", "depends_on": ["T1"]},
+    {"id": "T3", "owner": "ui-agent", "phase": "logic", "goal": "Game folder src/games/nombres-soustractions (code 'soustractions'): levels 1-5 per table and mock 8 (dots crossed out, no borrow, borrow, typed answer, missing number), reuse T1 helpers and T2 shared pieces, locale file, registry.", "depends_on": ["T2"]},
+    {"id": "T4", "owner": "ui-agent", "phase": "logic", "goal": "Game folder src/games/nombres-problemes-addition (code 'problemes_addition'): written stories from templates and lists in src/locales, sign shown with immediate correction at level 1 and story read aloud once at start, sign dragged (+ or -) with tap-then-tap from level 3, large Ecouter button (hidden/disabled kindly without French voice), mock 9, locale files, registry.", "depends_on": ["T3"]},
+    {"id": "T5", "owner": "ui-agent", "phase": "logic", "goal": "Game folder src/games/nombres-problemes-soustraction (code 'problemes_soustraction'): same as T4 for subtraction stories (never negative), level 5 mixes addition stories, mock 10, reuse T4 shared pieces, locale files, registry.", "depends_on": ["T4"]}
+  ]
+}

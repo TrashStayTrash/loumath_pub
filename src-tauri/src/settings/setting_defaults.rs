@@ -11,6 +11,8 @@ pub const DEFAULT_HELP_TAP_TO_PLACE: bool = true;
 pub const DEFAULT_HELP_COUNT_DOTS: bool = true;
 pub const DEFAULT_HELP_HINT: bool = false;
 pub const DEFAULT_HELP_STOPWATCH: bool = false;
+pub const DEFAULT_SOUND_ERROR: bool = true;
+pub const DEFAULT_SOUND_TIP_VOICE: bool = true;
 pub const DEFAULT_ENGLISH_THEMES: [&str; 6] =
     ["animaux", "ecole", "maison", "outils", "couleurs", "nombres"];
 pub const FIRST_STUDY_YEAR: i64 = 1;

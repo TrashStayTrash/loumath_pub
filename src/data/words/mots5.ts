@@ -1,0 +1,70 @@
+/*
+ * Mots de 5e année du primaire, extraits des mots à travailler de cette année.
+ * Source : « Liste orthographique, document de référence », Ministère de l'Éducation du Québec
+ * (Ministère de l'Éducation et de l'Enseignement supérieur), section « Mots à travailler en 5e année ».
+ * Lien : https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/Liste-orthographique-document-reference.pdf
+ * Consulté le : 2026-12-08.
+ * Statut : droits réservés du gouvernement du Québec, autorisation préalable à demander
+ * (droitdauteur@mcc.gouv.qc.ca) avant toute diffusion. Ce n'est PAS une licence ouverte
+ * (exception décidée par l'équipe à la règle du contenu ouvert).
+ * Contenu : mots simples en minuscules, de 3 à 9 lettres, sans doublon avec les années précédentes.
+ */
+export const wordsYear5: readonly string[] = [
+  "abandon appel aboiement appétit accès accordéon aquarium accueil arme armée acier arrêt action art ",
+  "activité article adieu artiste admirer aspect assemblée adoration assister adresse associer atelier ",
+  "attaque affiche atteindre attente album attitude allée auberge allumette ambulance aurore âme auteur ",
+  "auteure autorité ancêtre avantage ancre avenir anglais avenue angoisse aviron annonce avis appareil ",
+  "avocat apparence caisse avocate bagage calme bagarre bague camp baiser camping baisse canon bal ",
+  "canot banc cap barrière caractère caresse base carnet bataille casque bâtiment cauchemar beauté ",
+  "ceinture bénéfice bétail bienvenu cendre bienvenue cercle cérémonie bijou cerveau billet cesser ",
+  "blague blessure blond chair chalet blonde chandail chantier bonté charge bougie charger boulevard ",
+  "charme bouquet charmer boutique chauffage bouton briller cheminée brise chemise brume chèque ",
+  "chevelure cadre cahier choc composer chômage comptoir chute concours cicatrice condition ciment ",
+  "conduite cimetière conseil cité clairière clarté contact classer contenu climat contrat clinique ",
+  "contrôle cloche convenir clôture clou coffre copain col copine colle corne collège corridor coller ",
+  "couche collier couloir colline combat coupable commerce couple compagnon couteau compagne couvercle ",
+  "complet couvrir complète craindre crainte complice crâne creuser crime criminel dialogue directive ",
+  "discours discret crinière cuir discrète cuire cuisinier document curiosité domaine débat dommage ",
+  "déception don décision dossier douter décor drame drap défaite drapeau défaut durer défendre écart ",
+  "défense échange éclat écorce écran degré écriture délai écrivain demeure écrivaine dépense éducation ",
+  "dépit effort descente effroi désespoir élan désir élément désirer désordre dessin eux destin elles ",
+  "détail éloge détour émission détresse emploi encre énergie enfance enlever excuse ennemi exercice ",
+  "exigence ennemie existence ennui exploit exposé entier exposer entière exprimer extérieur entrepôt ",
+  "entrevue enveloppe facteur épave épicerie factrice époux facture épouse faible épreuve falaise ",
+  "éprouver fameux équilibre équipage fameuse erreur fantaisie essai fardeau essence fatigue estomac ",
+  "fauteuil étang faveur étendre fesse étonner festin étranger ficelle étrangère fierté étude file ",
+  "évidence filer évolution filet fixer examen flamme exception flèche général flocon généraux flotte ",
+  "générale générales foin folie fonction fontaine former formule gibier fortune gifle gloire grâce ",
+  "four grandeur fourrure gratitude foyer grimace français grippe frisson guérison fromage gueule ",
+  "frontière fuite guide fumée habiller fureur habit fusée haine fusil haleine galop hausse gant gare ",
+  "gars honneur gaz honte horloge hostilité hôtel hurlement immeuble immobile incendie liberté incident ",
+  "lien indice lier linge individu liquide infirmier liste logement loi injustice lointain insecte ",
+  "lointaine insolence longueur lourd installer lourde lueur lui lutte intention magicien intérêt ",
+  "maillot majorité inutile manche invité invitée manière manœuvre manque manteau jeunesse marchand ",
+  "juge marchande juron klaxon marée lecteur marque lectrice masse légende matelas lent matériel lente ",
+  "mélanger mêler noter mélodie objectif membre objection mémoire obscurité menace obstacle mensonge ",
+  "océan menton ongle merveille opinion mesure orage mesurer méthode ordre militaire orgueil origine ",
+  "ministre miracle outil miroir ouvrier mise modèle ouvrière monnaie montre moteur palais moue panier ",
+  "mousse panique moustache paquet muscle parapluie musée pareil pareille parfum nage pari narine paroi ",
+  "nation partager naturel naturelle parti passe nerf passion niveau pâte nœud patience patient pneu ",
+  "patiente poésie poète patron poignet patronne poing paume police paupière policier pause pauvreté ",
+  "policière paysage peindre politique peintre portée portrait peinture pose pendre position pente ",
+  "période pouls poursuite prairie perte précieux peuple précieuse piège prénom pinceau présent piquer ",
+  "piscine présente piste pitié presse plafond pression plage prétexte plaie preuve plaine prise plante ",
+  "plaque plate procédé plongée procès plumage produire produit profit programme règle proie règlement ",
+  "projet régler promesse regret proposer regretter propriété régulier régulière provision relever ",
+  "prudence religion public remarque remède publique remise remords publicité rencontre punition repos ",
+  "pyjama reprise quai qualité réserve quantité race résister racine respect rage rancune rang résultat ",
+  "ranger retirer rapide retraite rapport réunion rare revanche recette réveil récit richesse ridicule ",
+  "risque roche rocher réforme roman refuge rompre refuser régime ruine région rumeur songer rythme ",
+  "souci sagesse saisir souffrir sale soupçon sanglot soupir source sauvage savant style savante succès ",
+  "sueur supposer savon tache science tâche sécurité tact sein tactique séjour talent sensation tambour ",
+  "tapis sensible tarte sentiment taxi série technique sérieux sérieuse témoin serpent serrure tempête ",
+  "sévérité tendresse tente siècle tenter siège terme terreur sirène société testament soif texte thé ",
+  "solide théorie solitude somme songe timbre vallée vapeur tir vase tisser véhicule veiller tissu ",
+  "veine velours titre vengeance verrou toile victime tombe victoire vieillard tonnerre vif tort vive ",
+  "violence total totaux violet totale totales violette trace violon vision visiteur tradition ",
+  "visiteuse vitre voie voile voilier trait vol volant voleur voleuse traiter volonté volume trajet ",
+  "voyager voyageur voyageuse wagon tristesse yoga zèle tromper zone tronc troupe troupeau truc tunnel ",
+  "tuyau type unanimité urgence usage vainqueur vaisselle valeur",
+].join("").split(" ").filter((word) => word.length > 0);

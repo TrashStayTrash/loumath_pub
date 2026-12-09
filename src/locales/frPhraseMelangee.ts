@@ -1,0 +1,18 @@
+export const frPhraseMelangee = {
+  "phrase.question": "Remets les mots de la phrase dans l’ordre",
+  "phrase.questionPunctuation": "Remets les mots dans l’ordre, puis choisis la ponctuation",
+  "phrase.tip": "Le premier mot a une majuscule.",
+  "phrase.listen": "Écouter la phrase",
+  "phrase.noVoice": "Pas de voix française sur cet appareil.",
+  "phrase.slotsLabel": "Les places des mots",
+  "phrase.tilesLabel": "Les mots à placer",
+  "phrase.slotLabel": "Place {position}, vide",
+  "phrase.slotFilledLabel": "Place {position}, contient {word}. Touche pour reprendre le mot.",
+  "phrase.fixedPunctuationLabel": "Ponctuation de la phrase : {punctuation}",
+  "phrase.tileLabel": "Mot {word}",
+  "phrase.tileSelectedLabel": "Mot {word}, choisi. Touche une place pour le poser.",
+  "phrase.punctuation.point": "un point",
+  "phrase.punctuation.question": "un point d’interrogation",
+  "phrase.punctuation.exclamation": "un point d’exclamation",
+  "phrase.explanation": "La bonne phrase est : {sentence} Elle commence par une majuscule et finit par {punctuation}.",
+} as const;

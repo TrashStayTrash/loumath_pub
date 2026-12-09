@@ -41,6 +41,8 @@ pub fn run() {
             game_series::start_game_series::start_game_series,
             game_series::record_exercise::record_exercise,
             game_series::finish_game_series::finish_game_series,
+            game_series::restart_game_series::restart_game_series,
+            game_series::list_failed_exercises::list_failed_exercises,
             game_series::start_exercise_timer::start_exercise_timer,
             game_series::cancel_exercise_timer::cancel_exercise_timer,
             settings::save_student_settings::save_student_settings,

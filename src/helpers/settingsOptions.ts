@@ -1,5 +1,5 @@
 import type { TextKey } from "../locales/fr";
-import type { CardsMode, HelpSettings, LettersCase, LettersUsed } from "../types/settings";
+import type { CardsMode, HelpSettings, LettersCase, LettersUsed, SoundSettings } from "../types/settings";
 
 export interface SettingsOption<Value extends string> {
   value: Value;
@@ -30,6 +30,11 @@ export const englishThemeCodes = [
 ] as const;
 
 export const wordListYears = [1, 2, 3, 4, 5, 6] as const;
+
+export const soundSwitches: { id: string; field: keyof SoundSettings }[] = [
+  { id: "error", field: "error_sound" },
+  { id: "voice", field: "tip_voice" },
+];
 
 export const comfortSwitches: { id: string; field: keyof HelpSettings }[] = [
   { id: "read", field: "read_aloud" },

@@ -6,6 +6,7 @@ import SettingsEnglishCard from "./SettingsEnglishCard.vue";
 import SettingsGamesCard from "./SettingsGamesCard.vue";
 import SettingsLettersCard from "./SettingsLettersCard.vue";
 import SettingsNumbersCard from "./SettingsNumbersCard.vue";
+import SettingsSoundCard from "./SettingsSoundCard.vue";
 import SettingsWordListsDialog from "./SettingsWordListsDialog.vue";
 
 const settings = defineModel<StudentSettings>({ required: true });
@@ -39,7 +40,10 @@ function patch(changes: Partial<StudentSettings>): void {
     <v-col cols="12" lg="6">
       <SettingsComfortCard :help="settings.help" @update:help="patch({ help: $event })" />
     </v-col>
-    <v-col cols="12">
+    <v-col cols="12" lg="6">
+      <SettingsSoundCard :sound="settings.sound" @update:sound="patch({ sound: $event })" />
+    </v-col>
+    <v-col cols="12" lg="6">
       <SettingsEnglishCard :themes="settings.english_themes" @update:themes="patch({ english_themes: $event })" />
     </v-col>
     <SettingsWordListsDialog v-model:open="isWordListsOpen" :years="settings.word_list_years" @update:years="patch({ word_list_years: $event })" />

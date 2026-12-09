@@ -1,0 +1,10 @@
+{"status":"done","outputs":[
+{"path":"src/data/sentences/shortSentences.ts","layer":"content data","note":"28 hand-written sentences, to proofread"},
+{"path":"src/games/mots-phrase-melangee/phraseGenerator.ts","layer":"game","note":"generator"},
+{"path":"src/games/mots-phrase-melangee/phraseGameDefinition.ts","layer":"game","note":"definition mots.phrase_melangee"},
+{"path":"src/games/mots-phrase-melangee/MotsPhraseMelangeeGame.vue","layer":"game","note":"component"},
+{"path":"src/locales/frPhraseMelangee.ts","layer":"texts","note":"registered in fr.ts"},
+{"path":"src/games/gameRegistry.ts","layer":"registry","note":"registered"},
+{"path":"src/data/README.md","layer":"doc","note":"sentences line"}],
+"removed":[],
+"checks":[{"command":"npm run build","status":"passed","note":"vue-tsc and vite OK"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"OK"}]}

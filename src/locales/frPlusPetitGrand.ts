@@ -1,0 +1,16 @@
+export const frPlusPetitGrand = {
+  "plusPetitGrand.question": "Retourne une carte, puis glisse-la dans la bonne pile",
+  "plusPetitGrand.referenceLabel": "Nombre de référence {number}",
+  "plusPetitGrand.hiddenCardLabel": "Carte cachée, touche pour la retourner",
+  "plusPetitGrand.cardLabel": "Carte {number}",
+  "plusPetitGrand.cardSelectedLabel": "Carte {number}, choisie",
+  "plusPetitGrand.chipLabel": "Nombre {number} dans la pile, touche pour le déplacer",
+  "plusPetitGrand.pile.smaller": "Plus petit que {number}",
+  "plusPetitGrand.pile.larger": "Plus grand que {number}",
+  "plusPetitGrand.pile.equal": "Égal à {number}",
+  "plusPetitGrand.explanation": "Avec {reference} au milieu : plus petits : {smaller} ; plus grands : {larger}.",
+  "plusPetitGrand.explanationEqual": "Avec {reference} au milieu : plus petits : {smaller} ; égaux : {equal} ; plus grands : {larger}.",
+  "plusPetitGrand.explanationNone": "aucun",
+  "plusPetitGrand.pileCount": "{count} carte(s)",
+  "plusPetitGrand.pileEmpty": "—",
+} as const;

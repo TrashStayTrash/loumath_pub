@@ -20,6 +20,14 @@ pub struct HelpSettingsDto {
     pub stopwatch: bool,
 }
 
+/// The two sound switches: error sound and spoken tip.
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SoundSettingsDto {
+    pub error_sound: bool,
+    pub tip_voice: bool,
+}
+
 /// All settings of one student, defaults filled in.
 #[derive(Debug, Serialize)]
 pub struct StudentSettingsDto {
@@ -31,6 +39,7 @@ pub struct StudentSettingsDto {
     pub words_per_level: Vec<i64>,
     pub games: Vec<GameSettingDto>,
     pub help: HelpSettingsDto,
+    pub sound: SoundSettingsDto,
     pub english_themes: Vec<String>,
     pub word_list_years: Vec<i64>,
 }

@@ -7,7 +7,9 @@ export interface StartedGameSeries {
   niveau: number;
   partie_no: number;
   serie_no: number;
-  number_limit: number;
+  crown_count: number;
+  /** N value of each level 1 to 5 (index 0 to 4). */
+  number_levels: number[];
   /** Serialized statement of the last exercise of this student and game, or null. */
   last_enonce: string | null;
   help: HelpSettings;
@@ -36,6 +38,7 @@ export interface FinishedGameSeries {
   passed: boolean;
   niveau: number;
   termine: boolean;
+  crown_count: number;
 }
 
 export interface FinishGameSeriesRequest {

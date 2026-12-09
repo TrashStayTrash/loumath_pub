@@ -47,20 +47,20 @@ function drawPair(context: GeneratorContext, random: RandomSource): [number, num
   const limit = Math.max(context.numberValue, MINIMUM_NUMBER + 1);
   const first = randomInteger(MINIMUM_NUMBER, limit, random);
   const roll = random();
-  if (context.level <= 2) {
+  if (context.effectiveLevel <= 2) {
     return roll < SHARE_EQUAL_LEVEL_1_TO_2 ? [first, first] : [first, randomInteger(MINIMUM_NUMBER, limit, random)];
   }
-  if (context.level === 3) {
+  if (context.effectiveLevel === 3) {
     if (roll < SHARE_EQUAL_LEVEL_3) return [first, first];
     if (roll < SHARE_EQUAL_LEVEL_3 + SHARE_NEIGHBOURS_LEVEL_3) return [first, randomNeighbour(first, limit, random)];
     return [first, randomInteger(MINIMUM_NUMBER, limit, random)];
   }
   if (roll < SHARE_EQUAL_LEVEL_4_TO_5) return [first, first];
-  if (context.level === 4 && random() < SHARE_REVERSED_DIGITS_LEVEL_4) {
+  if (context.effectiveLevel === 4 && random() < SHARE_REVERSED_DIGITS_LEVEL_4) {
     const reversed = reversedDigitsPair(limit, random);
     if (reversed !== null) return reversed;
   }
-  if (context.level === 5 && random() < SHARE_CLOSE_LEVEL_5) {
+  if (context.effectiveLevel === 5 && random() < SHARE_CLOSE_LEVEL_5) {
     const close = Math.min(limit, Math.max(MINIMUM_NUMBER, first + randomInteger(-CLOSE_DISTANCE_LEVEL_5, CLOSE_DISTANCE_LEVEL_5, random)));
     return [first, close];
   }

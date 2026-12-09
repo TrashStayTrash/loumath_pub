@@ -1,8 +1,0 @@
-{"status":"done","outputs":[
-{"path":"src/types/settings.ts","layer":"types","note":"SoundSettings, sound field in StudentSettings and StudentSettingsInput (mirrors backend)"},
-{"path":"src/components/SettingsSoundCard.vue","layer":"component","note":"Sons card, two large switches"},
-{"path":"src/components/SettingsForm.vue","layer":"component","note":"card wired; English card now half width"},
-{"path":"src/helpers/settingsOptions.ts","layer":"helper","note":"soundSwitches"},
-{"path":"src/locales/frSettings.ts","layer":"locale","note":"settingsPage.sound.* texts"}],
-"removed":[],
-"checks":[{"command":"npm run build","status":"passed","note":"chunk size warning only"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"Defined in theme: 25; used in src: 19. OK: every colour used is defined; no hex outside the theme file."},{"command":"node scripts/check-rules.mjs","status":"not run","note":"does not exist"}]}

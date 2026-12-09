@@ -1,1 +1,0 @@
-{"status":"OK","outputs":["CLAUDE.md","scripts/check-credits.mjs"],"removed":[],"checks":["node scripts/check-credits.mjs: 0 echec, 1 avertissement (exception liste du Ministere), exit 0","Script only checks asset files; startsWith(prefix + ' ') handles 'Apache-2.0 OR MIT' and 'MIT OR Apache-2.0'"]}

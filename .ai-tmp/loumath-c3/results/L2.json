@@ -1,9 +1,0 @@
-{"status":"done","outputs":[
-{"path":"src/views/SettingsView.vue","layer":"views","note":"103 lines; composes header, title block, student row, SettingsForm, students and updates sections; loading, empty, error states; save error and success snackbar"},
-{"path":"src/components/SettingsForm.vue","layer":"components","note":"new: grid of 5 cards (2 columns from lg, English full width) plus word lists dialog, v-model of StudentSettings"},
-{"path":"src/helpers/settingsOptions.ts","layer":"helpers","note":"select options, theme codes, word list years, comfort switch mapping"},
-{"path":"src/components/Settings{Numbers,Letters,Games,Comfort,English}Card.vue, SettingsWordListsDialog.vue, SettingsStudentRow.vue, SettingsTitleBlock.vue, SettingsHeader.vue","layer":"components","note":"bound with defineModel, labels from jeu.nom"},
-{"path":"src/locales/fr.ts","layer":"locales","note":"settingsWiring.* added; theme keys renamed to server codes"}],
-"removed":[{"path":"src/locales/fr.ts","what":"settingsPage.game.* (26), settingsPage.credits, settings.eyebrow, settings.title, settings.back"},{"path":"src/views/SettingsView.vue","what":"old header, eyebrow/title styles"},{"path":"src/components/*","what":"all placeholder constants and the TextKey game labels"}],
-"checks":[{"command":"npm run build","status":"passed","note":"built; only chunk-size warning"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}],
-"notes":"Client defaults in settingsDefaults.ts verified equal to setting_defaults.rs. Not verified: visual result, real flow. Year change reloads settings (discarding unsaved edits)."}

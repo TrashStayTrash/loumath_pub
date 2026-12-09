@@ -1,8 +1,0 @@
-{"status":"done","outputs":[
-{"path":"src/stores/failureReactionStore.ts","layer":"store","note":"reactToMistake(tip) now async: reads settings.sound at each mistake (on if no student or read error), isSpeaking, skipVoice, reaction id guards stale results"},
-{"path":"src/helpers/speakTip.ts","layer":"helper","note":"speakTip(tip,onEnd), canSpeakTip exported"},
-{"path":"src/helpers/skipVoiceKey.ts","layer":"helper","note":"Space key filter (ignores text fields, buttons, links, dialogs, repeat)"},
-{"path":"src/components/FailureTip.vue","layer":"component","note":"Passer la voix button (id failure-tip-skip-voice) while speaking/pending; keydown listener added on mount, removed on unmount, with preventDefault; used by GameView and MistakesView"},
-{"path":"src/locales/frFailure.ts","layer":"locale","note":"failure.tip.skipVoice"}],
-"removed":[],
-"checks":[{"command":"npm run build","status":"passed","note":"chunk size warning only"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"Defined in theme: 25; used in src: 19. OK"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"does not exist"}]}

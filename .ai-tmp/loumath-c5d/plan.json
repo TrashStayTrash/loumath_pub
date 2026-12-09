@@ -1,5 +1,0 @@
-{"objective":"C5 last group of number games with the engine: La monnaie (monnaie), L'heure (heure), Memoire des calculs (memoire_calculs). Frontend only, no schema change (jeu rows already seeded).","tasks":[
-{"id":"U1","owner":"ui-agent","phase":"logic","goal":"Game La monnaie in src/games/nombres-monnaie (component per role, generator, definition, register in gameRegistry.ts, texts in new src/locales/frMonnaie.ts registered in fr.ts). Coins/bills drawn with CSS from theme colours, no photos. Follow mock 16 and app-informations.md plan row.","depends_on":[]},
-{"id":"U2","owner":"ui-agent","phase":"logic","goal":"Game L'heure in src/games/nombres-heure: SVG clock, Quebec time format (3 h 30), generator, definition, registry, texts in new src/locales/frHeure.ts. Follow mock 21 and plan row.","depends_on":["U1"]},
-{"id":"U3","owner":"ui-agent","phase":"logic","goal":"Game Memoire des calculs in src/games/nombres-memoire-calculs: card-flip memory, pairs per level per plan row, definition, registry, texts in new src/locales/frMemoireCalculs.ts. Follow mock 22; define what one exercise is per the plan.","depends_on":["U2"]}
-]}

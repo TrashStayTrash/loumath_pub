@@ -1,8 +1,0 @@
-{"status":"done","outputs":[
-{"path":"src/games/nombres-avant-apres/AvantApresGame.vue","layer":"frontend","note":"Drag and tap-then-tap; slots before/after"},
-{"path":"src/games/nombres-avant-apres/avantApresExerciseGenerator.ts","layer":"frontend","note":"Uses effectiveLevel and numberValue"},
-{"path":"src/games/nombres-avant-apres/avantApresGameDefinition.ts","layer":"frontend","note":"code nombres.avant_et_apres"},
-{"path":"src/locales/frAvantApres.ts","layer":"frontend","note":"texts, registered in fr.ts"},
-{"path":"src/games/gameRegistry.ts","layer":"frontend","note":"registered"}],
-"removed":[],
-"checks":[{"command":"npm run build","status":"passed","note":"vue-tsc and vite build output seen"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

@@ -1,9 +1,0 @@
-{"status":"done","outputs":[
-{"path":"src/views/SubjectView.vue","layer":"views","note":"static subject screen, id subject-view, grid id subject-games, placeholders level 1, 0 crowns"},
-{"path":"src/components/GameCard.vue","layer":"components","note":"name, description, level, crowns, finished, color"},
-{"path":"src/components/LevelDots.vue","layer":"components","note":"5 level dots; uses inline dynamic theme color"},
-{"path":"src/components/CrownBadge.vue","layer":"components","note":"crown count chip"},
-{"path":"src/components/SubjectHeader.vue","layer":"components","note":"header with crown total (id subject-crown-total) and gear (id subject-settings)"},
-{"path":"src/helpers/gameCatalogue.ts","layer":"helpers","note":"UI catalogue of name and description per game; ids are GUESSED (D1 seed not yet present), must be aligned with D1 ids"}],
-"removed":[],
-"checks":[{"command":"npm run build","status":"passed","note":"built, chunk size warning only"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

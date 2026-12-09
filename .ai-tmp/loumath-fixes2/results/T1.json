@@ -1,1 +1,0 @@
-{"status":"done","outputs":[{"path":"src/stores/failureReactionStore.ts","layer":"store","note":"PAUSE_BEFORE_VOICE_MILLISECONDS 500 -> 200"}],"removed":[],"checks":[{"command":"npm run build","status":"not run","note":"single constant change"}]}

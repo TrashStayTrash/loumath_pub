@@ -1,1 +1,0 @@
-{"status":"done","outputs":[{"path":"src/helpers/speakChosenWord.ts","layer":"helpers","note":"speaks English word if student tip_voice is on"},{"path":"src/games/anglais-images-et-mots/ImagesEtMotsGame.vue","layer":"games","note":"voice on drag start, tap select, and placement"}],"removed":[],"checks":[{"command":"npm run build","status":"passed","note":"built"}]}

@@ -1,6 +1,0 @@
-{"status":"done","outputs":[
-{"path":"src/games/nombres-problemes-soustraction/ProblemesSoustractionGame.vue","layer":"game","note":"thin wrapper over StoryProblemGame"},
-{"path":"src/games/nombres-problemes-soustraction/problemesSoustractionGameDefinition.ts","layer":"game","note":"code nombres.problemes_soustraction; level 5 mixes addition stories (30 percent)"},
-{"path":"src/games/gameRegistry.ts","layer":"game","note":"registered"}],
-"removed":[],
-"checks":[{"command":"npm run build","status":"passed","note":"chunk-size warning only"},{"command":"node scripts/check-theme-colors.mjs","status":"passed","note":"OK no hex"},{"command":"node scripts/check-rules.mjs","status":"not run","note":"script does not exist"}]}

@@ -1,7 +1,7 @@
 {
   "name": "loumath",
   "private": true,
-  "version": "0.1.5",
+  "version": "0.1.7",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,6 +23,7 @@
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/tsconfig": "^0.9.1",
     "typescript": "~6.0.3",
     "vite": "^8.4.2",
     "vue-tsc": "^3.4.1"

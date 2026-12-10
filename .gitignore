@@ -29,3 +29,4 @@ client-context.md
 claude.md
 forge.json
 .ai-tmp
+target/*
